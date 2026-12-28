@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style.tex}
+\title[A165660.R1.H1 的四千万证书]{A165660.R1.H1 的四千万有限窗口证书}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+证明区间 \(7\le p\le40\,000\,000\) 内每个素数满足 A165660 的 R1.H1。Lean 从分段素数筛重算 \(8\,804\) 个端点的计数和素数和，再用单调性覆盖 \(8\,803\) 段。本文记述原 R1.H1 的本地核验及早期解析路线。
+\end{abstract}
+\maketitle
+
+\section{陈述与窗口恒等式}
+
+记 \(\pi(t)\) 为不大于 \(t\) 的素数个数，\(A(t)=\sum_{q\le t,\,q\text{ 素}}q\)。对素数 \(p\)，设
+\[
+ c=\ip{p/11},\qquad S(p)=A(p)-p,\qquad
+ W(p)=\sum_{c<q\le p,\;q\text{ 素}}(p\bmod q).
+\]
+R1.H1 的范围为 \(7\le p\le40\,000\,000\)，结论为
+\begin{equation}\label{eq:two}
+      S(p)<3W(p),\qquad 2\bigl(W(p)+A(c)\bigr)\le S(p).
+\end{equation}
+归约 R1 由 BulletproofXXII 提出 \cite{r1}。当 \(q>c\)，\(\ip{p/q}\le10\)，因此
+\[
+    p\bmod q=p-q\sum_{k=1}^{10}\mathbf 1_{\{q\le \ip{p/k}\}}.
+\]
+先对 \(q\) 求和，再交换两层有限和，得到
+\begin{equation}\label{eq:window}
+ W(p)=p\bigl(\pi(p)-\pi(c)\bigr)-\sum_{k=1}^{10}\bigl(A(\ip{p/k})-A(c)\bigr).
+\end{equation}
+加回省略的项时，每个余数在 \(0\) 与 \(q-1\) 之间。因此 \(W(p)\le R(p)\le W(p)+A(c)\)，所以 \eqref{eq:two} 可用于母题在相同有限范围的比值结论。
+
+\section{素数端点表的内核复验}
+
+在 \(1024\) 以上的每个二进区间等分 \(512\) 段。表记录每个端点左侧的素数计数与和。对于一个区块 \([b,b+\ell)\)，用 \(i\) 表示 \(b+i\) 的偏移。从不小于 \(b\) 的首个倍数开始标记，排除素数本身。最小素因子满足 \(d^2\le b+i\)，而当前筛览的范围内 \(b+i<8192^2\)，故 \(d<8192\) 的底素数覆盖所有合数。Lean 核对整个底素数表和分段标记的语义。若筛出的素数位集有 \(C\) 个置位、偏移和为 \(J\)，则素数和恰增加 \(bC+J\)。
+
+计数和偏移和在每个分段会反复使用。为减少对位图的遍历，将位置写成 \(r+32j\) 并按 \(r\) 分列。设 \(e_j\in\{0,1\}\) 为第 \(j\) 个占位，取 \(B=2^{32}-1\)，则
+\[
+ \sum_j e_j(1+B)^j\equiv \sum_j e_j+B\sum_j je_j\pmod{B^2}.
+\]
+每列最多 \(2048\) 项。由 \(\sum_j e_j<B\) 与 \(\sum_j je_j<B\)，取余后的低位与高位分别给出计数与索引和。再结合 \(r+32j\) 恢复全部偏移和。这一计算落实在 \decl{lane_pow}、\decl{residue_val} 和 \decl{fastPair_spec}。每个端点处的两个表值经归纳恢复为真实素数计数和素数和。
+
+\section{在每一段上同时验证两式}
+
+固定覆盖 \(p\) 的一个段 \([L,U]\)。对每个 \(k=1,\dots,11\)，用
+\(\ip{L/k}\le\ip{p/k}\le\ip{U/k}\) 和端点的查找证书，包住 \(\pi(\ip{p/k})\) 与 \(A(\ip{p/k})\)。例如给定在区间上的上下界 \(\pi_k^{-},\pi_k^{+}\) 和 \(A_k^{-},A_k^{+}\)，可取
+\[
+ \begin{split}
+ W^{-}&=L(\pi_1^{-}-\pi_{11}^{+})-\sum_{k=1}^{10}(A_k^{+}-A_{11}^{-}),\\
+ W^{+}&=U(\pi_1^{+}-\pi_{11}^{-})-\sum_{k=1}^{10}(A_k^{-}-A_{11}^{+}).
+ \end{split}
+\]
+第一式利用真实的计数差非负，因而乘上 \(L\) 保持正确方向，即使计数差的下界为负亦然。\(S\) 介于 \(A_1^{-}-U\) 和 \(A_1^{+}-L\)。只需验证
+\[
+        A_1^{+}-L<3W^{-},\qquad
+        2(W^{+}+A_{11}^{+})\le A_1^{-}-U
+\]
+即可得到 \eqref{eq:two}。Lean 的 \decl{inBin} 完成这个推出步骤。证书针对区间覆盖分组，归纳拼接成 \decl{checkAll}，最终得到原声明 \decl{OMA.solution}。
+
+\section{核验、提交及更早的解析论证}
+
+项目检查器在本地返回 \code{accepted}，另一个按实际素数逐项计算的程序复核了 \(2\,433\,651\) 个素数。PR \#192142 的上游运行多次超出内存预算，批次被关闭 \cite{pull}。母题随后采用另一份证书和无界估计，已通过 PR \#258289 \cite{solution}。
+
+本目录还保留早期 R1 解析推导。文件 \code{AnalyticInputs.lean} 将 Dusart 的显式 \(\theta\) 估计 \cite{dusart} 和 Massias--Robin 的素数和上下界 \cite{massias} 写成明确前提，分别推出 R1 的 H2 和 H3。文件 \code{ThetaOnly.lean} 用 Abel 求和从 H2 推出母题所需的素数和控制，因而只需 R1.H1 与 R1.H2 即能推出原声明。\code{SchoenfeldRoot.lean} 保留另一组解析输入的转移。无条件最终证明的独立解析核验在母题目录。
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{r1} BulletproofXXII，\href{https://github.com/lefttosolve2/open-math-agents/blob/1e1e6e99c713ad714e030d28a3b1ac087f12b0bc/reductions/oeis-a165660.R1.lean}{A165660 的 R1 归约}。
+\bibitem{pull} EthyleneC2H4，\href{https://github.com/lefttosolve2/open-math-agents/pull/192142}{四千万有限证明的 PR \#192142 及运行结果}。
+\bibitem{solution} EthyleneC2H4，\href{https://github.com/lefttosolve2/open-math-agents/pull/258289}{母题通过的 PR \#258289}。
+\bibitem{dusart} P. Dusart，\href{https://arxiv.org/abs/1002.0442}{\emph{Estimates of Some Functions Over Primes without R.H.}}，定理 5.2。
+\bibitem{massias} J.-P. Massias 和 G. Robin，\href{https://www.numdam.org/item/JTNB_1996__8_1_215_0/}{\emph{Bornes effectives pour certaines fonctions concernant les nombres premiers}}，定理 D。
+\end{thebibliography}
+\end{document}

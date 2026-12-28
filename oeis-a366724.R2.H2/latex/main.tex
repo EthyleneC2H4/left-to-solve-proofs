@@ -1,0 +1,124 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style.tex}
+\title[A366724.R2.H2 的三点障碍]{四次首现公式的普通三点：差曲线、整点二分与比例排除}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+对 A366724.R2.H2 的剩余三点，给出显式跨度界及一族有理曲线上的必要条件。候选要么给出两个线性无关的点，要么同时满足平方因子、整点二分及模 \(32,8,4\) 的余数条件。证明另排除九个确定的跳长比例。
+\end{abstract}
+\maketitle
+
+\section{原方程与跳长}
+
+仍记 \(P(t)=(t-1)(t^3+3t^2-10t+72)\)。三个普通阶段记为
+\(a,a+U+D,a+2U+D\)，其中 \(a,U,D\) 为正整数。令
+\(U=gu,D=gv\)，\(g>0,\gcd(u,v)=1\)。等差式为
+\begin{equation}\label{eq:ap}
+   P(a)+P(a+2U+D)=2P(a+U+D).
+\end{equation}
+有限前缀可以排除 \(2U+D\le10^6\) 的部分，因此本说明的有理曲线判据只需比较更大的跨度。由
+\((2U+D)^4\le162000D^7\) 立即得到 \(D>480\)。进一步令 \(t=2U+D\)，则形式化给出 \(t^{24}\le10^{1134}D^{37}\)。若 \(U\ge2\)，一项关于起点的加强界为 \((4a)^{12}<3^{12}10^{1134}D^{25}\)。这些条件由 \decl{Quince} 与 \decl{Fennel} 模块落实。
+
+\section{差曲线和两枚有理点}
+
+定义
+\[
+\begin{aligned}
+ A&=-2D^4+145D^2-1728D-2523,\\
+ B&=58D^4-1536D^3-3364D^2+50112D+48778,\\
+ Q&=8D^4-1044D^2+20736D+22707,\\
+ G&=D^6-87D^4+2523D^2+224443.
+\end{aligned}
+\]
+令 \(E_D:y^2=x^3+Ax+B\)。\decl{Hinge.disc} 验证 \(4A^3+27B^2=-4D^2QG\)。对 \eqref{eq:ap}，置
+\[
+\begin{gathered}
+ r=U(U+D),\quad W=D(2a+1)+D^2-2U^2-4r,\quad J=D^2-9W,\\
+ Z=(2Jr-D^4+29D^2-3W^2)/D .
+\end{gathered}
+\]
+由 \decl{Sable.div_d}，\(Z\) 为整数。\decl{Hinge.surface} 将
+\(R=(W-D^2+29,Z)\) 代入曲线，得到所需恒等式。另一点是
+\[
+       T=\left(\frac{261-8D^2}{9},\frac{28D^3-783D}{27}\right).
+\]
+利用从 \eqref{eq:ap} 得到的恒等式
+\[
+ 4r^2J=(D^4-29D^2)(4r+W)+192D^3+W^2(12r+W),
+\]
+分 \(W\ge0\) 与 \(W<0\) 得 \(J>0\)。因此 \(x(R)<x(T)<0\)。
+
+\section{平方因子小时的独立性}
+
+写一点的横坐标为既约分数 \(m/n\)，其中 \(n>0\)，定义高度
+\(H(L)=m+3D^2n\)，无穷远点取 \(H(O)=1\)。令
+\[
+ F=m^3+Amn^2+Bn^3,\quad L'=3m^2+An^2,\quad
+ N=(m^2-An^2)^2-8Bmn^3.
+\]
+倍点的横坐标为 \(N/(4Fn)\)。分子、分母的公因子受到 \(\gcd(2\sqrt F,L')^2\) 控制，这个平方又整除 \(16D^2QG\)。证明先用 \(\gcd(N,n)=1\) 除去分母与 \(n\) 的公因子，再使用
+\[
+ (4A^3+27B^2)n^6
+       =(4L'-9m^2)(L')^2+27F(F-2mL'+4m^3).
+\]
+当每个 \(k^2\mid QG\) 都满足 \(19200k^2\le D^3\) 时，约去 \(4D\) 的公因子，将上界转移到 \(16D^2QG\) 的平方因子。由此取得
+\[
+   6H(L)^4\le D^5 H(2L),\qquad
+   H(L+M)H(L-M)\le(30H(L)H(M))^2.
+\]
+\decl{Yarrow.multiple} 对倍数强归纳，偶数使用倍点式，奇数利用和差式，得到 \(L\ne O,n\ge2\) 时 \(H(nL)\ge6D H(L)\)。因此没有非零挠点。若 \(R,T\) 线性相关，约去两个关系系数的公因子，再利用 Bézout 恒等式，可将两点写成同一个点的整数倍。由于 \(H(R)<3D^2\)、\(H(T)\le261+19D^2\)，两倍数只可能为正负一，故横坐标相同，与严格不等式矛盾。
+
+\section{相关情形中的整点二分}
+
+对全部 \(D>480\)，\decl{Nettle.rational} 证明曲线没有有理二阶点。若首一三次式有有理根，该根必是整数。写为 \(y+29\)，代入并令
+\(b_0=1536D-841\)、\(c_0=-2D^3+145D-1728\)、\(z=y^2+87y+Dc_0\)，得到 \(yz=D^2b_0\)。又有 \(z^2=Dzc_0+D^2b_0(y+87)\)，故 \(z/D\) 是有理代数整数。设其值为 \(k\)。当 \(\abs y\le D^2\) 时，乘积式迫使 \(y=-1\) 及 \(D\mid86\)。其余情形消去 \(y\)，把 \(k\) 压到 \(\pm1085,\pm1086\)，而精确方程模 \(21\) 排除这四项。
+
+因为倍点横坐标为正，\(R,T\) 都不能二分。若两点有非平凡整数关系，反复提去关系中共同的二因子。无有理二阶点保证这一操作保留关系。最终两个系数须均为奇数，于是 \(R-T=2L\) 对某个有理点 \(L\) 成立。弦公式给出整横坐标
+\[
+ V=36a^2+38aD+72aU+36a+12D^2+44DU+19D+42U^2+36U-49
+\]
+作为 \(x(R-T)\)。由于倍点分子与 \(x(L)\) 的既约分母互素，整横坐标迫使 \(x(L)=i\) 为整数，其纵坐标 \(j\) 也为整数。所得检验为
+\[
+            j^2=i^3+Ai+B,\qquad (i^2-A)^2-8Bi=4j^2V .
+\]
+此外 \(V+2i\) 是平方。写 \(i-29=g_0x,D=g_0v_0\)，其中 \(\gcd(x,v_0)=1\)。代回二分式后有 \(g_0\mid j\)。取 \(w=\gcd(g_0,v_0)\) 并分别约分两个新因子，得
+\[
+   D=w^2 b,\qquad b\mid2693316g^2,\qquad
+     z^2\equiv87\pmod w\ \text{对某个整数 }z\text{ 成立}.
+\]
+同时若不存在独立点，就必须有 \(k^2\mid QG,\ 19200k^2>D^3\)。上述条件的合取是 \decl{Nettle.combined} 给出的第二支。
+
+\section{有限余数与九个比例}
+
+把整点二分式模 \(4,32,128\) 检查，再利用 \(P(t+32)\equiv P(t)\pmod{64}\)，可将 \((D\bmod32,a\bmod8,U\bmod4)\) 约化到以下十六类。
+\[
+\begin{array}{c|l}
+D\bmod32 & (a\bmod8,U\bmod4)\\ \hline
+4h+2,\ 0\le h<8 & (7-h,\ -2h-1\bmod4)\\
+7 &(3,1),(4,0)\\
+15&(2,2),(5,3)\\
+17&(2,1),(5,2)\\
+25&(3,0),(4,3)
+\end{array}
+\]
+\decl{Nettle.classify} 用有限代表元的判定恢复对任意整数的结论。这张表约束未得到独立点时的第二支。
+
+另外，\eqref{eq:ap} 对下列比例 \((U+D)/U\) 分别被排除：
+\[
+ \frac{57}{11},\ \frac{45}{23},\ \frac{47}{21},\ \frac{49}{19},\
+ \frac{53}{23},\ \frac{73}{19},\ \frac{77}{23},\ \frac{93}{23},\ \frac{101}{23}.
+\]
+每个比例固定互素的两跳系数，消元后利用有理点映射、二次互反律和精确整数证书排除任何非零公倍数。归档的 \decl{PineAt57q11} 等模块给出九条入口。已有的 \(3/2,5/3,4/3\) 等比例及整数比例进展也在相应的依赖链中。
+
+\section{当前精确目标}
+
+\decl{Thyme.required} 汇集上述必要条件和新排除的比例。\decl{Thyme.h2} 将上游 H2 与 \decl{Thyme.short} 和 \decl{Thyme.long} 的合取做成逻辑等价，两支按归一化的短跳系数 \(u\) 分开。在无界情形，独立点一支与满足二分条件的一支都还需要进一步排除。复验报告覆盖 \(88\) 个新增模块及 \(504\) 项公理检查。母题仍开放。
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{oeis} \href{https://oeis.org/A366724}{OEIS A366724}。
+\bibitem{r2} \href{https://github.com/lefttosolve2/open-math-agents/pull/273426}{A366724 的 R2 归约及普通三点目标}。
+\bibitem{lemma} 归档 Lean 源码 \decl{ThymeMother.lean}、\decl{NettleSquareCore.lean}、\decl{YarrowFree.lean} 与 \decl{NettleChoiceCore.lean}，以及 \decl{Nettle-independent.json} 复验记录。
+\end{thebibliography}
+\end{document}

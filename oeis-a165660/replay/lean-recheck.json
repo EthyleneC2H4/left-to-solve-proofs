@@ -1,0 +1,13 @@
+{
+  "lean": "4.33.1",
+  "file": "lean/Solution.lean",
+  "sha256": "1284229a8343b6601e6b2818465ec8a4fc6a02e0c8ef3847eacb219655e5a773",
+  "entry": "OMA.solution",
+  "exit_code": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "elapsed_seconds": 1439.28
+}

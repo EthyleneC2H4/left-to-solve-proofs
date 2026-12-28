@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style.tex}
+\title[A366724.R2.H1 的互反律检验]{特殊值一位置的四次方程及三素数互反律}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+将 A366724 的 R2.H1 转成含初始值一位置的三点等差问题。对候选四次方程推出一个由三个指定素数控制的符号判据，并在符号分子为零时给出精确的一级提升。Lean 证明这一判据是所有候选的必要条件。
+\end{abstract}
+\maketitle
+
+\section{特殊三点化为正整数方程}
+
+设 \(P(t)=(t-1)(t^3+3t^2-10t+72)\)。R2.H1 \cite{r2} 所排除的特殊三点满足
+\(24+P(c)=2P(b)\)，且 \(10\le b<c\)。原归约已将 \(c\) 压到一个由嵌套整数平方根给出的候选。研究记录从方程本身出发。置
+\[
+ Q(t)=t^2+t-7,\qquad W(t)=Q(t)^2+96t-145 .
+\]
+展开可见 \(W=P-24\)，所以原等式就是 \(W(c)=2W(b)\)。令
+\[
+ X=Q(b),\quad Y=Q(c),\quad L=96(2b-c)-145,\quad
+ N=296831Y-400896X .
+\]
+在候选的范围中，Lean 证明 \(X,Y,N,L>0\)，且 \(Y^2-2X^2=L\)。
+此前的窗口与因子条件还给出一个大于 \(11962\) 的平方自由因子限制。它与这里的符号条件一起保留在精确剩余命题里。
+
+\section{符号判据}
+
+以下记 \(\bigl(\frac{\cdot}{p}\bigr)\) 为勒让德符号，分母为一般正奇数时解释为雅可比符号。对 \(p=17,1447,315047\)，若 \(p\nmid N\)，置
+\(\epsilon_p(N)=\bigl(\frac{N}{p}\bigr)\)。若 \(p\mid N\)，则候选必须满足下表，\(\epsilon_p(N)\) 取表中的符号。最后两列是普通整数商的余数。
+\[
+\begin{array}{r|r|r|r|r|r}
+ p&\epsilon_p(N)&b\bmod p&c\bmod p&(L/p)\bmod p&(N/p)\bmod p\\ \hline
+ 17&-1&1&12&10&1\\
+ 1447&-1&551&1206&1192&1152\\
+ 315047&1&159571&237097&82158&133923
+\end{array}
+\]
+
+\begin{theorem}
+每个这样的候选都满足
+\[
+ \epsilon_{17}(N)\epsilon_{1447}(N)\epsilon_{315047}(N)=
+     -\left(\frac{-1}{X}\right)\left(\frac{2}{Y}\right).
+\]
+\end{theorem}
+
+\begin{proof}
+置 \(A=400896,B=296831\)，
+\(\Delta=A^2-2B^2=-2D\)，其中 \(D=17\cdot1447\cdot315047\)。取
+\(h=\gcd(X,Y)\)、\(x=X/h,y=Y/h\)，再记 \(H=y^2-2x^2,n=By-Ax\)。从原四次方程展开得
+\[
+ B^2H=\Delta x^2+n(By+Ax),\qquad
+ (Ay-2Bx)^2=\Delta H+2n^2 .
+\]
+此外若 \(r=(384b-194)x-48(2b+1)y\)，恒等式化简给出 \(H\mid r^2+xn\)。
+原等式还约束 \(h\mid33357193730\)，由此 \(\gcd(h,\Delta)=1\)，且 \(\left(\frac{\Delta}{h}\right)=1\)。
+
+令 \(d=\gcd(\Delta,N)\)，写 \(\Delta=de,n=dn_0,H=dm_0\)。利用恒等式，Lean 证明 \(d\mid r,Ay-2Bx\) 并核对约分后的互素前提，于是
+\[
+       \left(\frac{-xn}{m_0}\right)=1,\qquad
+       \left(\frac{dm_0}{x}\right)=1,\qquad
+       \left(\frac{em_0}{n_0}\right)=1 .
+\]
+按 \(d\bmod4\) 应用二次互反律，并将 \(h\) 乘回。为了处理 \(d>1\) 时的零符号，联立 \(d\mid r(b,X,Y)\)、\(d\mid N\)、\(d\mid L\) 得 \(b,c\) 模 \(d\) 的两个确定剩余类。再次用整系数恒等式消元，推出
+\(L/d\equiv7165689467e\) 和 \(N/d\equiv2628414904e\pmod d\)。
+这就给出表中的一级提升。将 \(D\) 的各素因子处的符号合成，再代入 \(N\equiv-Y\pmod8\)，即得结论。
+\end{proof}
+
+\section{Lean 对应与精确范围}
+
+\decl{OpalCore} 验证代数恒等式和正性，\decl{OpalFinal} 处理互素与约分，
+\decl{Opal.local_rule} 给出最终符号关系。\decl{Opal.classes} 及 \decl{Opal.rigid} 验证表中的特殊剩余类。即使多个表中的素数同时整除 \(N\)，提升仍适用。\decl{Opal.h1} 证明精确等价 \(\mathrm{H1}\) 与 \decl{Opal.remains}，其中仍需排除满足全部必要条件的候选。
+
+独立的整数计数先在 \(8,17,1447,315047\) 各模数下枚举，再按中国剩余定理合成。对 \(W(c)=2W(b)\) 在模 \(61\,998\,729\,224\) 的 \(640\,935\,993\,984\) 组余数对，这个检验排除 \(320\,467\,996\,992\) 组。该比例描述的是局部剩余类。对原正整数方程，剩余类仍需要全称论证。历史复验报告收录 \(22\) 个模块与 \(176\) 项公理检查。
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{oeis} \href{https://oeis.org/A366724}{OEIS A366724}。
+\bibitem{r2} \href{https://github.com/lefttosolve2/open-math-agents/pull/273426}{A366724 的 R2 归约及 H1 的正式声明}。
+\bibitem{winsid} winsid96，特殊位置的早期核验，\href{https://lefttoask.com/contribute/dad44a53ab088d2e82d8}{第一段}及\href{https://lefttoask.com/contribute/5df74cb9472196f51759}{第二段}。
+\end{thebibliography}
+\end{document}

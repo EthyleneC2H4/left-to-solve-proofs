@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style.tex}
+\title[A276069 的有限分类与局部筛]{A276069 的反射素数：有限分类、局部筛与无界尾部}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+形式化证明对 \(1\le n\le131\,071\)，\(2n\) 能否拆成两个反射素数恰由 OEIS 的十七项例外名单决定。对任意有限素数集，还证明充分大的偶数具有同时避开所有给定素因子的分解。全称猜想蕴含强哥德巴赫猜想。
+\end{abstract}
+\maketitle
+
+\section{定义与反射}
+
+对正整数 \(p\)，取
+\[
+    T(p)=3^{\ip{\log_3(2p-1)}} ,\qquad p^\ast=2T(p)-p.
+\]
+称 \(p\) 合格，若 \(p\) 和 \(p^\ast\) 均为素数。这是 OEIS A274987 的条件。A276069 是不能把 \(2n\) 表为两个合格素数之和的正下标，允许两个加数相等 \cite{oeis,rep,good}。令
+\[
+ \mathcal E=\{1,2,16,26,64,97,107,122,146,167,194,391,451,496,707,856,958\}.
+\]
+当中心固定为 \(T=3^k\) 时，整数范围恰为
+\([(T+1)/2,(3T-1)/2]\)。在此区间 \(p\mapsto2T-p\) 保持区间并且是对合。由此得到 \decl{A276069.reflection} 及 \decl{partner_eligible}。
+
+\section{有限分类和证书的两面}
+
+\begin{theorem}
+对 \(1\le n<131072\)，以下条件等价。其一，\(n\in\mathcal E\)。其二，不存在合格素数 \(p,q\) 使 \(p+q=2n\)。原全称猜想等价于每个 \(n\ge131072\) 均有这种分解。
+\end{theorem}
+
+\begin{proof}
+对 \(n\in\mathcal E\) 逐个检查 \(p\le2n\) 和 \(q=2n-p\) 的素性及反射素性。代码证明布尔素性测试等价于 \decl{Nat.Prime}，故得到 \decl{listed_are_exceptions}，此方向的量词覆盖所有可能加数。
+
+正向证书用自然数的位表示成员。首先构造经证明可靠的素数筛到 \(524287\)。对固定中心的区间，切出一段素数位图并反转，再与原段按位取交。因为反转索引对应 \(2T-p\)，所得置位给出两个素性。最高处还需保证反转段完整或其读数仍在已筛范围内，代码在 \decl{rev_spec} 与 \decl{good_of_bit} 中分别检查反转语义和取位边界。
+
+随后取已验证的 \(303\) 个固定加数。每个加数 \(p\) 使合格位图向上平移 \(p\) 位。并图的某位为一，则析出一个固定加数和一个合格伙伴。对偶数位，Lean 内核计算并验证平移并图加例外点正好覆盖所需掩码。给定 \(n\notin\mathcal E\)，取该等式的第 \(2n\) 位。只剩平移见证支，从而得到 \(p+q=2n\)。范围上的分类与全范围真例外结论合用，即得尾部等价式。
+\end{proof}
+
+\section{同时避开给定的素因子}
+
+\begin{theorem}
+设 \(S\) 是任意有限素数集合，\(M=\prod_{r\in S}r\)。若 \(n\ge10M+10\)，则存在 \(x,y>1\) 满足 \(x+y=2n\)，且 \(x,x^\ast,y,y^\ast\) 均不被 \(S\) 中任一素数整除。
+\end{theorem}
+
+\begin{proof}
+首先找出至少长为 \(M\) 的连续 \(x\) 区间，使 \(T(x)\) 和 \(T(2n-x)\) 固定为 \(T_x,T_y\)，且二者均为三的正幂。\decl{stable_band} 从反射区间的端点证明，起始位置足够大时可在一个长度至多为请求长度两倍的区间内选到整段。先对 \(y\) 请求长度 \(2M\)，将它映射为 \(x\) 的长度 \(2M\) 区间，再在后者内对 \(x\) 请求长度 \(M\)。条件 \(n\ge10M+10\) 保证两次选段的下界。
+
+在固定区间内，对每个 \(r\in S\)，需要 \(x\) 避开
+\[
+                  0,\quad 2T_x,\quad 2n,\quad 2n-2T_y \pmod r.
+\]
+若 \(r\ge5\)，禁用余数至多四个。若 \(r=2\)，四项只给出一个偶余数。若 \(r=3\)，两个中心均被三整除，至多得到两个禁用余数。对每个 \(r\) 选定允许的余数，利用中国剩余定理合并为模 \(M\) 的一类。在所选的连续 \(M\) 个整数中恰有该类的一个代表。取 \(y=2n-x\) 即可。
+\end{proof}
+
+对 \(n\ge20\)，令 \(b=\ip{\log_4(\ip{(n-10)/10})}\)。使用所有不大于 \(b\) 的素数之积至多 \(4^b\)，即可应用定理得到随 \(n\) 增长的筛深度。对应 Lean 声明是 \decl{A276069Sieve.survives_growing_sieve}。
+
+\section{外部计算和无界尾部}
+
+独立搜索至 \(n=10^8\) 同样得到十七项例外。该程序先用位图筛候选，再对未覆盖的下标枚举加数。原猜想若成立，则名单外的分解本身就是哥德巴赫分解，名单内的有限例外中 \(n\ge2\) 的值也可直接核验，故得到所有偶数 \(2n\ge4\) 的双素数分解。Lean 的 \decl{implies_goldbach} 形式化了这个蕴含。取 \(n=(3^k+1)/2\) 还推出每个 \(k\ge7\) 的中心 \(3^k\) 两侧各有一枚距离中心小于 \(3^k/2\) 的素数，两数之和为 \(2\cdot3^k\)。其证明对分解中较大的加数使用以 \(3^k\) 为中心的反射。
+
+当前母题仍开放。有限筛保证四个数避开给定的有限素因子集合，尾部所需的是四个数同时具有素性。这在 \decl{iff_tail} 中保留为量词上无界的目标。
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{oeis} \href{https://oeis.org/A276069}{OEIS A276069}，十七项例外。
+\bibitem{rep} \href{https://oeis.org/A276034}{OEIS A276034}，二数分解计数和与哥德巴赫猜想的关系。
+\bibitem{good} \href{https://oeis.org/A274987}{OEIS A274987}，素数的反射条件。
+\bibitem{site} \href{https://lefttosolve.com/p/oeis-a276069}{Left to Solve 的 A276069 原题及 Lean 声明}。
+\end{thebibliography}
+\end{document}

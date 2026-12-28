@@ -1,0 +1,17 @@
+{
+  "bound": 40000000,
+  "bins": 8803,
+  "lastEndpointExclusive": 40042496,
+  "nonemptyOrNonsingletonBinsChecked": 7948,
+  "primesChecked": 2433651,
+  "minimumRelativeLower": [
+    4,
+    281,
+    47
+  ],
+  "minimumRelativeUpper": [
+    1,
+    17,
+    11
+  ]
+}

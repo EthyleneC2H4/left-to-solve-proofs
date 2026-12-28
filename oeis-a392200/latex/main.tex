@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style.tex}
+\title[A392200 的有限核验]{递推最大公因数序列 A392200 的有限核验}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+对 A392200 的猜测上界，以 Lean 核验 \(2\le n\le256\) 的整数形式，并独立复算到 \(114\,279\,184\) 的纪录。该范围内最大值为 \(94\)。母题的精确反例由 divmxnd0x 在上游给出。
+\end{abstract}
+\maketitle
+
+\section{递推与整数判据}
+
+依 OEIS \cite{oeis}，设 \(b_0=4\)，对 \(n\ge1\) 定义
+\[
+ a_n=\gcd(b_{n-1},n),\qquad
+ b_n=\begin{cases}b_{n-1}+n,&a_n=1,\\ n/a_n,&a_n>1.\end{cases}
+\]
+上游题面的严格上界为 \(a_n<1+\log(n)/\log(6/5)\)，范围为 \(n\ge2\) \cite{upstream}。因为 \(\log(6/5)>0\) 且 \(a_n\ge1\)，上界等价于精确整数比较
+\[
+                 6^{a_n-1}<n\,5^{a_n-1}.
+\]
+该形式避开对数近似和舍入误差。
+
+\section{Lean 前缀}
+
+\begin{proposition}
+对每个 \(2\le n\le256\)，上述整数不等式成立。对 \(1\le n\le256\)，有 \(a_n\le16\)，且 \(a_{48}=16\)。
+\end{proposition}
+
+\begin{proof}
+\decl{A392200Prefix.b} 用结构递归计算 \(b_n\)，每一步保存上一状态并求一次最大公因数。对 \(\mathrm{Fin}(257)\) 中所有值作有限判定，Lean 内核验证 \(n\ge2\) 时的整数比较和上界 \(a_n\le16\)。单点计算给出 \(a_1=1\) 和 \(a_{48}=16\)。
+\end{proof}
+
+\section{数值纪录与上游结论}
+
+归档程序 \code{records.c} 按递推顺序逐项更新状态。\code{records.tsv} 保留所有严格新高。对 \(n\ge2\)，切换到新的最大值时检查整数不等式即可。介于两个纪录之间的下标更大，左侧的指数不超过上一纪录，因此也满足比较。首个纪录 \(a_1=1\) 到 \(n=2\) 时须用 \(1<2\) 作为严格比较的起点。使用这一方法核对到 \(114\,279\,184\)。选列如下。
+\[
+\begin{array}{r|r}
+ n & a_n\\ \hline
+ 48&16\\
+ 570&30\\
+ 45\,396&52\\
+ 1\,524\,300&60\\
+ 38\,391\,807&69\\
+ 114\,279\,184&94
+\end{array}
+\]
+独立程序的全部范围属于数值复算，Lean 的声明覆盖到 \(256\)。在远大于数值前缀的位置，divmxnd0x 的上游证明给出 \(n=9\,138\,037\,331\,548\,164\) 和 \(a_n=214\) \cite{counter}。该反例已由平台收录。
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS，\href{https://oeis.org/A392200}{A392200} 与 \href{https://oeis.org/A381466}{A381466}。
+\bibitem{upstream} Left to Solve，\href{https://lefttosolve.com/p/oeis-a392200}{题面及正式声明}。
+\bibitem{counter} divmxnd0x，\href{https://github.com/lefttosolve2/open-math-agents/pull/127181}{A392200 的精确反证，PR \#127181}。
+\end{thebibliography}
+\end{document}

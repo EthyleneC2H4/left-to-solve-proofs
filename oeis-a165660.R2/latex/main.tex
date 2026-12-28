@@ -1,0 +1,61 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style.tex}
+\title[A165660 的解析归约]{A165660 的两段 \texorpdfstring{\(\theta\)}{theta} 估计与十九层归约}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+记录 A165660 的一份获本地 \code{accepted} 回执的独立归约。将大素数的余数按整商分成十九层，带符号地应用 Abel 求和。下文给出归约所需的三个前提及其汇合方式，并说明它们在最终母题证明中的调整。
+\end{abstract}
+\maketitle
+
+\section{精确的三个输入}
+
+以 \(p\) 为第 \(n+1\) 个素数，定义 \(A(x)=\sum_{q\le x,\,q\text{ 素}}q\) 与
+\[
+ R(p)=\sum_{q<p,\,q\text{ 素}}(p\bmod q),\quad
+ S(p)=A(p)-p,\quad
+ W_K(p)=\sum_{p/(K+1)<q\le p,\,q\text{ 素}}(p\bmod q).
+\]
+归档中的独立 R2 候选 \code{Reduction.lean} 要求
+\begin{enumerate}
+\item 对 \(7\le p\le4\cdot10^7\) 的素数，
+\(S(p)<3W_{10}(p)\) 且 \(2[W_{10}(p)+A(p/11)]\le S(p)\)。
+\item 对 \(2\cdot10^6\le x\le4.5\cdot10^8\)，有
+\(\abs{\theta(x)-x}\le x/200\)。
+\item 对 \(x\ge4.5\cdot10^8\)，有同一估计。
+\end{enumerate}
+这里 \(\theta(x)=\sum_{q\le x,\,q\text{ 素}}\log q\)。第二、三项联合得 \(x\ge2\cdot10^6\) 的界，故可用于 \(p>4\cdot10^7\) 且 \(x\in[p/20,p]\) 的所有点。
+
+\section{带符号的 Abel 求和}
+
+把 \(W_{19}\) 划分为 \(p/(k+1)<q\le p/k\) 的十九段。在第 \(k\) 段，\(p\bmod q=p-kq\)。为比较 \(3W_{19}\) 与素数和，使用权
+\(f(t)=3p-(3k+1)t\)。写 \(l=p/(k+1)\)，\(u=p/k\)，则
+\[
+ \sum_{l<q\le u}f(q)\log q
+ =f(u)\theta(u)-f(l)\theta(l)+(3k+1)\int_l^u\theta(t)\,dt .
+\]
+\(f(l)=2l>0\)，\(f(u)=-u<0\)。两个边界项均用 \(\theta\) 上界，积分项用下界，给出可直接算出的有符号下界。\(f\) 在
+\(z=3p/(3k+1)\) 变号。对 \(q\le z\) 的正项和 \(q>z\) 的负项分别用正确方向的对数比较，从而去掉 \(\log q\) 权。准确追踪符号是 \decl{signed_bucket} 的作用。
+
+对 \(p\ge4\cdot10^7\)，\(\log p/\log(p/20)<5/4\)，第一层还可使用
+\(\log p/\log(3p/4)\le41/40\)。以 \(M=p^2/(2\log p)\) 为尺度，十九个有理下界的和至少是 \(7M/1000\)。省略的素数质量 \(A(p/20)\) 至多 \(13M/2000\)。因此 \(3W_{19}-S(p)>0\)。另一边用非负仿射函数 \(p-kt\) 对各层作上界估计，加上 \(A(p/20)\) 的上界，再用 \decl{prime_mass_lower} 控制 \(S(p)\)。得到
+\[
+        2\bigl(W_{19}(p)+A(p/20)\bigr)\le S(p)<3W_{19}(p).
+\]
+
+\section{整除边界及最终接口}
+
+\begin{proof}[条件证明的完成]
+逐项有 \(W_K(p)\le R(p)\le W_K(p)+A(p/(K+1))\)。小范围应用第一个前提，大范围应用十九层估计，得到 \(2R(p)\le S(p)<3R(p)\)。对 \(p\ge3\)，素数 \(2\) 给出余数 \(1\)，所以 \(R(p)>0\)。\(p=3\) 时比值直接为二，题面排除了 \(p=5\) 的下标。除以 \(R(p)\) 即得母题。
+\end{proof}
+
+Lean 文件的公开接口是 \decl{OMA.R_oeis_a165660_R2.main}，原项目检查器把该文件认作 \code{reduction} 并返回 \code{accepted}。最终并入母题的同类归约将有限窗口上界改为 \(10^7\)，相应地把中间 \(\theta\) 区间的下界改为 \(500\,000\)。母题证明同时提供了三个输入的无条件证明 \cite{root}。
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{source} Sudharsan Rajendiran，\href{https://oeis.org/A165660}{OEIS A165660}。
+\bibitem{r1} BulletproofXXII，\href{https://github.com/lefttosolve2/open-math-agents/blob/1e1e6e99c713ad714e030d28a3b1ac087f12b0bc/reductions/oeis-a165660.R1.lean}{原 R1 的窗口恒等式与 Abel 估计}。
+\bibitem{root} EthyleneC2H4，\href{https://github.com/lefttosolve2/open-math-agents/pull/258289}{包含调整后的归约及其所有输入的母题证明}。
+\end{thebibliography}
+\end{document}

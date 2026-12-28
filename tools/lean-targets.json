@@ -1,0 +1,174 @@
+{
+  "oeis-a165660": {
+    "entries": {
+      "Solution": [
+        "OMA.solution"
+      ]
+    }
+  },
+  "oeis-a165660.R1.H1": {
+    "entries": {
+      "Window": [
+        "OMA.solution"
+      ]
+    }
+  },
+  "oeis-a165660.R2": {
+    "entries": {
+      "Reduction": [
+        "OMA.R_oeis_a165660_R2.main"
+      ]
+    }
+  },
+  "oeis-a258661.R1.H1": {
+    "entries": {
+      "Solution": [
+        "OMA.solution"
+      ]
+    }
+  },
+  "oeis-a276069": {
+    "entries": {
+      "Partial": [
+        "A276069.classification",
+        "A276069.iff_tail",
+        "A276069.implies_goldbach"
+      ],
+      "LocalSieve": [
+        "A276069Sieve.survives_every_fixed_sieve",
+        "A276069Sieve.survives_growing_sieve"
+      ]
+    }
+  },
+  "OeisA135508.conjecture": {
+    "entries": {
+      "R3Followup": [
+        "A135508Review.smallMinFacFailures",
+        "A135508Review.h2RepairIffRemainingPairs",
+        "A135508Review.repairedReduction"
+      ],
+      "Balanced": [
+        "A135508Balanced.noShortPrime",
+        "A135508Balanced.parentOnBothRows"
+      ],
+      "EntryTime": [
+        "A135508EntryTime.arbitrarilyLateEntry",
+        "A135508EntryTime.lateLeastFactorsOfInputs"
+      ]
+    }
+  },
+  "OeisA135508.conjecture.R3.H2": {
+    "entries": {
+      "Disproof": [
+        "OMA.disproof"
+      ]
+    }
+  },
+  "OeisA135508.conjecture.R3.H3": {
+    "include": [
+      "OeisA135508.conjecture"
+    ],
+    "entries": {
+      "Disproof": [
+        "OMA.disproof"
+      ]
+    }
+  },
+  "mo-306781": {
+    "entries": {
+      "GrayCombinations": [
+        "GrayCombinations.fixedWeightGrayCode"
+      ]
+    }
+  },
+  "mo-514678.R2.H2": {
+    "entries": {
+      "Solution": [
+        "OMA.solution"
+      ]
+    }
+  },
+  "oeis-a392200": {
+    "entries": {
+      "Prefix": [
+        "A392200Prefix.boundThrough256",
+        "A392200Prefix.maxThrough256"
+      ]
+    }
+  },
+  "oeis-a366724": {
+    "include": [
+      "oeis-a366724.R2",
+      "oeis-a366724.R2.H1",
+      "oeis-a366724.R2.H2",
+      "oeis-a366724.R2.H3"
+    ],
+    "entries": {
+      "Through1000001": [
+        "A366724.Through1000001.formula",
+        "A366724.Through1000001.endpoint"
+      ],
+      "More1000001": [
+        "A366724.Through1000001.beyond"
+      ]
+    },
+    "cache_group": "oeis-a366724"
+  },
+  "oeis-a366724.R2": {
+    "entries": {
+      "OMAReductions.R_oeis_a366724_R2": [
+        "OMA.R_oeis_a366724_R2.main"
+      ]
+    },
+    "cache_group": "oeis-a366724"
+  },
+  "oeis-a366724.R2.H1": {
+    "include": [
+      "oeis-a366724.R2",
+      "oeis-a366724",
+      "oeis-a366724.R2.H2",
+      "oeis-a366724.R2.H3"
+    ],
+    "entries": {
+      "OpalMother": [
+        "A366724.Opal.h1"
+      ]
+    },
+    "cache_group": "oeis-a366724"
+  },
+  "oeis-a366724.R2.H2": {
+    "include": [
+      "oeis-a366724.R2",
+      "oeis-a366724",
+      "oeis-a366724.R2.H1",
+      "oeis-a366724.R2.H3"
+    ],
+    "entries": {
+      "ThymeMother": [
+        "A366724.Thyme.required",
+        "A366724.Thyme.h2",
+        "A366724.Thyme.mother"
+      ]
+    },
+    "cache_group": "oeis-a366724"
+  },
+  "oeis-a366724.R2.H3": {
+    "include": [
+      "oeis-a366724.R2",
+      "oeis-a366724",
+      "oeis-a366724.R2.H1",
+      "oeis-a366724.R2.H2"
+    ],
+    "entries": {
+      "BraceMother": [
+        "A366724.Brace.uniform",
+        "A366724.Brace.h3"
+      ],
+      "RheaMother": [
+        "A366724.Rhea.unconditional",
+        "A366724.Rhea.distinct"
+      ]
+    },
+    "cache_group": "oeis-a366724"
+  }
+}

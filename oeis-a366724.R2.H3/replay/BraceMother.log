@@ -1,0 +1,26 @@
+A366724.Brace.mother : (∀ (n : ℕ),
+    1 < n → 24 * ↑(OMA.S_oeis_a366724.firstIdx n) = (↑n - 1) * (↑n ^ 3 + 3 * ↑n ^ 2 - 10 * ↑n + 72)) ↔
+  A366724.Opal.remains ∧ (A366724.Quince.short ∧ A366724.Quince.long) ∧ A366724.Brace.late
+'A366724.Brace.closed' depends on axioms: [propext, Quot.sound]
+'A366724.Brace.unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Brace.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Brace.h3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Brace.mother' depends on axioms: [propext, Classical.choice, Quot.sound]
+      135.59 real         4.35 user        19.41 sys
+          3321266176  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              495749  page reclaims
+              885515  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               41903  voluntary context switches
+              957613  involuntary context switches
+        112034759524  instructions retired
+         74353644016  cycles elapsed
+          1053425304  peak memory footprint

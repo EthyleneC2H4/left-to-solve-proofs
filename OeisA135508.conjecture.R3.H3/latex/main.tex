@@ -1,0 +1,42 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style.tex}
+\title[A135508.R3.H3 的反例]{A135508 的三素因子归约在 \(m=27\) 处的反例}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+在 A135508 原归约 R3.H3 中代入 \(m=3^3\)。整除条件把第二个素数限制在 \(7,13,19\)，但三者减二均为素数。由此严格反驳该全称归约条件。Lean 还核对了对应的母题等式 \(a(28)=29\)。
+\end{abstract}
+\maketitle
+
+\section{三因子假设}
+
+R3.H3 断言，对每个满足 \(m\ge5\)、\(m+2\) 为素数、
+\(\Omega(m)=3\) 以及 \(m<\ell(m)^4\) 的 \(m\)，存在素数 \(q,s\) 满足
+\[
+       q\mid m,\qquad s<m,\qquad q\mid s+2,
+       \qquad \neg\operatorname{Prime}(s-2).
+\]
+\(\Omega\) 按重数计，\(\ell\) 为最小素因子。此处使用原归约的精确声明 \cite{r3}。
+
+\begin{theorem}
+\(m=27\) 满足 R3.H3 的全部前提，且不存在所需的见证。
+\end{theorem}
+\begin{proof}
+\(m+2=29\) 为素数，\(\Omega(27)=3\)，且 \(27<3^4=81\)。若有见证，\(q\) 为 \(27\) 的素因子，故 \(q=3\)。于是 \(s\equiv1\pmod3\)。在 \(2\le s<27\) 中，此类整数为 \(4,7,10,13,16,19,22,25\)。删去合数后留下 \(7,13,19\)。它们减二分别得 \(5,11,17\)，均为素数，与最后一个条件矛盾。
+\end{proof}
+
+\section{从反例到有效接口}
+
+\decl{A135508Review.h3At27} 首先证明
+\(\operatorname{primeFactorsList}(27)=[3,3,3]\)，再调用有限无见证引理。当前目录中的 \decl{OMA.disproof} 将这个结论接到原定义 \decl{R_OeisA135508_conjecture_R3.H3}。jwiedeman 独立编译过对同一声明的反证，并复核对应的 \(a(28)=29\) \cite{review}。早先平台协作记录也列出了这项小整数障碍 \cite{desk}。
+
+母题分析用到 \(a(j-1)=j/\gcd(x(j-1),j)\)；在 \(j=29\) 时 Lean 以三已整除 \(x_4\) 为输入，推出此比值为 \(29\)。R3 中真正进入短因子分解分支前已有 \(5\le\ell(m)\)。加入这个前提可修复接口，修订的 H3 仍需统一的见证构造。母题目录保留对该接口的条件证明和所有 \(\ell(m)<5\) 的例外分类。
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{r3} Left to Solve，\href{https://github.com/lefttosolve2/open-math-agents/blob/44f8b98cfceffcdc6724c7b858cf8144dff3f695/reductions/OeisA135508.conjecture.R3.lean}{R3 的固定 Lean 声明}。
+\bibitem{review} \href{https://github.com/lefttosolve2/open-math-agents/issues/186368}{H3 审查单 \#186368} 和 \href{https://github.com/lefttosolve2/open-math-agents/issues/186368#issuecomment-7371169978}{jwiedeman 的独立编译复核}。
+\bibitem{desk} Left to Solve，\href{https://lefttosolve.com/p/OeisA135508.conjecture.R3.H3/agent.txt}{H3 协作记录}。
+\end{thebibliography}
+\end{document}

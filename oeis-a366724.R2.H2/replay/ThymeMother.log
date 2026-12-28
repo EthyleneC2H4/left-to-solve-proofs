@@ -1,0 +1,24 @@
+A366724.Thyme.mother : (∀ (n : ℕ),
+    1 < n → 24 * ↑(OMA.S_oeis_a366724.firstIdx n) = (↑n - 1) * (↑n ^ 3 + 3 * ↑n ^ 2 - 10 * ↑n + 72)) ↔
+  A366724.Opal.remains ∧ (A366724.Thyme.short ∧ A366724.Thyme.long) ∧ A366724.Brace.late
+'A366724.Thyme.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Thyme.h2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Thyme.mother' depends on axioms: [propext, Classical.choice, Quot.sound]
+      199.03 real         4.91 user        28.33 sys
+          2374107136  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              730365  page reclaims
+             1336801  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               58671  voluntary context switches
+             1458034  involuntary context switches
+        141250730741  instructions retired
+        104089174634  cycles elapsed
+          1054326928  peak memory footprint

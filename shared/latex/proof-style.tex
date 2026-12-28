@@ -1,0 +1,40 @@
+% Shared settings for the AMS article class. Compile with XeLaTeX.
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[a4paper,textwidth=147mm,textheight=240mm,centering]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem,etoolbox}
+\usepackage{xurl}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdfauthor={EthyleneC2H4},bookmarksopen=true}
+% Compact title spacing keeps short notes and their references on one page.
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip28\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\abstractname}{\textnormal{\bfseries 摘要}}
+\renewcommand{\refname}{参考资料}
+\renewcommand{\proofname}{证明}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{说明}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\decl}[1]{\nolinkurl{#1}}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\ip}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\authorship}{\section*{AI 使用说明}
+本文由 Codex 根据已有 Lean 源码和核验记录整理。题目、既有方法和外部贡献按引用标明。}

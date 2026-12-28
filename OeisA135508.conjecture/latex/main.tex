@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style.tex}
+\title[A135508 的部分形式化结果]{A135508 的及时素因子、两个剩余类与首次整除时限}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+研究由最小公倍数定义的数列 A135508。我们形式化了原猜想在两个无界剩余类上的证明，给出修订两素因子归约的精确剩余条件，并证明素数首次整除递推状态的下标可以超过任意固定线性时限。全称母题仍开放。
+\end{abstract}
+\maketitle
+
+\section{递推式与见证}
+
+设 \(x_1=1\)，对 \(j>1\) 取 \(x_j=2x_{j-1}+\operatorname{lcm}(x_{j-1},j)\)。A135508 的条目是
+\[
+ a_n=x_{n+1}/x_n-2.
+\]
+对素数 \(p\) 且 \(p-2\) 非素数，McEachen 猜测 \(a_{p-1}=p\) \cite{oeis,formal}。对 \(j\ge2\)，记
+\(g_j=\gcd(x_{j-1},j)\) 及 \(f_j=j/g_j\)，则
+\begin{equation}\label{eq:rec}
+       x_j=x_{j-1}(f_j+2),\qquad a_{j-1}=f_j.
+\end{equation}
+因此 \(x_j\mid x_{j+1}\)，一旦 \(d\mid x_j\) 便永久保持。若 \(m=p-2\) 有素因子 \(d\) 已在 \(x_{m-1}\) 中出现，那么 \(f_m\) 是 \(m\) 的真因子，故 \(f_m+2<p\)。利用 \eqref{eq:rec} 两次，说明 \(p\) 能在 \(x_{p-1}\) 中出现只可能来自先前的某个乘数。对相应的归约调用，引理 \decl{target_of_noncoprime} 给出所需结论 \(a_{p-1}=p\)。该引理的直接论证是 \(j\le p-2\) 时的乘数至多 \(p\)，等于 \(p\) 只可能在 \(j=p-2\) 发生，而上述真因子排除此项。在 \(j=p-1\) 处，\(f_j+2=p\) 会要求 \(p-2\mid p-1\)，对 \(p\ge7\) 不成立。
+
+已合并的见证引理给出一种充分条件 \cite{witness}。若素数 \(s>5\) 满足 \(s\equiv2\pmod3\) 且 \(d\mid s+2\)，则 \(d\mid x_s\)。于是只需 \(s<m\) 就可把该见证转给原题。整除关系及阈值在归档 Lean 证明中直接经过类型检查。
+
+\section{两个无界剩余类}
+
+\begin{theorem}
+取 \(q=10000000000370407\) 与 \(r=10000000000794803\)。若 \(p\) 是满足母题前提的素数，且 \(q\mid p-2\) 或 \(r\mid p-2\)，则 \(a_{p-1}=p\)。
+\end{theorem}
+
+\begin{proof}
+候选见证分别为 \(s_q=295q-2\) 与 \(s_r=263r-2\)。两者均为大于五的素数，皆同余于 \(2\bmod3\)，并满足 \(s_d<295d\)。设 \(b=\ell(m)\)，其中 \(m=p-2\)。若 \(b>295\)，因 \(m\) 为合数，\(m/d\ge b\)，故 \(s_d<m\)。若 \(5\le b\le295\)，Lean 有一张对每个这样的素数 \(b\) 给出小于 \(b^2\) 的见证表，而 \(b^2\le m\)。当 \(b<5\) 时，使用已经出现在 \(x_4\) 的小因子并处理有限起点。应用上一节的充分条件。
+\end{proof}
+
+证明中的大素数证书使用 Lucas 判别法。对候选数 \(N\) 完整分解 \(N-1\)，选择 \(g\) 验证 \(g^{N-1}=1\) 于 \(\Z/N\Z\)，且每个素因子 \(\ell\mid N-1\) 满足 \(g^{(N-1)/\ell}\ne1\)。各素因子的素性递归由小证书或小值判定得到。合数表则给出真因子，Lean 按整除关系逐项验证。\decl{noShortPrime} 与 \decl{firstWitness} 还证明对 \(1\le k<263\)，\(qk-2\) 与 \(rk-2\) 均非素数，而 \(263r-2\) 在 \(p=qr+2\) 的见证测试中首先成功。递推本身也可能在合数下标引入素因子，故首次整除时间需另行分析。
+
+\section{修订原归约}
+
+原 R3 的两个短因子假设分别在 \(9,21\) 和 \(27\) 处失败 \cite{h2,h3}。在
+\(m\ge5\)、\(m+2\) 为素数且 \(\ell(m)<5\) 的整个范围内，\decl{smallMinFacFailures} 证明缺少见证的恰是 \(9,21,27\)。若最小因子为二，可直接取 \(q=s=2\)。若最小因子为三且 \(m>37\)，则取 \(q=3,s=37\)。有限剩余中 \(m=15\) 由 \(q=5,s=3\) 覆盖。取 \(p=11,23,29\) 时，母题结论可独立按递推式验证。
+
+原归约主证明已能建立 \(5\le\ell(m)\)。将这个前提补入 H2 和 H3，可证明 \decl{repairedReduction}。修订的 H2 把非平方的两因子情形化为下述问题。取素数
+\[
+ 11\le q<r<q^3,\qquad qr+2\text{ 为素数},\qquad
+ q-2,\ r-2\text{ 均非素数}.
+\]
+求 \(qr\) 的较早见证。若 \(q=r\ge5\)，\(q^2+2\) 是大于三的三的倍数，故此支不满足前提。若其中某个素因子的减二为素数，\decl{witnessOfTwinDivisor} 处理此支。在剩余情形中，候选见证恰是 \(kq-2\) 或 \(kr-2\)，其中前者要求 \(1\le k<r\)，后者要求 \(1\le k<q\)。端点 \(qr-2\) 是大于三的三的倍数。上述精确等价为 \decl{h2RepairIffRemainingPairs} 及 \decl{witnessIffEarlierMultiple}。一族已经解决的输入是 \(q\equiv2\bmod3\) 且 \(5q-2\) 为素数的情形，例如 \(p=409\)、\(p-2=11\cdot37\)，见证 \(53=5\cdot11-2\)。
+
+\section{任意固定线性时限都可能失败}
+
+对素数 \(q\ge5\)，令 \(E(q)=\min\{j\ge1:q\mid x_j\}\)。Dirichlet 定理与见证引理保证该集合非空。
+
+\begin{theorem}
+对任意固定 \(C,T\in\N\)，存在素数 \(q>T\) 满足 \(E(q)>Cq\)。另外，每个 \(q\ge5\) 都可成为任意大的合格输入 \(p\) 的 \(p-2\) 的最小素因子，在其中恰出现一次，且这样的输入可取 \(a_{p-1}=p\)。
+\end{theorem}
+
+\begin{proof}
+设 \(B=2C+5\)。对 \(1\le k\le C+1\) 取 \(kB!-1\) 的素因子 \(d_k\)。每个 \(d_k>B\)，否则它整除 \(B!\)，矛盾。选择 \(N\ge1\) 使所有 \(d_k\mid x_N\)。取任意大的素数 \(q\equiv2B!\pmod{\prod_kd_k}\)，可令 \(q>N+5,T\)。指定的余数与模数互素，这是 Dirichlet 定理的前提。
+
+若 \(q\) 首次在 \(j\le Cq\) 出现，由 \eqref{eq:rec} 得 \(f_j+2=kq\)，其中 \(1\le k\le C+1\)。于是 \(d_k\mid f_j\)。同时 \(j\ge q-2\)，故 \(j-1\ge N\)，从而 \(d_k\mid x_{j-1}\)。由于 \(d_k\mid f_j\mid j\)，亦有 \(d_k\mid g_j\)。此时
+\[
+            j=f_jg_j\ge(q-2)d_k>Cq,
+\]
+矛盾。这个论证同时覆盖了合数下标。
+
+最后联立 \(p\equiv q+2\bmod q^2\) 与 \(p\equiv1\bmod(q-1)!\)。模数互素，指定的剩余类也与模数互素。取足够大的素数 \(p\)，第一项使 \(q\) 在 \(p-2\) 中恰出现一次，第二项排除比 \(q\) 更小的素因子。取 \(p>q+2\) 且 \(p\ge E(q)+3\)，即可应用上面的及时因子条件。
+\end{proof}
+
+\section{形式化范围与后续推导}
+
+\decl{arbitrarilyLateEntry} 给出第一项结论，\decl{parentAtLeastFactor} 和 \decl{lateLeastFactorsOfInputs} 给出关于原输入的第二项结论。\decl{absentOfCover} 有素因子幂的版本。若 \(d\mid f_j\) 且 \(d^e\mid x_{j-1}\)，从 \(d^i\mid g_j\) 可推出 \(d^{i+1}\mid j=f_jg_j\)，继而 \(d^{i+1}\mid g_j\)。因此只要 \(d^e>2C+5\)，即可替代阶乘构造中的阻塞因子。
+
+工作记录另有两项纸笔草稿。一项考虑 \(E(q)/(q\log q)\) 的上极限，思路是用互素同余类覆盖乘数，再以 Linnik 定理控制所取素数的大小。另一项尝试用素数在算术级数中的平均分布和 Brun--Titchmarsh 不等式，证明无穷多个 \(q\) 有早于 \(q^{5/3}\) 的见证。Lean 已证的是给定这样的见证时通往母题的推论 \decl{parentOfPowerWitness}，两项渐近推导仍为普通数学草稿。修订 H2 的剩余素数对、修订 H3 及 R3.H1 仍需一般论证。
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{oeis} Bill McEachen 的猜想，见 \href{https://oeis.org/A135508}{OEIS A135508}。
+\bibitem{formal} Formal Conjectures，\href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/OEIS/135508.lean}{Lean 母题声明}。
+\bibitem{witness} Left to Solve，\href{https://github.com/lefttosolve2/open-math-agents/blob/44f8b98cfceffcdc6724c7b858cf8144dff3f695/reductions/OeisA135508.conjecture.R1.H2.R1.lean}{引入素因子的已合并引理}，以及 \href{https://lefttosolve.com/p/OeisA135508.conjecture/agent.txt}{协作讨论中关于首次出现的观察}。
+\bibitem{h2} \href{https://github.com/lefttosolve2/open-math-agents/issues/181059}{R3.H2 的公开反例}。
+\bibitem{h3} \href{https://github.com/lefttosolve2/open-math-agents/issues/186368}{R3.H3 的公开反例}。
+\bibitem{pack} \href{https://gist.github.com/EthyleneC2H4/a7369ee7d3e9e4c0434e249caa1d42d4/866b57a5a417829d6099b8fd8a7ef1f27d8704f9}{固定版本的原始证明包}。
+\end{thebibliography}
+\end{document}

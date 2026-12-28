@@ -1,0 +1,83 @@
+{
+  "lean": "4.33.1",
+  "method": "re-elaboration with existing compiled dependencies",
+  "modules": {
+    "Through1000001": {
+      "source": "oeis-a366724/lean/Through1000001.lean",
+      "sha256": "887032dc452c57654699bd1601bc172aa4029ace87703335a98dc869ae6b50cb",
+      "axioms": {
+        "A366724.Through1000001.verified": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "A366724.Through1000001.formula": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "A366724.Through1000001.endpoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "A366724.Through1000001.follows": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "ThymeMother": {
+      "source": "oeis-a366724.R2.H2/lean/ThymeMother.lean",
+      "sha256": "93f6d546e06ab6b136b567ee8b8af8f4ea35e12196bc72084c3f1ecc36bd313d",
+      "axioms": {
+        "A366724.Thyme.required": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "A366724.Thyme.h2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "A366724.Thyme.mother": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "BraceMother": {
+      "source": "oeis-a366724.R2.H3/lean/BraceMother.lean",
+      "sha256": "b16941709d75f8b4ec230c32c4265444ae52d5e1ba96ddde642f6ebf3869a320",
+      "axioms": {
+        "A366724.Brace.closed": [
+          "propext",
+          "Quot.sound"
+        ],
+        "A366724.Brace.unconditional": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "A366724.Brace.uniform": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "A366724.Brace.h3": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "A366724.Brace.mother": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  }
+}

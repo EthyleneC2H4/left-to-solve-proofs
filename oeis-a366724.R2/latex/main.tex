@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style.tex}
+\title[A366724 的 R2 归约]{从阶段模型到三个算术条件：A366724 的 R2 归约}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+解释上游已合并的 A366724 第二份归约。模型在每个阶段内有一套确切的位置公式。同阶段的上界已证明，跨阶段的剩余障碍以值一的两种三点和较大标签的阶段路径表达。
+\end{abstract}
+\maketitle
+
+\section{位置模型与局部上界}
+
+用一基位置定义 \(P(k)=(k-1)(k^3+3k^2-10k+72)\)，使阶段 \(k\ge2\) 的首位置为 \(P(k)/24\)。从该处出发，先写 \(k\)，然后依次以 \(j\) 遍复制 \([j,\ldots,k]\)，其中 \(j=1,\ldots,k-1\)，末尾再写 \(k,k\)。阶段长度为 \(3+\sum_{j<k}j(k+1-j)\)。它与 \((P(k+1)-P(k))/24\) 相等。这个阶段模型和强归纳来自 wsy2220 的 R1 \cite{r1}。
+
+原递推取前一项的同值等差位置的最大长度。为了验证阶段模型，归纳中先由行的重复结构给出足够长的等差位置，再排除长一项的备选。同阶段位置按行号 \(j\) 及重复次数 \(r\) 参数化，在同一行内，相同标签的位置公差是 \(k+1-j\)。上游 R2 的 \decl{single_phase} 把同阶段的长等差列放入这些块坐标。若两组相邻的等长块都被候选列穿过，则位置差迫使候选的公差为固定倍数。对余下间隔之和取界，再比较前后两行的末端位置，排除过长的列。这一步在 Lean 中为无条件定理 \cite{r2}。
+
+\section{值一的两个全称条件}
+
+值一在阶段以前有两个初始位置，每个后续阶段还有一个普通值一位置。归约中的 \decl{one_stage} 说明三点等差的障碍分成两类。
+
+\begin{itemize}
+\item \(\mathrm{H1}\) 对应使用特殊初始位置的一类。对 \(b\ge10\)，由增长关系已能把另一端的奇数坐标压到唯一候选
+\[
+             y=\left\lfloor\sqrt{\left\lfloor\sqrt{2(2b+1)^4}\right\rfloor}\right\rfloor.
+\]
+余下条件要求，当 \(y\) 为奇数时 \(24+P(\ip{y/2})\ne2P(b)\)。较小的 \(b\) 已在归约中核对。
+\item \(\mathrm{H2}\) 对应三个普通阶段。令 \(I(a,h)=P(a+h)-P(a)\)，两跳为 \(h=l+d,l>0\)，其中 \(d\ge2\)。等差要求 \(I(a,h)=I(a+h,l)\)。归约证明候选需要 \(h+l\le100d^2\) 和 \(1\le a<4l(h+l+1)\)。固定两跳后，差值沿起点只有受限的过零位置，因此只检查 \(a=1\) 或首个非负差的候选。正式 H2 的结论写成从
+\(I(a+h,l)\le I(a,h)\) 推出严格不等式，故恰好排除相等。
+\end{itemize}
+
+\section{较大标签的路径条件}
+
+当 \(v\ge2\)，导致 \(v+2\) 次同标签的候选位置可写为零基 \(x+im\)，\(0\le i\le v+1\)，其中 \(m\ge1\)。设 \(u_i\) 为各位置所在阶段。相对阶段首位的偏移由开头、重复行和最后两项这三种情形给出。每个索引位置的阶段唯一，故 \(u_i\) 非降。由 \decl{single_phase}，若候选成立，必有 \(u_0<u_{v+1}\)。
+
+\decl{cross_stage} 进一步证明阶段 \(u_i\ge4v\) 时 \(u_i<u_{i+1}\)。当 \(u_{i+1}\ge3v^2\)、\(u_i>v\) 且后面还有一个位置时，后一次阶段跳长严格小于前一次。正式 \(\mathrm{H3}\) 正是所有这些必要条件汇合后的不存在命题。它允许任何正公差 \(m\)，所以还留有无界的路径问题。
+
+\section{与原递推的接合}
+
+内核入口
+\[
+      \text{\decl{OMA.R_oeis_a366724_R2.main}}\colon\quad
+           \mathrm{H1}\ \to\ \mathrm{H2}\ \to\ \mathrm{H3}\ \to\ \mathrm{A366724}
+\]
+使用 \decl{FromBlocks.from_blocks} 将阶段模型的归纳转回原定义。H1、H2 给出值一的上界，H3 和同阶段定理给出较大标签的上界，显式位置列负责每步的下界。本目录归档的是 PR \#273426 合并的归约源码及证明。三个无界算术条件各自仍有开放部分。母题目录另有到 \(1\,000\,001\) 的无条件首现公式。
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{problem} \href{https://oeis.org/A366724}{OEIS A366724} 及 \href{https://oeis.org/A366574}{递推定义 A366574}。
+\bibitem{r1} wsy2220，\href{https://github.com/lefttosolve2/open-math-agents/pull/239901}{已合并 R1，阶段模型与归纳}。
+\bibitem{r2} EthyleneC2H4，\href{https://github.com/lefttosolve2/open-math-agents/pull/273426}{已合并 R2，PR \#273426}。
+\end{thebibliography}
+\end{document}

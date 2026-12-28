@@ -1,0 +1,25 @@
+@A366724.Through1000001.formula : ∀ {n : ℕ},
+  1 < n → n ≤ 1000001 → 24 * ↑(OMA.S_oeis_a366724.firstIdx n) = (↑n - 1) * (↑n ^ 3 + 3 * ↑n ^ 2 - 10 * ↑n + 72)
+A366724.Through1000001.endpoint : OMA.S_oeis_a366724.firstIdx 1000001 = 41666916666625002750000
+'A366724.Through1000001.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Through1000001.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Through1000001.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Through1000001.follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+       51.44 real         2.72 user         8.07 sys
+          4359798784  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              454820  page reclaims
+              359799  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1078  voluntary context switches
+              373255  involuntary context switches
+         67576427583  instructions retired
+         33612582211  cycles elapsed
+           901103752  peak memory footprint

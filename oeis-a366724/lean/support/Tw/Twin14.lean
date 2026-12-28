@@ -1,0 +1,64 @@
+import TwinSixty
+namespace A366724.TwoArc
+open Local Arc Steep
+variable {v K x m A h r : ℕ}
+
+theorem inside14 (rp : 2060 ≤ r) (vk : 43*K ≤ 50*v) (kp : 0 < K)
+    (fix : 372*h*K < 100*r^2) :
+    102*h*K^2 < 25*(v*(1135*r/1000)^2) := by
+  have a := Nat.mul_lt_mul_of_pos_right fix kp
+  have b := Nat.mul_le_mul_right (r^2) vk
+  have w := Nat.pow_le_pow_left (show 1134*r ≤ 1000*(1135*r/1000) by omega) 2
+  linarith only [a,b,Nat.mul_le_mul_left v w,Nat.zero_le (v*r^2)]
+
+namespace Track
+variable (p : Track K v A x m r)
+include p
+
+theorem small14 : 50*r ≤ 7*K := by
+  by_contra! bad
+  have h := Nat.pow_lt_pow_left bad (by decide : 3 ≠ 0)
+  have k := Nat.mul_le_mul_right (K^2) p.big
+  linarith only [p.sixtyfour,h,k,Nat.zero_le (K^2)]
+
+theorem fourteen : r^3 ≤ 14*K^2 := by
+  by_contra! large
+  have big := p.big
+  have small := p.small14
+  have kr := p.kr
+  have kp : 0 < K := by omega
+  obtain ⟨rp,h,hp,hr,sc,z⟩ := choose big large
+  have fix : 372*h*K < 100*r^2 := by
+    by_contra! bad
+    have a := Nat.pow_le_pow_left bad 2
+    have b := Nat.mul_le_mul_right (K^2) z
+    have c := Nat.mul_lt_mul_of_pos_right large (by omega : 0 < r)
+    linarith only [a,b,c,Nat.zero_le (K^2*r)]
+  have reach := long hp rp kp fix p.gap p.limit
+  let H := max (A+1) (K-43*r/100)
+  have l : A+1 ≤ H := le_max_left _ _
+  have u : K-43*r/100 ≤ H := le_max_right _ _
+  have h0 : 2 ≤ H := by omega
+  have hk : H+2*h ≤ K := by unfold H;omega
+  have sq : 88*K^2 ≤ 100*H^2 := by
+    have a := Nat.pow_le_pow_left (show 939*K ≤ 1000*H by omega) 2
+    linarith only [a,Nat.zero_le (K^2)]
+  have slope := Nat.mul_le_mul_right (K-h-(H+h)) sq
+  have step : 2*m ≤ (K-h-(H+h))*H^2 := by
+    rcases le_total (A+1) (K-43*r/100) with e|e
+    · have t : H=K-43*r/100 := max_eq_right e
+      have c := Nat.mul_le_mul_right (K^2)
+        (show 100*(r+2) ≤ 264*(K-h-(H+h)) by omega)
+      linarith only [p.top,c,slope]
+    have t : H=A+1 := max_eq_left e
+    have c := Nat.mul_le_mul_right (K^2)
+      (show 100*(K-A+1) ≤ 176*(K-h-(H+h)) by omega)
+    linarith only [p.limit,c,slope]
+  have a : 3*K^2 ≤ 4*H^2 := by linarith only [sq,Nat.zero_le (K^2)]
+  exact Symmetric.blocks (by omega : 3000 ≤ K) p.v0 p.path p.m0
+    (by omega : v+2 ≤ H) (by omega : 1135*r/1000 ≤ 2*(H-v-2))
+    (p.left.trans_le (start_mono l)) hk p.hi (enough h0 hk step)
+    (inside14 rp (by omega) kp fix) (bend rp kp a p.top sc)
+end Track
+end A366724.TwoArc
+#print axioms A366724.TwoArc.Track.fourteen

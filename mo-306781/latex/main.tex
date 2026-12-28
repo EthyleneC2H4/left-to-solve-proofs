@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style.tex}
+\title[固定重量的格雷码]{固定大小子集的格雷码构造}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+对任意 \(0\le k\le n\)，构造 \(n\) 元集合的全部 \(k\) 元子集的一个线性次序，每个子集恰出现一次，相邻子集各有一个元素换出、一个元素换入。正文展开 Lean 文件中的反射递归，特别证明两段列表接合处的距离恰为二。
+\end{abstract}
+\maketitle
+
+\section{编码与声明}
+
+给底集 \(\{1,\dots,n\}\) 固定次序。将子集 \(A\) 编为字 \(w(A)\in\{0,1\}^{n}\)，第 \(i\) 位为一当且仅当 \(i\in A\)。于是要列举恰有 \(k\) 个一的字，使相邻字的汉明距离为二。两字重量相等，因此两个不同坐标的变化方向必相反。这就是 MathOverflow 问题 \cite{question} 所需的换元性质。固定重量的反射构造可追溯到 Tang 和 Liu \cite{tangliu}。
+
+\begin{theorem}
+对 \(k\le n\) 存在字列表 \(L\)，满足以下三项。
+\begin{enumerate}
+\item \(L\) 无重复。
+\item \(w\in L\) 当且仅当 \(|w|=n\) 且 \(w\) 有 \(k\) 个一。
+\item \(L\) 中每对相邻字的汉明距离等于二。
+\end{enumerate}
+\end{theorem}
+
+\section{递归和端点}
+
+设 \(L_{z,k}\) 是有 \(z\) 个零、\(k\) 个一的字的列表。若 \(z=0\) 或 \(k=0\)，取相应的单元素列表。用 \(b\cdot L\) 表示给列表中每个字添左前缀 \(b\)，用 \(\mathop{\mathrm{rev}}L\) 表示反转列表。正参数情形定义为
+\[
+ L_{z+1,k+1}=0\cdot L_{z,k+1}\mathbin{+\!\!+}
+               1\cdot\mathop{\mathrm{rev}} L_{z+1,k}.
+\]
+两个递归调用的字长都少一。以递归式读出首末字，并对字长归纳，可得
+\[
+ \operatorname{first}(z,k)=0^z1^k,\qquad
+ \operatorname{last}(z,0)=0^z,\qquad
+ \operatorname{last}(z,k+1)=1\,0^z1^k.
+\]
+例如 \(L_{2,2}\) 依次是 \(0011,0110,0101,1100,1010,1001\)。
+
+\section{覆盖、互异与接合}
+
+\begin{proof}[定理的证明]
+在非边界情形，有指定重量的字必以零或一开头。删除首位，尾字属于且只属于对应递归参数。反转列表保持成员关系。由此按字长归纳得到成员的充要条件。由于添固定前缀是单射，同一段内仍无重复。两段的首位不同，合并后也无重复。
+
+定义 \(d\) 为汉明距离。添相同前缀保持 \(d\)，而交换比较对象也保持 \(d\)，故每一段内部继承归纳结论。接合时，未添前缀的两个尾字分别是
+\(\operatorname{last}(z,k+1)\) 与 \(\operatorname{last}(z+1,k)\)。
+当 \(k=0\) 时分别是 \(1\,0^z\) 与 \(0^{z+1}\)，恰有一处不同。当 \(k=k'+1\) 时是
+\[
+ 1\,0^z1^{k'+1}\quad\text{与}\quad 1\,0^{z+1}1^{k'}.
+\]
+去掉共同开头的一，剩余串 \(0^z1\,1^{k'}\) 和 \(0^{z+1}1^{k'}\) 仍恰差一位。添回分别为零和一的两个前缀后，距离成为二。单元素的边界列表没有相邻边。取 \(z=n-k\) 即得结论。
+\end{proof}
+
+\section{Lean 声明与公开状态}
+
+\decl{GrayCombinations.listing} 给出递归，\decl{endpoints} 与 \decl{joining} 处理接合。三个归纳分别落实为 \decl{mem_listing}、\decl{nodup} 和 \decl{chain}。主定理 \decl{GrayCombinations.fixedWeightGrayCode} 使用 \decl{List.IsChain}，所以正式声明约束的是线性列表的相邻项。按端点公式也可直接检查 \(0<k<n\) 时首末字相差两位。归档中的 Lean 文件是本地独立形式化。平台后来通过另一份提交登记了该题的解答 \cite{upstream}。
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{question} MathOverflow，问题 306781，\href{https://mathoverflow.net/questions/306781/gray-code-for-combinations}{\emph{Gray code for combinations}}。
+\bibitem{tangliu} D. T. Tang 和 C. N. Liu，\emph{Distance-2 Cyclic Chaining of Constant-Weight Codes}，IEEE Transactions on Computers 22 (1973)，176--180。\href{https://doi.org/10.1109/T-C.1973.223681}{DOI}。
+\bibitem{upstream} Left to Solve，bigdegenenergy 的\href{https://github.com/lefttosolve2/open-math-agents/pull/246674}{已合并 PR \#246674}。
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,40 @@
+{
+  "kind": "local Lean kernel audit of partial results",
+  "dateBeijing": "2026-12-04",
+  "lean": "4.33.1",
+  "formalConjecturesCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "upstreamStatementBlob": "fec9a57a215d037e3b140ceb63f54b1a4ef193cb",
+  "arguments": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "<file>"
+  ],
+  "results": {
+    "Partial.lean": {
+      "sha256": "03fa2123248dd6a73987fe06382b379234e54a4c2645ea669ea2d57297ff436f",
+      "exitCode": 0,
+      "axiomOutput": [
+        "'A276069.iff_tail' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'A276069.listed_are_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'A276069.implies_prime_pairs_at_powers' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'A276069.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'A276069.partner_eligible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'A276069.implies_goldbach' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'A276069.classification' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "LocalSieve.lean": {
+      "sha256": "f54db87ac2ae62e05e996a041251da0de7d98eb185feb4c000771e883a98e24f",
+      "exitCode": 0,
+      "axiomOutput": [
+        "'A276069Sieve.survives_every_fixed_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'A276069Sieve.survives_growing_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  },
+  "originalProblemSolved": false
+}

@@ -1,0 +1,100 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style.tex}
+\title[A366724 的百万项首现证明]{A366724 的首现公式：到 \(1\,000\,001\) 的形式化证明}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+将 A366574 的递推组织成带有明确首项位置的阶段，证明 A366724 的首现公式适用于 \(2\le n\le1\,000\,001\)。证明以两个有限区间证书排除值一的普通三点和较大标签的跨阶段路径，并以归纳把结果接回原递推定义。给出范围之外的精确等价条件。
+\end{abstract}
+\maketitle
+
+\section{递推、首现与阶段}
+
+OEIS A366574 的首项为一。对 \(i>1\)，其第 \(i\) 项是最长的等差位置列的长度，位置末端在 \(i\) 之前，公差为正，而所选各项都等于 \(a_{i-1}\) \cite{a366574}。 记 \(\mathrm{firstIdx}(n)\) 为首次取值 \(n\) 的正下标。设
+\[
+      P(n)=(n-1)(n^3+3n^2-10n+72).
+\]
+A366724 的猜想断言 \(24\,\mathrm{firstIdx}(n)=P(n)\) 对所有 \(n>1\) 成立 \cite{a366724}。
+
+\begin{theorem}
+对每个 \(2\le n\le1\,000\,001\)，公式 \(24\,\mathrm{firstIdx}(n)=P(n)\) 成立。特别地，
+\[
+       \mathrm{firstIdx}(1\,000\,001)=41\,666\,916\,666\,625\,002\,750\,000 .
+\]
+在此位置以前，原递推各项也符合下面的阶段表示。
+\end{theorem}
+
+阶段模型源自 wsy2220 的 R1 \cite{r1}，R2 在此基础上证明了同阶段上界 \cite{r2}。两个初始的一之后，从阶段 \(k=2\) 开始。阶段 \(k\) 先写一个 \(k\)，随后分别对 \(1\le j<k\) 写 \(j\) 遍 \([j,j+1,\dots,k]\)，最后再写两个 \(k\)。令
+\[
+     S(k,j)=\sum_{q<j}q(k+1-q).
+\]
+以零基位置描述，阶段内的起始偏移为零，第 \(j\) 行中第 \(r\) 次重复的第 \(w\) 项位于
+\(1+S(k,j)+r(k+1-j)+w\)，其标签为 \(j+w\)。其中 \(0\le r<j\)，\(0\le w\le k-j\)。阶段总长度为 \(3+S(k,k)\)。把这一长度从初始位置累加，并化简有限和，得阶段 \(k\) 的一基首位置为 \(P(k)/24\)。因此要证明首现公式，只须证明这一阶段模型与原定义在所需前缀吻合。
+
+\section{怎样用有限证书推进递推}
+
+每一步的目标有上下两部分。阶段模型给出的候选值 \(c\) 要由已经出现、标签等于前一项的长为 \(c\) 的等差位置列实际达到。同时还要排除用同一标签构成的长为 \(c+1\) 的位置列。候选下界来自行内重复块，或者阶段末尾公差为二的位置列。R2 的阶段内上界依赖相邻行的块长差和端点位置关系。至于跨阶段，值一的障碍化成两个有限几何条件，较大标签的障碍化成一个路径条件。
+
+有限版本的关键是把这三个排除声明只用到末阶段不超过给定界的输入。记阶段上界为 \(N\le10^6\)。普通三点与跨阶段路径分别生成有限的候选证书，特殊位置的值一由此前第四次根估计处理。特殊位置的有限核验沿用 winsid96 的分段分析 \cite{winsid}。\decl{DeepPrefix} 将这些输入接入归纳，可证到第 \(N+1\) 个标签的首次出现。
+
+\section{值一的普通三点}
+
+令阶段索引为 \(a<b<c\)，跳长 \(h=b-a,m=c-b\)。值一在每个普通阶段只出现一次，该偏移为一。因此三个普通值一位置成等差时，三项 \(P(a),P(b),P(c)\) 成等差。先前核验把未决情形限制到
+\[
+         h>50000,\qquad 10h<53m,\qquad h-m\ge183 .
+\]
+若 \(h+m\le N\)，则 \(63h<53N\)，并且
+\[
+ \left\lfloor\frac{10h}{53}\right\rfloor+1
+       \le m < \min(h-182,\ 1000001-h).
+\]
+对每个 \(h\)，把每个 \(m\) 的可能性编码为一个位。使用 \(52\) 个周期筛的交集，逐一检验三点等式在对应模数中是否可能。若原等式在某个起始索引 \(a\) 成立，则相应位必在每一张掩码中置位。因此消掉置位意味着排除了所有可能的起始索引。九十组证书覆盖 \(50001\le h\le841269\)，共有 \(2\,575\) 个区间。筛后只余 \(119\) 个单置位候选；对每个候选，另取模数并穷尽起始索引 \(a\) 的余数，得到矛盾。对应模块是 \decl{DeepDefs}、\decl{DeepGood}、\decl{DeepCases} 与分组汇总 \decl{DeepWhole}。
+
+\section{较大标签的末四点}
+
+设 \(v\ge2\)，有 \(v+2\) 个同标签等差位置，末阶段 \(K\)。先前结果将剩余范围限制到 \(50000<K\le N\) 且 \(2^{v-1}\le K\)。因而 \(v\le20\)。末四阶段可写为 \(t,b-r-d,b,b+r=K\)，且 \(9r\le b,\ d\ge1\)。设
+\[
+ y=2b+1,\qquad U=\frac{2r+d}{d},\qquad s=\frac yd ,\qquad
+ F(U,s)=-4s^3+6(U^2+1)s^2-(12U^2+4)s+U^4+6U^2+1 .
+\]
+最后三点的位置偏移代入等差式后给出
+\[
+ \bigl|d^4F(U,s)+116d^2s-58d^2(U^2+1)-768d\bigr|
+                  \le45000ds .
+\]
+将可行域收紧到 \(9/2\le U<2048\) 且 \(7d\le4r\) 后，得 \(70d\le4K\)。因此只需覆盖 \(1\le d\le57143\)。
+
+将 \(U\) 区间切成十五段。每段用一个有理系数多项式 \(q(U)\) 代替相关根，证明
+\[
+   \frac43U^2\le q(U)\le2U^2,\qquad
+             10^8\abs{F(U,q(U))}\le q(U)^2 .
+\]
+差商界给出
+\[
+      \abs{y-dq(U)}\le \frac{45000+116d}{3dy}+\frac{d}{3\cdot10^8}.
+\]
+这样可先按分母和整系数的精确区间筛选可能的奇数 \(y\)，再将留下的值代入原三点同余及第四点的整数限制。证书把定点值放大 \(2^{152}\)，每个条目占 \(192\) 位。内核证明这些条目的进位不会互相干扰，且任意可行奇数都被检出。最后以 \(84\) 组证书覆盖 \(2\,680\) 个区间。关键转换依次在 \decl{SpanPath}、\decl{SpanFit}、\decl{SpanFlags}、\decl{SpanReject} 及 \decl{SpanComplete}。
+
+\section{入口与未覆盖的范围}
+
+\decl{Through1000001.verified} 接受两套汇总输入，推出阶段安全谓词。\decl{Through1000001.formula} 把该谓词转回原命题的 \(\mathrm{firstIdx}\)；\decl{endpoint} 给出端点，\decl{follows} 记录端点前的所有实际位置。独立复算记录包含 \(1\,781\) 个模块和 \(4\,070\) 项公理查询。数表由生成程序提供，证明完备性所需的覆盖和判定关系均在 Lean 内核中重验。
+
+范围外有进一步的严格归约。\decl{Through1000001.beyond} 把母题化为值一的特殊点、普通三点尾部和较大标签跨阶段尾部三项。\decl{A366724.Thyme.mother} 结合更多进展，把母题精确等价为
+\[
+      \text{\decl{Opal.remains}}
+      \ \land\ 
+      \bigl(\text{\decl{Thyme.short}}\land\text{\decl{Thyme.long}}\bigr)
+      \ \land\ \text{\decl{Brace.late}} .
+\]
+这三个方向分别在 R2.H1、R2.H2 和 R2.H3 的归档文章中展开。有限首现结论及各项必要条件已有 Lean 证明，完整母题仍待证。
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{a366574} OEIS，\href{https://oeis.org/A366574}{A366574，递推定义}。
+\bibitem{a366724} Sudharsan Rajendiran，\href{https://oeis.org/A366724}{A366724，首现索引的猜想}。
+\bibitem{r1} wsy2220，\href{https://github.com/lefttosolve2/open-math-agents/pull/239901}{阶段模型及归纳，PR \#239901}。
+\bibitem{r2} EthyleneC2H4，\href{https://github.com/lefttosolve2/open-math-agents/pull/273426}{已合并 R2，PR \#273426}。
+\bibitem{winsid} winsid96，特殊位置的有限分析，\href{https://lefttoask.com/contribute/dad44a53ab088d2e82d8}{第一段}及\href{https://lefttoask.com/contribute/5df74cb9472196f51759}{第二段}。
+\end{thebibliography}
+\end{document}

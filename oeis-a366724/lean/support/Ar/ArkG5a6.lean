@@ -1,0 +1,14 @@
+import ArkData5
+namespace A366724.Ark
+
+set_option maxHeartbeats 70000000 in
+set_option maxRecDepth 90000 in
+theorem range5a6s0 : test 185700 5 6 hits5 mods5 (-465) 465=true := by decide +kernel
+
+set_option maxHeartbeats 70000000 in
+set_option maxRecDepth 90000 in
+theorem range5a6s1 : test 185700 5 6 hits5 mods5 0 466=true := by decide +kernel
+
+end A366724.Ark
+#print axioms A366724.Ark.range5a6s0
+#print axioms A366724.Ark.range5a6s1

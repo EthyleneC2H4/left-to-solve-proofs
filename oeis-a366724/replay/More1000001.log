@@ -1,0 +1,25 @@
+A366724.Through1000001.beyond : ∃ C,
+  (∀ (n : ℕ), 0 < C n) ∧
+    ((∀ (n : ℕ), 1 < n → 24 * ↑(OMA.S_oeis_a366724.firstIdx n) = (↑n - 1) * (↑n ^ 3 + 3 * ↑n ^ 2 - 10 * ↑n + 72)) ↔
+      A366724.Mirror.Left ∧ A366724.Dec26.FarOrdinary 1000000 C ∧ A366724.Dec26.FarPath 1000000)
+'A366724.Through1000001.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Through1000001.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Through1000001.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+       43.79 real         2.69 user         6.70 sys
+          4534943744  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              492988  page reclaims
+              240237  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               14876  voluntary context switches
+              337845  involuntary context switches
+         63738880955  instructions retired
+         29343071344  cycles elapsed
+           922019824  peak memory footprint

@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style.tex}
+\title[A135508.R3.H2 的反例]{A135508 的两素因子归约在 \(m=9\) 处的反例}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+原归约 R3 的 H2 要求为至多两个素因子的短因子分解构造一个较早的素数见证。\(m=9\) 满足所有前提，唯一可能的候选 \(q=3,s=7\) 却使 \(s-2\) 为素数。另一反例为 \(m=21\)。
+\end{abstract}
+\maketitle
+
+\section{原声明}
+
+令 \(\Omega(m)\) 为按重数计的素因子个数，\(\ell(m)\) 为最小素因子。R3.H2 对满足
+\[
+ 5\le m,\qquad m\text{ 合数},\qquad m+2\text{ 为素数},
+ \qquad \Omega(m)\le2,\qquad m<\ell(m)^4
+\]
+的每个 \(m\)，要求存在素数 \(q,s\)，使
+\[
+             q\mid m,\qquad s<m,\qquad
+             q\mid s+2,\qquad s-2\text{ 非素数}.
+\]
+自然数中的差按 Lean 的截断减法理解。本反例唯一剩下的候选 \(s\) 大于二，因此通常的整数减法即可。精确声明来自上游 R3 \cite{r3}。
+
+\section{反例与有限枚举}
+
+\begin{theorem}
+\(m=9\) 和 \(m=21\) 均使 R3.H2 失败。
+\end{theorem}
+
+\begin{proof}
+先取 \(m=9\)。有 \(\Omega(m)=2\)，\(\ell(m)=3\)，\(9<81\)，且 \(m+2=11\) 为素数。由 \(q\mid9\) 及 \(q\) 为素数知 \(q=3\)。所需的 \(s\) 只能是 \(2,3,5,7\)。其中只有 \(7+2\) 可被三整除，但 \(7-2=5\) 为素数。
+
+再取 \(m=21=3\cdot7\)。此时 \(m+2=23\)，且 \(21<81\)。对 \(q=3\)，小于 \(21\) 且满足 \(3\mid s+2\) 的素数为 \(7,13,19\)，其减二分别为 \(5,11,17\)。对 \(q=7\)，\(s+2\) 必为 \(7,14,21\) 之一，素数候选只有 \(5,19\)，其减二为 \(3,17\)。每一种情况均违背见证条件。
+\end{proof}
+
+\section{Lean 证据与修订后的目标}
+
+归档的 \decl{OMA.disproof} 取 \(m=9\)，用
+\(\operatorname{primeFactorsList}(9)=[3,3]\) 强制 \(q=3\)。内核逐项检查小于九的素数，线性整数化简强制 \(s=7\)，最后以 \decl{Nat.Prime 5} 与见证前提矛盾。对 \(21\) 的独立声明为母题目录中的 \decl{A135508Review.h2At21}。jswiergo 在公开审查单中独立手算核对了 \(9\) 的例子 \cite{issue}。
+
+R3 的主证明在调用 H2 前已经获得 \(5\le\ell(m)\)。将此前提补入 H2 会排除这两个反例。修订 H2 还有无界的两素数情形，精确等价条件由 \decl{h2RepairIffRemainingPairs} 给出。母题在这里的实际输入 \(p=11,23\) 仍满足 \(a(p-1)=p\)，见 \decl{parentAtExceptions}。
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{r3} Left to Solve，\href{https://github.com/lefttosolve2/open-math-agents/blob/44f8b98cfceffcdc6724c7b858cf8144dff3f695/reductions/OeisA135508.conjecture.R3.lean}{R3 的固定 Lean 声明}。
+\bibitem{issue} \href{https://github.com/lefttosolve2/open-math-agents/issues/181059}{H2 审查单 \#181059} 和 \href{https://github.com/lefttosolve2/open-math-agents/issues/181059#issuecomment-7337671805}{jswiergo 的手算复核}。
+\end{thebibliography}
+\end{document}

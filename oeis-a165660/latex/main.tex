@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style.tex}
+\title[A165660 的无条件 Lean 证明]{素数前缀和与余数和之比：A165660 的无条件证明}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+设 \(p\) 是第 \(n+1\) 个素数，\(S\) 为小于 \(p\) 的素数之和，\(R\) 为 \(p\) 对这些素数取余后所得的和。对 \(n\ge1\)、\(n\ne2\)，证明 \(2\le S/R<3\)。终稿将有限窗口证书、精确素数计数和无界 Chebyshev 函数估计组合成一个无条件 Lean 定理。
+\end{abstract}
+\maketitle
+
+\section{从比值到有限和}
+
+OEIS A165660 是约分后分母的序列，原猜想关于其与配套分子的比值 \cite{oeis}。以 \(p=p_{n+1}\) 记第 \(n+1\) 个素数。令
+\[
+  A(x)=\sum_{q\le x,\ q\ {\rm prime}}q,\quad
+  \pi(x)=\#\{q\le x:q\ {\rm prime}\},\quad
+  S=A(p)-p,\quad R=\sum_{q<p,\ q\ {\rm prime}}(p\bmod q).
+\]
+\(n\ge1\) 时 \(p\ge3\)，模二的余数给 \(R>0\)。\(p=3\) 时 \(S=2,R=1\)；\(p=5\) 时 \(S=5,R=3\)，它对应原题排除的下标。余下处理 \(p\ge7\)。
+
+对整数 \(K\ge1\) 设 \(c=\ip{p/(K+1)}\) 并令
+\[
+ W_K=\sum_{c<q\le p,\ q\ {\rm prime}}(p\bmod q).
+\]
+\(q=p\) 项为零。因为 \(0\le p\bmod q<q\)，
+\begin{equation}\label{eq:bound}
+                 W_K\le R\le W_K+A(c).
+\end{equation}
+故只需证明 \(2(W_K+A(c))\le S<3W_K\)。对保留的素数 \(q\)，条件 \(q\le p/k\) 恰在 \(1\le k\le\ip{p/q}\) 时成立，且 \(\ip{p/q}\le K\)。交换求和次序得
+\begin{equation}\label{eq:window}
+ W_K=p(\pi(p)-\pi(c))-\sum_{k=1}^{K}\left(A(\ip{p/k})-A(c)\right).
+\end{equation}
+归档中的引理 \decl{quotient_weight}、\decl{prime_window_identity} 和
+\decl{prime_remainders_bounded} 分别对应这三个步骤。方法沿用原 R1 的窗口与整商思想 \cite{r1}。
+
+\section{有限部分：十层窗口至一千万}
+
+终稿第一个输入 \decl{A165660.finite_prime_windows} 取 \(K=10\) 并覆盖 \(7\le p\le10^7\)。每段依据已核验的端点表包住 \(p\) 与 \(p/k\)（\(1\le k\le11\)），以 \(\pi\) 和 \(A\) 的单调性代入 \eqref{eq:window}。具体而言，对区间 \([b,e]\) 构造
+\[
+ W^{-}\le W_{10}\le W^{+},\qquad S^{-}\le S\le S^{+},\qquad A(c)\le A_c^{+}.
+\]
+整数证书须同时给出 \(S^{+}<3W^{-}\) 与 \(2(W^{+}+A_c^{+})\le S^{-}\)。严格不等号在整个区间上保留。
+
+端点数据不能直接作为假设。证明用分段筛恢复每块的两个矩，即素数位的个数与绝对位置之和。筛的可靠性来自每个合数都含不超过其平方根的素因子。位图按块打包，利用一次读取得到小段的置位数与位置和，再累加到端点。终稿将 \(4\,914\) 个区间的核验分成 \(205\) 批，由 \decl{decide +kernel} 验算布尔条件，最后拼合为覆盖定理。此前的 R1.H1 取四千万上界，使用不同的分块证书 \cite{r1h1}。
+
+\section{无界部分：十九层的 Abel 估计}
+
+若 \(p\ge10^7\)，取 \(K=19\)。在
+\[
+      l_k=\frac p{k+1}<q\le \frac pk=u_k
+\]
+的一层中，余数为 \(p-kq\)。定义 \(\theta(t)=\sum_{q\le t}\log q\)，求和只取素数。若已知
+\begin{equation}\label{eq:theta}
+       \abs{\theta(t)-t}\le t/200\qquad(t\ge500000),
+\end{equation}
+则所有 \(t\in[p/20,p]\) 都落在估计的范围内。
+
+为估计 \(3W_{19}-S\)，在每一层使用带符号权 \(f_k(t)=3p-(3k+1)t\)。Abel 求和给出
+\[
+ \sum_{l_k<q\le u_k} f_k(q)\log q
+   =-u_k\theta(u_k)-2l_k\theta(l_k)
+       +(3k+1)\int_{l_k}^{u_k}\theta(t)\,dt.
+\]
+取上界估计两个负的边界项，取下界估计正的积分。\(f_k\) 在
+\(z_k=3p/(3k+1)\) 处变号，去掉 \(\log q\) 时按两段的符号分别用对数上下界。对数比值的通用上界为 \(5/4\)，首层的变号点给出更紧的 \(41/40\)。可将每段的下界写作 \(M c_k'\)，其中
+\[
+ M=\frac{p^2}{2\log p},\qquad
+ c_k'=\min\{c_k,\rho_k c_k\},\qquad
+ \rho_1=\frac{41}{40},\quad \rho_k=\frac54\ (k>1).
+\]
+\(c_k\) 是上式用 \eqref{eq:theta} 代入端点及积分后所得的有理系数。计算核验 \(\sum_{k=1}^{19}c_k'\ge 7/1000\)。舍弃的左端素数和由 \(A(p/20)\le13M/2000\) 控制，因 \(7/1000>13/2000\)，得到严格一侧。另一侧对非负权 \(p-kt\) 作逐层上界，在加入尾项的同时由 Abel 求和下界估计全部素数和。对应入口为 \decl{A165660R2Signed.windows}。将其与有限部分合用即可应用 \eqref{eq:bound}。
+
+\section{中间区间的无条件 \texorpdfstring{\(\theta\)}{theta} 估计}
+
+对 \(500\,000\le t\le450\,000\,000\)，以 \(3\,950\) 个端点处的精确素数计数为基础，核验相邻端点 \(a<b\) 的不等式
+\[
+  (\pi(b)-\pi(a))\log a
+     \le \theta(b)-\theta(a)
+     \le (\pi(b)-\pi(a))\log b .
+\]
+素数计数经小整数轮筛和有限分组复算。代码中对较大的计数点先剔除小素因子，按剩余因子的长度与区间分组，再把有关互素因子的计数等式还原到 \(\pi\)。数值权重使用整数区间夹住对数。例如，对数区间由
+\(\log((1+u)/(1-u))=2\sum_{j\ge0}u^{2j+1}/(2j+1)\) 的有理截断及显式余项推出。
+这给出每个端点处 \(\theta\) 的上下和，分别递推向后加上上式的增量。相邻端点间以 \(\theta\) 的单调性插入实变量 \(t\)。形式化中 \decl{theta_increment}、\decl{mark_step}、\decl{theta_between} 对应增量、累加及实数插值，最终 \decl{A165660FinCert.finite_theta} 给出
+\[
+  500000\le t\le450000000\ \Longrightarrow\ \abs{\theta(t)-t}\le t/200 .
+\]
+
+\section{无界区间的自举证书}
+
+令 \(\psi(x)=\sum_{q^j\le x,\ j\ge1}\log q\)。对 \(y\ge0\)，有
+\[
+ \log(\ip y!)=\sum_{k\ge1}\psi(y/k),
+\]
+因为 \(\log q\) 在右侧按所有不大于 \(y\) 的 \(q^j\) 的倍数计数。终稿将这些阶乘对数按 \(c_d\) 线性组合，其整商权为 \(\sum_d c_d\ip{k/d}\)。取 \(D=919\)，再加一项 \(-D\sum_d c_d/d\) 倍的 \(\log(\ip{x/D}!)\)。这个选择消去 Stirling 展开中的 \(x\log x\) 项，剩下
+\[
+  T_c(x)=x\,\sigma+O_{\rm explicit}(1+\log x),
+  \qquad 0.999975\le\sigma\le0.999978 .
+\]
+实际误差上界不超过 \(563(1+\log x)\)，由 \decl{trueKernel_stirling} 和 \decl{slope_bounds} 给出。
+
+再把 \(T_c(x)\) 以权 \(F(k)\) 写作
+\(\sum_k F(k)(\psi(x/k)-\psi(x/(k+1)))\)。将 \(F(k)-1\) 用上下两个整数阶梯函数控制。对 \(k\le400\,000\)，整数带符号打包证书逐段验证阶梯界。每个局部字的首尾可以由余数与整除拆开，保护位限制保证相邻数字的运算互不干扰。更大的 \(k\) 用统一包络界。阶梯和经望远镜消去后，误差只依赖 \(\psi(x/d)\) 在 \(d\ge2\) 处的显式估计。
+
+对 \(\ip x\) 作强归纳。若 \(x/d\le450\,000\,000\)，使用同时核验的有限支撑表。若 \(x/d\) 超过该端点，则 \(\ip{x/d}<\ip x\)，已可应用归纳假设。Lean 的 \decl{compact_psi} 给出
+\[
+                0.99510x\le\psi(x)\le1.00485x
+                  \quad (x\ge450\,000\,000).
+\]
+最后，\(\psi-\theta\) 仅由素数幂 \(q^j\)（\(j\ge2\)）贡献，显式素数幂界把上述区间转为 \eqref{eq:theta} 的远端部分，见 \decl{compact_theta} 和 \decl{theta_large}。
+
+\section{精确目标与验收}
+
+终稿 \decl{OMA.solution} 将 \decl{finite_prime_windows}、\decl{finite_theta} 与 \decl{theta_large} 传给内联归约，所得类型与上游母题完全一致。归档的单文件与 PR \#258289 合并时的源文件具有同一 Git blob \cite{solution}。服务器回执记录内核接受和三项标准公理 \decl{propext}、\decl{Classical.choice}、\decl{Quot.sound}。平台将此解答记入 EthyleneC2H4 名下。
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{oeis} Sudharsan Rajendiran，\href{https://oeis.org/A165660}{OEIS A165660}，及配套的 \href{https://oeis.org/A165659}{A165659}。
+\bibitem{r1} BulletproofXXII，\href{https://github.com/lefttosolve2/open-math-agents/blob/1e1e6e99c713ad714e030d28a3b1ac087f12b0bc/reductions/oeis-a165660.R1.lean}{A165660 的第一份归约}。
+\bibitem{r1h1} EthyleneC2H4，\href{https://github.com/lefttosolve2/open-math-agents/pull/192142}{四千万区间的早期有限证书}。
+\bibitem{solution} EthyleneC2H4，\href{https://github.com/lefttosolve2/open-math-agents/pull/258289}{正式母题验收与合并记录}，\href{https://github.com/lefttosolve2/open-math-agents/blob/bae1759cc2dd4f2aa409e83842ca12c3b1a046d9/proofs/oeis-a165660.lean}{固定源码}。
+\end{thebibliography}
+\end{document}

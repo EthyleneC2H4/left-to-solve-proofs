@@ -1,0 +1,459 @@
+import GlyphEngine
+
+/- ChartTransfer -/
+section
+namespace A366724.Chart
+open Finset 
+noncomputable section
+
+open Ample Glyph
+variable {d k n j b a y : ℕ} {x m q u z : ℤ} {w : Row}
+
+theorem symbol_at (od : Odd n) (t : q.natAbs ∣ 6) :
+    jacobiSym q n=jacobiSym q (n%24) := by
+  have o' : Odd (n%24) := Nat.odd_iff.mpr (by rw [Nat.odd_iff] at od;omega)
+  rw [jacobiSym.mod_right _ od,jacobiSym.mod_right _ o']
+  rw [Nat.mod_mod_of_dvd n (show 4*q.natAbs ∣ 24 from mul_dvd_mul_left 4 t)]
+
+theorem part_div (h : j ∣ 24) (o : Odd d) :
+    jacobiSym j d=jacobiSym (part j) d ∧ (part j).natAbs ∣ 6 := by
+  have b := Nat.le_of_dvd (by decide) h
+  have t : ∀ i : Fin 25, i.val ∣ 24 → (part i.val).natAbs ∣ 6 ∧
+      ((i.val:ℤ)=part i.val ∨ (i.val:ℤ)=4*part i.val) := by decide +kernel
+  obtain ⟨a,k⟩ := t ⟨j,by omega⟩ h
+  dsimp only at a k
+  refine ⟨?_,a⟩
+  rcases k with y|y
+  · exact congrArg (fun t ↦ jacobiSym t d) y
+  exact (congrArg (fun t ↦ jacobiSym t d) y).trans (by
+    rw [jacobiSym.mul_left,jacobiSym.at_four o,one_mul])
+
+theorem exchange (od : Odd d) (on' : Odd n) :
+    jacobiSym d n=flip d n*jacobiSym n d := by
+  have e := flip_eq od on'
+  rw [Int.natCast_mod,← jacobiSym.mod_left] at e
+  exact e.symm
+
+theorem sign_exchange (h : x=j*(n:ℤ)) (od : Odd d) (on' : Odd n)
+    (g : jacobiSym (j:ℤ) d ≠ 0) :
+    jacobiSym (q*d) n=jacobiSym q n*flip d n*jacobiSym j d*jacobiSym x d := by
+  have e := jacobiSym.trichotomy j d
+  rw [h,jacobiSym.mul_left,exchange od on',jacobiSym.mul_left (j:ℤ)]
+  rcases e with e|e|e
+  · exact (g e).elim
+  · rw [e];ring
+  rw [e];ring
+
+end
+end A366724.Chart
+#print axioms A366724.Chart.symbol_at
+#print axioms A366724.Chart.part_div
+#print axioms A366724.Chart.exchange
+#print axioms A366724.Chart.sign_exchange
+end
+
+/- ChartSigns -/
+section
+namespace A366724.Chart
+open Finset 
+noncomputable section
+
+open Ample Glyph
+variable {d k n j b a y : ℕ} {x m q u z : ℤ} {w : Row}
+
+def code (d n j : ℕ) (q : ℤ) : ℤ :=
+  if n%2=1 ∧ n%3≠0 then
+    result q (n%24) * Glyph.flip d n * result (part j) d
+  else 0
+
+theorem sound_code (o : Odd d) (h : x=j*(n:ℤ))
+    (t : q.natAbs ∣ 6) (p : j ∣ 24) (r : n%24=a%24)
+    (b : code (d%24) a j q ≠ 0) :
+    n%2=1 ∧ n%3≠0 ∧
+    jacobiSym (q*d) n=code (d%24) a j q*jacobiSym x d := by
+  unfold code at b ⊢
+  split at b
+  · rename_i v
+    rw [if_pos v]
+    have fn : n%2=1 := by omega
+    have o' := Nat.odd_iff.mpr fn
+    obtain ⟨l,g⟩ := part_div p o
+    have z := result_eq (Nat.odd_iff.mpr (show d%24%2=1 by rw [Nat.odd_iff] at o;omega))
+      (right_ne_zero_of_mul b)
+    have e := result_eq (Nat.odd_iff.mpr (show a%24%2=1 by omega))
+      (left_ne_zero_of_mul (left_ne_zero_of_mul b))
+    have v₁ : jacobiSym j d = result (part j) (d%24) := by
+      rw [l,z,symbol_at o g]
+    have v₂ : jacobiSym q n = result q (a%24) := by rw [e,symbol_at o' t,r]
+    have v₃ : Glyph.flip d n=Glyph.flip (d%24) a := by
+      unfold Glyph.flip
+      rw [show d%24%4=d%4 by omega,show n%4=a%4 by omega]
+    refine ⟨fn,by omega,?_⟩
+    rw [sign_exchange h o o' (by rw [v₁];exact right_ne_zero_of_mul b),
+      v₁,v₂,v₃]
+  exact (b rfl).elim
+
+def localCode (d : ℕ) (q : ℤ) (x : ℤ) : ℤ :=
+  let a := (x%576).toNat
+  let j := a.gcd 24
+  code d (a/j) j q
+
+theorem local_law {y : ℤ} (o : Odd d) (t : q.natAbs ∣ 6)
+    (l : 0 < x) (h : x ≡ y [ZMOD 576]) (b : localCode (d%24) q y ≠ 0) :
+    ∃ n : ℕ, (n:ℤ) ∣ x ∧ 0 < n ∧ n%2=1 ∧ n%3≠0 ∧
+    jacobiSym (q*d) n=localCode (d%24) q y*jacobiSym x d := by
+  let a := (y%576).toNat
+  let j := a.gcd 24
+  have p : j ∣ 24 := Nat.gcd_dvd_right _ _
+  have jp : 0 < j := Nat.pos_of_dvd_of_pos p (by decide)
+  have v : x.toNat%576=a := by
+    change x%576=y%576 at h
+    unfold a
+    omega
+  have g : x.toNat=a+576*(x.toNat/576) := by omega
+  obtain ⟨u,t₀⟩ := p
+  let n := a/j+24*(u*(x.toNat/576))
+  have w : x.toNat=j*n := by
+    have s : j*(a/j)=a := Nat.mul_div_cancel' (Nat.gcd_dvd_left _ _)
+    unfold n
+    rw [mul_add,s,show j*(24*(u*(x.toNat/576)))=24*(j*u)*(x.toNat/576) by ring,← t₀]
+    exact g
+  have e : x=j*(n:ℤ) := by rw [← Nat.cast_mul,← w,Int.toNat_of_nonneg l.le]
+  refine ⟨n,by rw [e];exact dvd_mul_left _ _,Nat.pos_of_ne_zero (by intro y;rw [y,Nat.cast_zero,mul_zero] at e;omega),?_⟩
+  exact sound_code o e t (show j ∣ 24 from ⟨_,t₀⟩)
+    (show n%24=a/j%24 by unfold n;omega) b
+
+end
+end A366724.Chart
+#print axioms A366724.Chart.sound_code
+#print axioms A366724.Chart.local_law
+end
+
+/- ChartMatch -/
+section
+namespace A366724.Chart
+open Finset 
+noncomputable section
+
+open Ample Glyph
+variable {d k n j b a y : ℕ} {x m q u z : ℤ} {w : Row}
+
+def need (d k i : ℕ) (w : Row) :=
+  localCode d (part (k*w.q)) (w.s*i-w.a)
+
+def showAt (d b : ℕ) (w : Row) := result (w.s*b-w.a) d
+
+theorem match_at (o : Odd d) (h : k ∈ ks) (p : 10 ≤ x)
+    (e : R x=24*k*d*z^2) (i : ℕ) (u : x ≡ i [ZMOD 576]) (v : x ≡ b [ZMOD d])
+    (w : Row) (hw : w ∈ list) : need (d%24) k i w * showAt d b w ≠ -1 := by
+  by_cases y : showAt d b w=0
+  · rw [y,mul_zero];decide
+  by_cases g : need (d%24) k i w=0
+  · rw [g,zero_mul];decide
+  have a := correct _ hw _ h
+  have l : 0 < w.s*x-w.a := by
+    linarith only [a.2.2.2.1,mul_le_mul_of_nonneg_left p a.2.2.2.2.le]
+  obtain ⟨n,t,r,j,m,z⟩ := local_law o a.2.2.1 l ((u.mul_left w.s).sub_right w.a) g
+  have f := permitted (by exact_mod_cast r : (0:ℤ) < n) (by exact_mod_cast j)
+    (by exact_mod_cast m) (t.trans (anchor e a)) a.2.1
+  have b₁ : jacobiSym (w.s*x-w.a) d=showAt d b w := by
+    rw [showAt,result_eq o y,jacobiSym.mod_left,jacobiSym.mod_left (w.s*b-w.a)]
+    exact congrArg (fun l ↦ jacobiSym l d) ((v.mul_left w.s).sub_right w.a)
+  rw [Int.toNat_natCast,z,b₁] at f
+  exact f
+
+end
+end A366724.Chart
+#print axioms A366724.Chart.match_at
+end
+
+/- ChartBits -/
+section
+namespace A366724.Chart
+open Finset 
+noncomputable section
+
+open Ample Glyph
+variable {d k n j b a y : ℕ} {x m q u z : ℤ} {w : Row}
+
+def band : ℕ → ℕ
+  | 0 => 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  | 1 => 0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+  | 2 => 0xf0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0
+  | 3 => 0xff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00
+  | 4 => 0xffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000ffff0000
+  | 5 => 0xffffffff00000000ffffffff00000000ffffffff00000000ffffffff00000000ffffffff00000000ffffffff00000000ffffffff00000000ffffffff00000000ffffffff00000000ffffffff00000000ffffffff00000000ffffffff00000000ffffffff00000000ffffffff00000000ffffffff00000000ffffffff00000000
+  | 6 => 0xffffffffffffffff0000000000000000ffffffffffffffff0000000000000000ffffffffffffffff0000000000000000ffffffffffffffff0000000000000000ffffffffffffffff0000000000000000ffffffffffffffff0000000000000000ffffffffffffffff0000000000000000ffffffffffffffff0000000000000000
+  | 7 => 0xffffffffffffffffffffffffffffffff00000000000000000000000000000000ffffffffffffffffffffffffffffffff00000000000000000000000000000000ffffffffffffffffffffffffffffffff00000000000000000000000000000000ffffffffffffffffffffffffffffffff00000000000000000000000000000000
+  | 8 => 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000000000000000000000000000000000000000000000000000
+  | 9 => 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  | _ => 0
+
+set_option maxHeartbeats 3700000 in
+set_option maxRecDepth 9000 in
+theorem bands : ∀ j : Fin 10, ∀ i : Fin 1024,
+    (band j.val).testBit i.val=i.val.testBit j.val := by decide +kernel
+
+def full : ℕ := 2^1024-1
+def rule (j : ℕ) (n : ℤ) : ℕ :=
+  if n= -1 then band j else if n=1 then full ^^^ band j else full
+
+theorem ok (j i : ℕ) (h : j < 10) (s : i < 1024)
+    (l : q= -1 → i.testBit j=true) (r : q=1 → i.testBit j=false) :
+    (rule j q).testBit i=true := by
+  have a : (band j).testBit i=i.testBit j := bands ⟨j,h⟩ ⟨i,s⟩
+  have b : full.testBit i=true := by rw [full,Nat.testBit_two_pow_sub_one,decide_eq_true s]
+  unfold rule
+  split
+  · exact a.trans (l ‹_›)
+  split
+  · rw [Nat.testBit_xor,b,a,r ‹_›]
+    rfl
+  exact b
+
+def mask (f : Row → ℤ) : ℕ → List Row → ℕ
+  | _, [] => full
+  | j, w::l => rule j (f w) &&& mask f (j+1) l
+
+def word (f g : Row → ℤ) : List Row → ℕ
+  | [] => 0
+  | w::l => Nat.bit (decide (f w= -1 ∨ g w= -1)) (word f g l)
+
+theorem width (f g : Row → ℤ) (l : List Row) : word f g l < 2^l.length := by
+  induction l with
+  | nil => exact Nat.one_pos
+  | cons w l ih =>
+    rw [word,List.length_cons,pow_succ]
+    cases decide (f w= -1 ∨ g w= -1) <;> simp [Nat.bit] <;> omega
+
+end
+end A366724.Chart
+#print axioms A366724.Chart.bands
+#print axioms A366724.Chart.ok
+#print axioms A366724.Chart.width
+end
+
+/- ChartMask -/
+section
+namespace A366724.Chart
+open Finset 
+noncomputable section
+
+open Ample Glyph
+variable {d k n j b a y : ℕ} {x m q u z : ℤ} {w : Row}
+
+theorem joint (f g : Row → ℤ) (l : List Row) (i j : ℕ) (h : i < 1024)
+    (s : j+l.length ≤ 10) (v : ∀ n, i.testBit (j+n)=(word f g l).testBit n)
+    (b : ∀ r ∈ l, f r*g r ≠ -1) :
+    (mask f j l).testBit i=true ∧ (mask g j l).testBit i=true := by
+  induction l generalizing j with
+  | nil =>
+    have e : full.testBit i=true := by rw [full,Nat.testBit_two_pow_sub_one,decide_eq_true h]
+    exact ⟨e,e⟩
+  | cons w l ih =>
+    rw [List.length_cons] at s
+    have t : i.testBit j=decide (f w= -1 ∨ g w= -1) := by
+      simpa only [Nat.add_zero,word,Nat.testBit_bit_zero] using v 0
+    have k := b w List.mem_cons_self
+    have p : (rule j (f w)).testBit i=true := by
+      apply ok _ _ (by omega) h
+      · exact fun a ↦ t.trans (decide_eq_true (Or.inl a))
+      intro a
+      rw [a] at k
+      simp only [one_mul] at k
+      simp [t,k,a]
+    have q : (rule j (g w)).testBit i=true := by
+      apply ok _ _ (by omega) h
+      · exact fun a ↦ t.trans (decide_eq_true (Or.inr a))
+      intro a
+      rw [a] at k
+      simp only [mul_one] at k
+      simp [t,k,a]
+    obtain ⟨a,c⟩ := ih (j+1) (by omega) (fun n ↦ by
+      rw [show j+1+n=j+(n+1) by omega,v,word,Nat.testBit_bit_succ])
+      (fun r u ↦ b r (List.mem_cons_of_mem _ u))
+    rw [mask,mask,Nat.testBit_and,Nat.testBit_and,a,c,p,q]
+    exact ⟨rfl,rfl⟩
+
+theorem overlap (f g : Row → ℤ) (b : ∀ r ∈ list, f r*g r ≠ -1) :
+    ∃ i : ℕ, (mask f 0 list).testBit i=true ∧ (mask g 0 list).testBit i=true := by
+  exact ⟨_,joint f g list (word f g list) 0 (width f g list)
+    (by decide) (fun n ↦ by rw [Nat.zero_add]) b⟩
+
+end
+end A366724.Chart
+#print axioms A366724.Chart.joint
+#print axioms A366724.Chart.overlap
+end
+
+/- ChartUnion -/
+section
+namespace A366724.Chart
+open Finset 
+noncomputable section
+
+open Ample Glyph
+variable {d k n j b a y : ℕ} {x m q u z : ℤ} {w : Row}
+
+def combine (f : ℕ → ℕ) : List ℕ → ℕ
+  | [] => 0
+  | a::l => f a ||| combine f l
+
+theorem see {m : List ℕ} (f : ℕ → ℕ) (h : a ∈ m)
+    (e : (f a).testBit n=true) : (combine f m).testBit n=true := by
+  induction m with
+  | nil => simp at h
+  | cons b l ih =>
+    rw [combine,Nat.testBit_or]
+    rcases List.mem_cons.mp h with g|g
+    · rw [← g,e];rfl
+    rw [ih g,Bool.or_true]
+
+def slot (d k i : ℕ) := if choices d k i then mask (need d k i) 0 list else 0
+def table (d k : ℕ) := combine (slot d k) (List.range 576)
+def column (d b : ℕ) := mask (showAt d b) 0 list
+
+theorem choice_mod (d k i : ℕ) : choices (d%24) k i=choices d k i := by
+  have h (j : ℕ) : j*(24*k*(d%24))%576=j*(24*k*d)%576 := by
+    rw [← mul_assoc,← mul_assoc]
+    apply Nat.modEq_iff_dvd.mpr
+    simp only [Nat.cast_mul,Nat.cast_ofNat]
+    have e : ((d%24:ℕ):ℤ)=d-24*((d/24:ℕ):ℤ) := by omega
+    rw [e]
+    exact ⟨j*k*((d/24:ℕ):ℤ),by ring⟩
+  have s := h 1
+  rw [one_mul,one_mul] at s
+  unfold choices
+  dsimp only
+  rw [s,h,h,h,h]
+
+theorem visible (o : Odd d) (h : k ∈ ks) (p : 10 ≤ x)
+    (e : R x=24*k*d*z^2) (v : x ≡ b [ZMOD d]) :
+    table (d%24) k &&& column d b ≠ 0 := by
+  let i := (x%576).toNat
+  have u : x ≡ i [ZMOD 576] := by
+    change x%576=(i:ℤ)%576
+    unfold i
+    omega
+  have s : choices (d%24) k i=true := by
+    rw [choice_mod]
+    have w := check_choices (d:=1) (k:=k*d) (x:=x) (y:=z) (n:=i)
+      (by rwa [Nat.cast_one,mul_one]) (by push_cast;rw [e];ring)
+    simpa only [choices,mul_one,mul_assoc] using w
+  obtain ⟨a,m,n⟩ := overlap _ _ (match_at o h p e i u v)
+  have t := see (slot (d%24) k) (m:=List.range 576)
+    (List.mem_range.mpr (show i < 576 by unfold i;omega)) (n:=a) (by rw [slot,s];exact m)
+  intro f
+  have r : (table (d%24) k &&& column d b).testBit a=true := by
+    rw [Nat.testBit_and,table,column,t,n];rfl
+  rw [f] at r
+  simp at r
+
+end
+end A366724.Chart
+#print axioms A366724.Chart.see
+#print axioms A366724.Chart.choice_mod
+#print axioms A366724.Chart.visible
+end
+
+/- ChartCache -/
+section
+namespace A366724.Chart
+open Finset 
+noncomputable section
+
+open Ample Glyph
+variable {d k n j b a y : ℕ} {x m q u z : ℤ} {w : Row}
+
+def saved : ℕ → ℕ → ℕ
+  | 1, 1 => 0x10100000000000011110000070700000101000022002000111100002707200001010000000000001111000027072200010100002200200011bb00b0270722000000000000000000008844cc000000cc0080040c2200000d00884fcce2000fcd0000000000000055000000002200005500800f0c2200005d00bb0f0c2200005d
+  | 1, 2 => 0x10080000100000000000000000000000009108b000110000009100a00000000000bb881100000000000000010000000000190800000000000011000000001080b08d918bb08080000088800b0000001001f19df0d991800001f190f05108000a00bf8d1b0808800b0089800b08000000019d8d18098000000191801001
+  | 1, 3 => 0x500020200000000050002021100003000000232110000300000a232a000a00000000202000a00000000020211005530500002321100003000000232200020080a0a05002000200800000500110000008a0a400011f0000080f04000200020080a0a05002000200800000500110055008a0a40001100000080004000
+  | 1, 4 => 0x10100000000000011110000070700000101000022000000111100002707000001010000000000001111000027070000010100002200000011bb0000270700000000000000000000000000cc000000cc0000000c2200000d00000fcc22000fcd0000000000000055000000002200005500000f0c2200005d00bb0f0c2200005d
+  | 1, 6 => 0xc000000000000000c0000a0a00002200004000000040220000400a0a00405000d000005000005000d0000a000055220000400000004022000040000a00400a0040400a000000000040400000000022004240000f000a220042400002000a00004040000000000000404000000055220042400002000a220042400002000a
+  | 1, 12 => 0x50002020000000005000202110000300000023211000030000002320000000000000202000000000000020211005530000002321100003000000232000000000a0a05000000000000000500110000000a0a000011f0000000f00000000000000a0a05000000000000000500110055000a0a00001100000000000000
+  | 5, 1 => 0x202088052120000527278a07013088b520200000b0a010012727020204070003202088052120000027278e0701200c00a870fdf1202000012777a2f200000001000488000004000002068800000088100000c0001000c0000202c0000002c00000048800000000000e068f030c000f038800dd510000c00022e2c0500000c000
+  | 5, 2 => 0x6200ee00000000006200ee00000000002200aa00000b000f2200aa00000b000f4400440000d0000040004400000000dd46000a000000000002004e00000000000d0d44004444003000004400040400300d0d2000444420000000200004042000000df6004444223300004400040400fd0d0022b0444422b30000640004042000
+  | 5, 3 => 0x2000000054100000200000005410005007008000931000000700800a931000002000000054100000200000005410000007008000931000aa0700800093100a0a400000a04c000000400000a04c000a0a00000005000000000000000000000a0f400500004c0000f0400000f04c000a0a00000000000000aa000000000000
+  | 5, 4 => 0x202088052020000527278a070000880520200000202000002727020200000000202088052020000027278e0700000c00a870fdf1202000002777a2f200000000000088000000000002028800000088000000c0000000c0000202c0000000c00000008800000000000e028f030c000f038800dd510000c0000202c0500000c000
+  | 5, 6 => 0x8000e08008800000a000e0800880000000800000008000a000800000008000008000eaa0088000a0a000e0800880000000800000008000a0a0800000008000000080800008800000008080000880000000808000000000000080800000000000f080aaa008800000a080a00008a000a0008080a0000000000080800000000
+  | 5, 12 => 0x541000000000000054100000070000001310000007000000131000000000000054100000000000005410000007000000131000aa0700000013100a0a000000a044000000000000a044000a0a00000000000000000000000000000a0a00000000440000f0000000f044000a0a00000000000000aa000000000000
+  | 7, 1 => 0xeee00008daa000000ae0000082a00000eee0001f8c9000000ea0001f8c900000e0e001188bb0000bbcc000008ee07000fee001188d90000f0ec0001f8ef00007002000000330000002200000b320000000000000011000000220000000000000002000000320000bb020000003200000000000000000000000000000022
+  | 7, 2 => 0x10107000101050111000701110107011000000100000001000000110000000101001780b0011081b10007101001000110f080f1e001188bb0f080f1b080b001100001010000010110001181b00000011000010100000101001001b1800000000000010110000101101011b1b0000001101001710001188bb01011f1b00010000
+  | 7, 3 => 0x404a011048000000404a01104800000040400000000800004040000000080000455a011048000000404a011048000000404000000008000040f0000000f800020000011000000a02000051500000500000000030000000300000507a0000003a055001100000000a00005150000000000000003000000030000050700000003
+  | 7, 4 => 0xeae000088aa000000aa0000082a00000eee0000f8c8000000ea0000f8c800000e0e000088aa0000bbcc000008ee00000eee000088c80000f0ec0000f8ee000000000000002200000000000000220000000000000000000000000000000000000000000000220000bb000000002200000000000000000000000000000022
+  | 7, 6 => 0x2052700000000000200220000000000400555000000000040005000000000a0020027a0000000000200220000000000f00550000000000040005055000000000000222a200e00000000222a200e00000000042020000400000004202000040000002220200c000000002220200c0000000004202050040000000475200004
+  | 7, 12 => 0x404a011000000000404a01100000000040400000000000004040000000000000455a011000000000404a011000000000404000000000000040f0000000f00000000001100000000000005150000000000000003000000030000050700000003a055001100000000a00005150000000000000003000000030000050700000003
+  | 11, 1 => 0x4044e4ec000f070c010f07000880c0004044e4e00884c4000884c4a11dd008804044e6e000040400000404000c80c4004044e4e00884d4000004c4000041004000014a40004d00480b4c0b400880000000b050f00880002008b050f11dd10ac002044f4000410a4000000a020e920e00001040601880b0800010002
+  | 11, 2 => 0x223300002f0000000003000000000044223b0000220b004402000000020000000003000000000044000300000000004402000000020000440200dd00020000000202000000000000222200000b0b00440242400050000044226240005b0b00000246440055000044222244005f0000d402f64400d50000d422f2dd00550b
+  | 11, 3 => 0x8080000000000000808f0000050f00a08080000000440004808000000044000480850000000000008085aa00000000008080000000440004808000000044000400000000000000000000000000000505010030200044b000010030200044b5050000000000000000a000aa0000000505010030200044b000010030200044b505
+  | 11, 4 => 0x4044e4ec000f070c000f07000880c0004044e4e00884c4000884c4a11dd008804044e4e000040400000404000880c0004044e4e00884c4000004c4000000000000004a40000c0000000c0a000880000000a050f00880000008a050f11dd00a8000004a4000000a0000000a000880000000004040088000000000000
+  | 11, 6 => 0xf005500000000000500050a0000000a088000500000000008800000000000000000505000000000000000000000000008805af00000000008a000000000000011100d000000000011100d00000800001898008000080000189800800000000011100d000000000011100d000008000018980aa0000800001898008
+  | 11, 12 => 0x8080000000000000808f0000000f00008080000000440000808000000044000080850000000000008085aa00000000008080000000440000808000000044000000000000000000000000000000000505000030000044b000000030000044b50500000000000000000000aa0000000505000030000044b000000030000044b505
+  | 13, 1 => 0x11000010020200000b2b00112222700011020000027288501b2b00112b22885000000010020288550b0b0010222200551002f0ee020288551b0bf0002222885500000c0000000c0000000c0000000c000000000000408800000000000040880000000c0000008c000000cc0f0044cc0f000000ee00408800d000cc000044cc00
+  | 13, 2 => 0x40400002000a000000000002000a000040444000f044f05040000000f044f052400a030e020e0002000a0006400ee22000420000400640000000000040044004e4e06040000020040400200004002004e4e440702004e004040000342004e034e72c6f040000200404002004440ee22624e7047200074404040000340404400
+  | 13, 3 => 0x8003901000070000800390100007000a00045010000020000004501050002000800390100007000080039010000700000004501000002005500450100000200050500005000000000000000500000000505c4000a0004000000c400000004000f050a0000000000f0000000f00000000505c400000004005500c40000000400
+  | 13, 4 => 0x20200000b0b00002222000000000000020288500b0b00002222885000000000020288550b0b0000222200550000f0ee020288550b0bf0002222885500000c0000000c0000000c0000000c000000000000008800000000000000880000000c0000008c000000cc0f0000cc0f000000ee000088000000cc000000cc00
+  | 13, 6 => 0x800000008000050080000000800080008800008000e080058800008000e00000800000558000050580000000800080008800008000e085058800008000e000000000000080800000000000008080000088000000808000008800000080800f00050000558080050005000000808500058800000580800000880000008080
+  | 13, 12 => 0x310100007000000031010000700000004501000000000000450100000000000031010000700000003101000070000000450100000000550045010000000005050000500000000000000050000000050544000000000000004400000000000505000000000000f0000000f000000005054400000000005500440000000000
+  | 17, 1 => 0x3210020032100200220002001b1b010110100000101000000000000c1b9b050d3210020010100000220002001b1b01011010000510100000774472451b1b0101220000d0220840d0220000d0010940d00000000000000000000c030f15dd0f8f220840d0000840c0220000d0010940c000050a0f0000000077452a0f01010000
+  | 17, 2 => 0x110000000000000011000000000000000000000000000000000000000000000011000000007700001100000000000000110000000000000000000000000000009988fb11000e70119908ab10000000108888bb110ee000f18808ba0000e000f0998801100e7f001019081110000000179988b0000e0e00008808b10000000000
+  | 17, 3 => 0x2023110a000300002023110a00030000202000000000000020200000005000502073110000030500202311000003000020aa00a000000000202000000000080004001505000008000400110000000000500007050280f0005000f200028008000400150500000800040011000000000050aa070502800000500002000280
+  | 17, 4 => 0x3210000032100000220000001b1b010110100000101000000000000c1b1b010d3210000010100000220000001b1b01011010000510100000774422051b1b0101220000d0220000d0220000d0010100d00000000000000000000c030f010d030f220000d0000000c0220000d0010100c000050a0f0000000077452a0f01010000
+  | 17, 6 => 0x42200000400000004270500040000000000000c000000000005050c0000a000a4a200000400a000a42205aa040000000000000c000000000005000c00002500a022052404002000a022002404000000000f0004040000000000000404002000a022002404002000a02200ae0400000000000004040000000000000404
+  | 17, 12 => 0x2023110a000300002023110a00030000202000000000000020200000000000002023110000030000202311000003000020aa000000000000202000000000000000001505000000000000110000000000500005050000f0005000f000000000000000150500000000000011000000000050aa050500000000500000000000
+  | 19, 1 => 0xc4440088cd0d0000ccf40088ccf00000444400000d0d0000cc040000cc00ee00c4440088cd0d0000c4040088c0000000444400880d0d0000040400000000001000aa00880000001100aa70880000000000aa00400f40001100aa00400f40ee10002200ccb0440010002000881100d000d02a00cc01440000000f00401140
+  | 19, 2 => 0x44200000472c0f0000200000442202020007040200073400000000000002320000200000442000000020000044200240005000000000704000503022ee0274044425000444252704000504064627270000022000002220000000000202272704002520004420240400050000462427f020f0a0004020e0f020f0a022ee2764
+  | 19, 3 => 0x440040080800000f4400400f0a5000000000000808000000000000080800000a440040080800000a440055080800000000000008080000000000000808000000440b001000030200440b0010000b0a00000000000000000000000000000a0a00440b001000030200540b5510000b0a00000000000000000000000000000a0a
+  | 19, 4 => 0xc4440088cd0d0000ccf40088ccf00000444400000d0d0000cc040000cc00ee00c4440088cd0d0000c4040088c0000000444400880d0d0000040400000000000000aa00880000000000aa00880000000000aa00000f00000000aa00000f00ee0000000088000000000000008800000000000a008800000000000a00000000
+  | 19, 6 => 0x880000f000a00a00880000a000a0000050000000500a0000000000000000000088000000000a0a00880000000000000000000000005f0a0000000005000000109808800000080010980880000008001011000d000000001011000d00000000109808800000080010980880000008001011000d000055001011000d00000000
+  | 19, 12 => 0x440000080800000f4400000f080000000000000808000000000000080800000a440000080800000a440055080800000000000008080000000000000808000000440b000000030000440b0000000b0a00000000000000000000000000000a0a00440b000000030000440b5500000b0a00000000000000000000000000000a0a
+  | 23, 1 => 0x8188d9d0004020e0010809c0010809e08088daf00a050f2000080a200a0d0f008188d9f0000000e0032c4ff0000808e080b8daf0000004000c0b0f200c0b0f0001088b80000000400000000000204070000082b000000a200000023000000a0000008080000000000224477000000000001082b00000020000000e3000000e1
+  | 23, 2 => 0x100000001000000010000000100010011010007000001001101000700000007111100771100110001110055010007001f110077110017001f1700570000000000000001010000070000001111000000110000010100000017000011110000001100000101000007070000111100000011000077010000071700001111
+  | 23, 3 => 0x8004040000000000800404000004008000040400a114008000040400a11aa0008004040000000000850404000004008000040400a114f0800004f400a11000000300000503000000a3a0000003a000000000200001100000a0a02500011aa5000300000003000500a3a00000030000000000200001100000a0a02000011
+  | 23, 4 => 0x8088d8d0000000e0000808c0000808e08088daf00a050f2000080a200a0d0f008088d8f0000000e0022c4ff0000808e08088daf0000000000c0b0f200c0b0f0000008080000000000000000000000000000082a000000a200000022000000a0000008080000000000224477000000000000082a00000000000000e2000000c0
+  | 23, 6 => 0xa0a00040005000000000004000500000a0a00200022000000000020002200500a00005400050000000000040005f000000a002000220000000000aa0022020200400005004502020040000500450202c000000000220202c00000000022020200400000004002020040000000400202c000000000a20202c00000aa0022
+  | 23, 12 => 0x4040000000000000404000000000000040400a110000000040400a11aa0000004040000000000000404000000000000040400a110f0000004f400a11000000300000003000000a3a00000030000000000000001100000a0a00000011aa5000300000003000500a3a00000030000000000000001100000a0a00000011
+  | _, _ => 0
+
+def keys : List ℕ := [1,5,7,11,13,17,19,23]
+theorem key (h : Odd d) (k : d%3 ≠ 0) : d%24 ∈ keys := by
+  rw [Nat.odd_iff] at h
+  simp only [keys,List.mem_cons,List.not_mem_nil,or_false]
+  omega
+
+def Cache : Prop := ∀ r ∈ keys, ∀ k ∈ ks, table r k=saved r k
+
+def good (d k b : ℕ) : Bool :=
+  decide (R (b:ℤ)%d=0) && decide (saved (d%24) k &&& column d b ≠ 0)
+
+def may (d k : ℕ) := (List.range d).any (good d k)
+
+theorem must (c : Cache) (o : Odd d) (p : d%3 ≠ 0) (j : k ∈ ks)
+    (l : 10 ≤ x) (e : R x=24*k*d*z^2) : may d k=true := by
+  have dp : 0 < d := by omega
+  let b := x.toNat%d
+  have t : x ≡ b [ZMOD d] := by
+    change x%(d:ℤ)=(b:ℤ)%d
+    unfold b
+    rw [Int.natCast_mod,Int.toNat_of_nonneg (by omega),Int.emod_emod]
+  have m : R (b:ℤ)%d=0 := by
+    have s := t.symm
+    have w : R (b:ℤ) ≡ R x [ZMOD d] :=
+      ((((s.pow 4).add ((Int.ModEq.refl 2).mul (s.pow 3))).sub
+        ((Int.ModEq.refl 13).mul (s.pow 2))).add ((Int.ModEq.refl 82).mul s)).sub (Int.ModEq.refl 96)
+    rw [show R (b:ℤ)%d=R x%d from w,e]
+    exact Int.emod_eq_zero_of_dvd (dvd_mul_of_dvd_left (dvd_mul_left _ _) _)
+  apply List.any_eq_true.mpr
+  refine ⟨b,List.mem_range.mpr (Nat.mod_lt _ dp),Bool.and_eq_true_iff.mpr
+    ⟨decide_eq_true m,decide_eq_true ?_⟩⟩
+  rw [← c _ (key o p) _ j]
+  exact visible o j l e t
+
+end
+end A366724.Chart
+#print axioms A366724.Chart.key
+#print axioms A366724.Chart.must
+end
+
+

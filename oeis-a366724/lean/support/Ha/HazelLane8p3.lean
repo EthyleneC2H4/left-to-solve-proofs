@@ -1,0 +1,162 @@
+import HazelSieve
+namespace A366724.Rowan.Hazel
+
+def stored8p3 : List Ark.Mod := [
+ ⟨5,3,0xc7707a⟩,
+ ⟨7,2,0xfdbfd35b131f⟩,
+ ⟨11,10,0x1c796eb8b2dd7165bee28b6dcf16df8⟩,
+ ⟨13,11,0x1e9dca3662a84b62921405fc9191f0eed51286123cd⟩,
+ ⟨17,8,0xa9492ce6b17f3f9f5f7ead8ffd5f7c37f7b4ed332654db35cf540fba7bcafb3118beeb5e⟩,
+ ⟨19,3,0x1f62ad41f340ae847bd894933e989d72915d8f36532c09d233d434f5d047e02ecde3998e25727ded840a92967d7⟩,
+ ⟨23,18,0x1e1bfdab4a5d488a571c223bf57974112bb3dc10b7dec7a54dbb21f292a013eb87f3955bd5a499304de449a2d39bdc05e0112fd99a9eba49eea75e445377b98a3927f⟩,
+ ⟨29,10,0x1be5f61403b98d353c09680f7f1cec3443c5a577343d0b645f36cbcb4461c031ca23d0f75d0d6176ef9bf258f2f284bf8e3dc45c62ad8c236e3c4b6f8f6a8c4b1e6679d55541eaaca1c7d06d469311813c44922f43d4c033fbc1b3a3cf57f28921e33bbca23455cc4c2⟩,
+ ⟨31,1,0x5d64cbdef8d67d16a4533c993d879549b64ddea225233c736f76b6cac4d50ce739a39fbc6a4291ddef13e6f8d582e2bc3bd82957de114b5fb0f85a2ce8569c027311ee89ed686ff3f4eda5265d17f527adcf170e5b7e44fba9e8628317a4d368fbf082589f79791be5acf05a883ab2047db921d475c6a57e⟩,
+ ⟨37,22,0x1192594d9036234796c70bcaa3c0aa292d62051538a243897f13c874632b7d7dcc1d312d296dad2426a4147f0ee1b313a576d50ff151faf14d57c5ce77f6a78e80edad8a16534ca4295a859a231b11164bb227a1031507b056b62564244bad2ffe25ca2fdbf910d370d99801d85190f12b163108434bed5d65d594e4b70fa3dd94aeeee5ade463009ac67b4127567aa854b3d49b120d80baff4f182fbaaacf55412757b3456eba41501ed93⟩,
+ ⟨41,9,0x1c7137bb2f9a54cee01e57170e665f5969abfcf5987d685c07435ffb8cb8d7d7db565fce6b7b7fa1719e5fb53e1351cc0a55e16562ca93bf97a668ba16288c8e416ee9149a37da6472ec12fe6bebdfd8efb15a8f6a49d5db72af64a5e649109e3a3e0da635707fa26caeb6f7a4493b9877cfdf0f72e49ef4f018548df4cc209ac3a7ff30709eff7cb727929f2cbf9fd3796e55ec949ee08328991cdf67056a080b0d013ff76d323382dfb6df7272766e481b6ad755fadca56dba1f6bb42926a6772afd4c742ff6f68ad41cdf670df67056a0e⟩,
+ ⟨43,39,0x1fdcd772322c8e65becbdff2b339d00e5274690e98508761cbfef32cc578822dc0b91cc81254047b653be2ff5627993a50d99a1ea3b10c9eb3fae571821145e2b67b23a981914e4606a28694025c6f62da10c5a63c86eaf935b5d79eeb48ad864691e0729bf7cf0af8a6504f21c86e3124d981a68b1c1f1c08b15f5e081d37d1c5c733b9df89ea36c9332771a7d41153b3f067a932460768809f1cde2aa941ab84aedb475097c75111608bd76bf7866415a0815f4aa51bf0ce5ed52def61f1d5da232c46ffed0fcf34997739dffb8c8c0fed6594f9b4c1a5bc9aab68dcee266021e610a9ec3055c⟩,
+ ⟨47,25,0x1ecb22bd8b7b28b33d12e59a89f25398df7fd16fe616d5cc57f7b960fbe4b4da7b0802f49d4f7c21a8d6b8baea1bcbe56bbf03f1f260171415587a66a09e055f520176bf5f4f867979cfe52878909757d4e32fb5d375f838514de9356e1074c7df81aeaeb3d22a404943022ceb046cec249bd0c4756bcad8f97fad21bdd40b346095818cd5ee62c227e576560b86c9ce1941d3e30d9bf481d8d5abd8d55dd340041e736ab81b5088d71139970626b6976ff57a770a3c1ee5b1a74d9deb9e26c0bb549ca9c1ce6793c137689c741c23ba03253ef6babfdc9dea6501366feb34c99d7a7dba6de107c6b13d86376af9beb5aaa19bb1174576fabc2481e0a9afc0ed7568a399b7dda11fd43aca05afdde9aba56960bc4⟩,
+ ⟨53,5,0x732eec32a9515b8614c9c628928410c317bc5731fd67fb780b3052ead134dc00a2e2e7f18ad72fce84b9e4f894f82a2a45c63fe17a55ac25780cbd9a998f33918b411454fd73d03bf3b3697bdcbd4b536eaa69e29b9f9d3be1ab8732fffdef1ebcc4184f789875f09b71e20dfe1d1f8b0eeb03e89a8b56132a99e092c5331004ff54213149e7487282465b395e320653821c4eaa905ef1080c4e678ccaa0b4d085f13eeacc436b552029ebf4f8c19c904be3a54d00624554dea212949ce174915b9524ec70b5e1523dff0db161a739bf8acf769afa4a773534a80efc26942d558756a30aa0bdc9a4333b03008e6ca2a6633428a873af6e05fa08ac17af4b28644285049b8baacd82546dd21e74553df432cea39f1081049ff19d298803d27fe9a586f79430b1ca6c0aa85f83396a2646bdbff20fdb90a695432fb26e76091582af6e05fa04aa7c776b3b60172208894e7aca7ec6ad2f751d5e466d926f2e64⟩,
+ ⟨59,24,0x14105f4f382070e015d09ea0a248f45a54e86620f00e1f67286cd154399cea9ad43d37b513fce41d713151ad80b0fcec7d0450ef1b49c865b392cf751fd40fd5d667fa850bf120906b8d9eb214613c82f312e893a86d1dc493642c48753709cdace9f9765374c1cabfee194dc16dc605f89cbb06de764eab25a3b2ffc3dec0ca4c7a5fbe94c853ddf1b3db1ea2f04344982acaa953a61a9c28c7f58ffeb5bc3e5e7912e09b303c2dc2d9c55b28cf10c5791a2c12ba7828a85be5248f6edcc8bf7c71d24e42af880313babf9e5012672f540544bf48af6d45ba93bcf8328c143972a84f0695e6fc157dae459ae5bdcdebfb110a39fbc8d2727da9aeedbb1b1d484d5e7275216f1d8bd724ab28a19b86be51d04a1afad614ef839458b5ac37c91d5fce8c44d66847dd82b94c40b59ed31ceda648b671f712822871afd76903cd597513be55551c60e958a4ddc8bcaf318cc6de4d4a1c89294a6327543b3a14fbad7938c119c23f56ba24134a85d7a190b0dfeb305ef8cf1fea50194358921e9b17d976955549f0a5f7cd18fa5f892b0ff7604f8ddb0b521708e6a62aec9a0563b442a01d0b4586d0d7aa4170a257e489fbe668525⟩,
+ ⟨61,21,0x3a90984ced6c68057db82263bebdbd3d7b8c4f39319fc01a32764d9ccc58d4d9241b27963ba1644b6c44f780099200853a6dd8adcc1f7cd37819248f14c0c9f97a4bbaecfa19c5b281d9bb24fe66a2ec8e6bd0df2e68a5b7ba5d326e3e8abc31046468dc01d8ad09e99ad92ab05cc0c8e3b183c672583cae1f798da1893412a24f6afaabc585e4b62f93438cbd15db64afb897be87b674d63e3e139ab9367679450b23601747512ffb9dcb77cb0f520531ae46f8cfe79acb612e90da6442275836aa531dbdb66a670fc4f4c090473ed7a89a2ffb9156b2054c8b56e69a2eae1e62913ef0faed0071d662c0f2f7b4c6c1020bad4958941e7ccae9cd890d2881623739a962ebf1ca65d42a8106093379ff548cce05ea203bbd95be31d8744a73c0c73981235db7da4f9581aa4be641d15e0be05d0346c750f906b12566bbdfc705a6935e1241a1951684b89414e39d134f306800e2c5c71b0bef3b624179b7e3f5a60de54760cb52fdeccbf2aa0b6b5605c3fc4d058cd75d17fd0cfd02665995e85ff63d27a1dfdb935ede48e3bd3c1aaefd6958da4799e9f8521a4ad9022734015ee2ca6aadf51e19961a4458a68268e47b21fc623b7430aaa16961cdd5f45a5cd79fc06f84fa2ac82be1145c5fd1ace78f⟩,
+ ⟨67,44,0x110531064248d89b7c595fe7a66fe44177d62503769ced5a11140ee9013d125c3c1fa45daba35d2ff85708dbf9689854a003fbbb9034174317a2efba1a361f270a315235575cfbdd3056ecfc7399f2bddd73a7ce8951e320fd30bff9db0d2fc8902fdddf3654b515ac699e1ab14b574e1d55aa06bfc52cba018900eefa93eb45664bdd7dab1bfe310d17f5ae3c516fe1c0f02d07ec33b36d3df1313e1e8cb76262938bc695550e1153051d7516e574bb9f048c788fc1dc39d83b76df4e27e04bec84c8fb860a2efd549fa425298b6fab9434ce264bdb7e3110e68e86d9131b4a543c09777013110e1e789540399bb140ca22eaafb49c9f162fdcd3b3e294881c59d1480f918f3e6b20260baf42f05e4d1840da039ad6611df40e34d1ff6dc34ca90b31a7c746ed7faaf277056bd35c2937bf50631a858e4eacbc649a9ae06ec0a1cd6ca63d7e45e80ceb6f5e20540ba0019178d6b2a46a7bbe052186a4610795d560059bd60efd2711c26911334e10ca2fb9b2c46afbc49d1e2f7f1cdf51540ee7d8d32aa8ad11b36aded19d4920b1004f6eac4128600db6def14de5394b067272f5fed80aca11ebbd76a61a7e56bb422347a372c4b5ba0b8b2978f5ee294fb168ad93093ebd5dc6b1b9fc7889da688348533272fe33c9b5fdcab6a12c1a2aa2bbf98bf442387314d4664a783fdbb58a768c7617edbe80bd3d98a0037aa431a047c388ae25d75bcc0e56a5f4e8a4820d4753a5ee7ccfaeab02068c8df22da7e308951dc6d84d16a862a188230238c6abbef⟩,
+ ⟨71,20,0x1844a176c5d54959a20da72dd0a6a49358a328ada1d9f549a0ef572d004ef45cfeda6cd4f30646071298ee02b5525bfe3759f8cedcb5807dae004be8606184b88bdd87377ec5efca93677ec0d2f12fcfa0b5b31c778bd782cb66e690ca27c1631b4cf2b14a28ce96420540899f9734ee76ce0016acac216f1f7c77c9531d2c1ecf61a8a8772e37c576a94f1df550765264b144ebeb3761ccda857740ff1cab4f415f3a74b64e7c6677e085fec0eeeb7a343a4b4073d017c8165d4f32680d58e17d0595d75ac4dda6fd5e99957ffedd1c070d8acd41bec4c5b621d495ac0c3152b9379bffee1ac5b6c14242beecd6d5bbaae4a24377c9f11db0f86dff3ac2f196033f38e5cd532db6751686272c89fc9e2e23cc2aff54a0c05056e95ca64a0a977e38bb498bd8d9d42622ab829ab59d72d05b19c4b617c45c141b7519f9699668ad18a0bb1076340dcd68d7ef2e678f136d3e55ff17af43e1f592bb14dc277faf4707f4a3fa5b14dc277faf47083bef6eeff51a137a4a526a50a85d61f94ab3e94ecefc5705bc877b64d6e41c3087fe12c3bdacf1eb45d2d08991280efcb62cd4f074ec43967c77c8d208cf4c996adda92179b3942d7b7de380db18b661d4b7371f4750b1f2465465ab2203c1772cab1ed44bbc28ee0a0d29263c93da5f0b68635449a71f2f38b615ba8bce3b799734d44a66002d1cec0363b88e1e443fc23fe5cd1eebc497a062bb25169ed5a69d15d4eb603f567f30020ee3c96f8019346936887c8be580b1a0342d823c4c2f3e3638994146eb96cdac8790a09dc0a4de76396138ece71964e628f4a4c250341292f4c568ecbde0b25dee484196a79046703e634720da41475f559d4f6d01cd6b5f3ab11e7cb3bde4b⟩,
+ ⟨73,16,0x1a203c0c64ab0b255d29331483b42972b21954304b3ecb28105d5a541a6a2e9a95ff0fd323275ecbc90ca27018d8b9a8c67c5fc6a7d3a3a4f7800517970c1f517c09d9da7518da6945fd2841c5301236554660fed74a3510ffda10b7fe2fec13393364e5afd35e53ac609c4fb6ea77fdd22656daa651cecf7ea9d0d361d7fb83f9fbf0e78db156c686d209491db1b4836e67944ea4369f65f6a8db51be3279f162620d8b192ec0346ea6ec11e0f758d2f938390f259dd5e29bbc6886fb5fdd05d98d85e490eb0a018e5312605c91698f952320537bcb84e73e08f52037dbb675d76c2eb24d62f632075e214b267ff2142ddb680dd96ff9034e284ff6577807caaa971fe654d0fdf9ab6e89771c67c56854d0058047d56f1ef3ff90c1907a6957476743f023e052a02f16581bb8ae9f93cc36d3f911ce3e893a0648ca6254f8cbb8daf4bcfcc41525e5ae73b1ba619b489e11e4bc698c657518c7b31fe605c5689369b0c9d165cc812977efe828b331df5497a99df7b24cdeb156fc1435703c3d3e7aa5015832918e3b8410f8a1ae909ba4e29adb70d5abdee09a266e8782f7f6f34f3cc14d9396bffc5fd826724dd235bc076c9cb7991b9f8eb85802c7b1fee3d693f6c64f2d28a6851d4ad3fd35fecf6a0f309414e2fc5523f00e71b5069dc9fcc5feaf14992ef0b07cdd71cd3f6583002f6b105d29f2e410fab48ddba898cba5dafa092c4f0dbb7c00ad598554095d407365bbce0cbf9b26216df8891a050af7a1acfaf5357cc29ed4eae3d1e04bb21fe20199dd3f922f89d8ec882c6054c945510593d033e661fae10850fd1dcb1267cc4732ff461e3fc02faaf9190d8832aea6e2c41657db2c822b41b29808a7334b569ea48e1ac16d9fed49f5e572b83d5c084e36e7b80486e4d71b0f07e7fe773487ed9985348a0fd7f3c⟩,
+ ⟨79,42,0x1acc3c129afdedd80d9fec6413aec275789ac9d77a88ba360526c67e208996676a2f04ca92f454d38b4ea05eee3e1a40ceb8bcdc985a04f3aa8c37ee64d7ba7ed4518f3f643d6cbb6ea1ed9e4bcbef00e893f16887af608d163c90e1d49f3fef89c642f6a7a29aeda87ffc8b5634f53c708071dfbffde7a49a23570901772cae1ebd5f7161fe5e1c176ceb5570d6fee78258bb8c624e7707d97bfeac4359f084c09eba84941dbaf451bcd99cf45b5b1b1fa0f210bd9436af28d2f0115dad3d1964db898398fefbe755f602bf90551821d761d2ee69211df77c52ebbeb3c8deeafb5464722a2b465694e5a20ab65850f59cfdf70b3128fdfa23850cb1afd53d7c3b8a59f39887399227a3749642c9fec26a7c0f2c85e08335082f4574c5e544be5d9d208a469549be73ebd93bde5841c2a952b3220051783e2c43f9294ecc9469e71b51bae83ca2f3e9af450fc5c8cd175379c28cf1a7e23bd217a7ada4feeafc94f02e562ec01fd96aff6189ae27229a7b01fb16ab5bc3ee2a7050bed4ceeb9ffd46a71f289357693e10e12670b1da2bf069382e018da1fce6fbe3a091cdcea9a8da5bdac9c065c5edd3e36eb6e307aa25532add1af2ef7679701839606d3be7b954ad75325de8faf6d86cf8ce43ea75fbbd1637519a254698818fe11cc60817508794dfcce240886ecf9294351edb5a1191d6507e6e0970d18cda932879aae329c3d743e764244d2cabfd304e9f066226e1188b78e479daf621cfbff0a63b33ff177153d44e49f029bb019c85ffd8ebdacc3a5ce40c53ed0f9e3bc22b4e95791e13876d3bd74bd9984d822e97bb5ea43bfe3e536471fbfc092ebca56101ac58d626d4e60bc2406b549290cf71b89921a5e2e7e201168287d0ebaf240b705deb56460e9129504f87c579ac04e713f41f620cdccf013d7365ca4c145ebfe920638268eb0ecd5b70f1f39c45021cbe4c387de309809c6a00941ef59a64ed85fabeaca0dbf2e38969928df1f027fc92a07880194c9790d7444da124f96d5c2498e65ffec6a2ae28cc4cdfefc87fbcae1c58f87bcef98698e82415f1674c971cfcd5c369592093a231d83d19c164b⟩,
+ ⟨83,13,0x4749f919a76ea9febdba641f25f21aa3c1697d23d7243d66e28b7b0c5a706d1d4d0a328f81635a214a6854b891047edd72d8916114fb89a5bce6a5786937c4bea066bc9eba92a528fc9ffa863018d7c89a443fb84af11e0491512429575de4f4cb1cbf67974cf1398dc6eb7f0c6536f8f98927fa69b0b67d5eb408f7087aa86565c8a977a447a181a589e846a84584f17361e16ba54eba4afc3434a57f1e2c9fc70edb48c172f92dc223352834993cfc112442713aba27236c8df536e5b9ee0ab2ead3799e6152d0a62782fca363e5999acb2332c27c3bcc6bc915091c46c2d7c5eb62e84b9547a0fd96064f56a76f586ccbf4549794a57c78cfaf0fbfde2a8923c5bd03f4fe7895c4f695ae7d7d289c215a5e01704d19fbafcb221a6b70f0bf2904f9f34a190e9eeda8a83df9f0b335b04cc4b3a7b7d23803c3b7016fffc0a9cc95b1a794bbbbbcfc6053cefdbfa773051378b352a2de09f3a044769cb99cd34068749bf32231c058ca2d8f87277f8ed92fcf40eddc53684229a49b970b431ae7d6e4cfe5de149e9726960cd94c333b0ce382cb98fc9d557111d34549c61babf1872cbe6385a73607c42e380253586688f6a13e08c8c6ce36e553466397e984b1a19782e113cbf9361a8dc8ef3f1d31dd5615fe3931bee8a1db08ad3c9508cd6dad5e4dca4ee3fc269da99a861bb605ca7915fd3b23405738596dbc4408d0c4cfdde522dd14de5ac618c3319bd0355e2ad71281b9b4f5f189723f6eb8849b2a6e4f9f1d52f291b9991e96b373f2570cc6211e6c750881f70a40e1e6b8608954aa57516de90f7400e55003c4da6af453a912a548069f1773044095ce0fa419065327f322d732efdeaeaec61a2fc456f1744fee97e617821ead8b7a2c10e3d2ddc278d0e2edd29dab1492008915aab27751b8065bddaf46bc0bc65ac28263ed8581c1d580d68989db02c32a138a2632ef88125d6b790f813679598b99f560084e17e1abae5b24d441acd71f1ec5988a539a5606dbeb84196dad8802ee9dad7cf2067031f9f6d747b989294b1ca1121e43d7275d9d512af274b45785cb1b0fe645923500ff53b65ff8dc00b8ebe2e7750f79e9cf3e2ea2058754179f430d7caa895ece883c889e1044d98307de53229f2cd33eba165788524e2a4322340ac6f86a20670702f900a7b51d47d7f3be16e2bff56116e04db01c437341eff2f5⟩]
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem portion8p3i0 : (stored8p3.take 14).all (genuine 32 24)=true := by decide +kernel
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem portion8p3i1 : ((stored8p3.drop 14).take 3).all (genuine 32 24)=true := by decide +kernel
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem portion8p3i2 : ((stored8p3.drop 17).take 2).all (genuine 32 24)=true := by decide +kernel
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem portion8p3i3 : (stored8p3.drop 19).all (genuine 32 24)=true := by decide +kernel
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem tested8p3 : Valid 32 24 stored8p3 :=
+  convert ((combine (n:=14) portion8p3i0 (combine (n:=3) portion8p3i1 (combine (n:=2) portion8p3i2 portion8p3i3))))
+
+def hit8p3 : Ark.Hits := [
+  ]
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem survey8p3atn1661 : Ark.batch (row 19920000 8 24 hit8p3 stored8p3) (-1661) 420=true := by decide +kernel
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem survey8p3atn1241 : Ark.batch (row 19920000 8 24 hit8p3 stored8p3) (-1241) 420=true := by decide +kernel
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem survey8p3atn821 : Ark.batch (row 19920000 8 24 hit8p3 stored8p3) (-821) 420=true := by decide +kernel
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem survey8p3atn401 : Ark.batch (row 19920000 8 24 hit8p3 stored8p3) (-401) 420=true := by decide +kernel
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem survey8p3atp19 : Ark.batch (row 19920000 8 24 hit8p3 stored8p3) 19 180=true := by decide +kernel
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem survey8p3atp199 : Ark.batch (row 19920000 8 24 hit8p3 stored8p3) 199 25=true := by decide +kernel
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem survey8p3atp224 : Ark.batch (row 19920000 8 24 hit8p3 stored8p3) 224 31=true := by decide +kernel
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem survey8p3atp255 : Ark.batch (row 19920000 8 24 hit8p3 stored8p3) 255 25=true := by decide +kernel
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem survey8p3atp280 : Ark.batch (row 19920000 8 24 hit8p3 stored8p3) 280 31=true := by decide +kernel
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem survey8p3atp311 : Ark.batch (row 19920000 8 24 hit8p3 stored8p3) 311 25=true := by decide +kernel
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem survey8p3atp336 : Ark.batch (row 19920000 8 24 hit8p3 stored8p3) 336 31=true := by decide +kernel
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem survey8p3atp367 : Ark.batch (row 19920000 8 24 hit8p3 stored8p3) 367 25=true := by decide +kernel
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem survey8p3atp392 : Ark.batch (row 19920000 8 24 hit8p3 stored8p3) 392 31=true := by decide +kernel
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem survey8p3atp423 : Ark.batch (row 19920000 8 24 hit8p3 stored8p3) 423 25=true := by decide +kernel
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem survey8p3atp448 : Ark.batch (row 19920000 8 24 hit8p3 stored8p3) 448 420=true := by decide +kernel
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem survey8p3atp868 : Ark.batch (row 19920000 8 24 hit8p3 stored8p3) 868 420=true := by decide +kernel
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem survey8p3atp1288 : Ark.batch (row 19920000 8 24 hit8p3 stored8p3) 1288 374=true := by decide +kernel
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem span8p3j0 (X : Verdict) (v : ∀ y ∈ hit8p3, X y.1 y.2.1 y.2.2) : Pane 19920000 8 3 (-1661) 3323 X :=
+  (stitch (l:=(-1661)) (n:=1941) (r₀:=280) (m:=1382) (j:=3323)
+      (stitch (l:=(-1661)) (n:=1680) (r₀:=19) (m:=261) (j:=1941)
+      (stitch (l:=(-1661)) (n:=840) (r₀:=(-821)) (m:=840) (j:=1680)
+      (stitch (l:=(-1661)) (n:=420) (r₀:=(-1241)) (m:=420) (j:=840)
+      (apply_pane (h:=19920000) (g:=8) (k:=3) (n:=420) (b:=(-1661)) (by decide) tested8p3 survey8p3atn1661 v)
+      (apply_pane (h:=19920000) (g:=8) (k:=3) (n:=420) (b:=(-1241)) (by decide) tested8p3 survey8p3atn1241 v) (by decide) (by decide))
+      (stitch (l:=(-821)) (n:=420) (r₀:=(-401)) (m:=420) (j:=840)
+      (apply_pane (h:=19920000) (g:=8) (k:=3) (n:=420) (b:=(-821)) (by decide) tested8p3 survey8p3atn821 v)
+      (apply_pane (h:=19920000) (g:=8) (k:=3) (n:=420) (b:=(-401)) (by decide) tested8p3 survey8p3atn401 v) (by decide) (by decide)) (by decide) (by decide))
+      (stitch (l:=19) (n:=205) (r₀:=224) (m:=56) (j:=261)
+      (stitch (l:=19) (n:=180) (r₀:=199) (m:=25) (j:=205)
+      (apply_pane (h:=19920000) (g:=8) (k:=3) (n:=180) (b:=19) (by decide) tested8p3 survey8p3atp19 v)
+      (apply_pane (h:=19920000) (g:=8) (k:=3) (n:=25) (b:=199) (by decide) tested8p3 survey8p3atp199 v) (by decide) (by decide))
+      (stitch (l:=224) (n:=31) (r₀:=255) (m:=25) (j:=56)
+      (apply_pane (h:=19920000) (g:=8) (k:=3) (n:=31) (b:=224) (by decide) tested8p3 survey8p3atp224 v)
+      (apply_pane (h:=19920000) (g:=8) (k:=3) (n:=25) (b:=255) (by decide) tested8p3 survey8p3atp255 v) (by decide) (by decide)) (by decide) (by decide)) (by decide) (by decide))
+      (stitch (l:=280) (n:=112) (r₀:=392) (m:=1270) (j:=1382)
+      (stitch (l:=280) (n:=56) (r₀:=336) (m:=56) (j:=112)
+      (stitch (l:=280) (n:=31) (r₀:=311) (m:=25) (j:=56)
+      (apply_pane (h:=19920000) (g:=8) (k:=3) (n:=31) (b:=280) (by decide) tested8p3 survey8p3atp280 v)
+      (apply_pane (h:=19920000) (g:=8) (k:=3) (n:=25) (b:=311) (by decide) tested8p3 survey8p3atp311 v) (by decide) (by decide))
+      (stitch (l:=336) (n:=31) (r₀:=367) (m:=25) (j:=56)
+      (apply_pane (h:=19920000) (g:=8) (k:=3) (n:=31) (b:=336) (by decide) tested8p3 survey8p3atp336 v)
+      (apply_pane (h:=19920000) (g:=8) (k:=3) (n:=25) (b:=367) (by decide) tested8p3 survey8p3atp367 v) (by decide) (by decide)) (by decide) (by decide))
+      (stitch (l:=392) (n:=56) (r₀:=448) (m:=1214) (j:=1270)
+      (stitch (l:=392) (n:=31) (r₀:=423) (m:=25) (j:=56)
+      (apply_pane (h:=19920000) (g:=8) (k:=3) (n:=31) (b:=392) (by decide) tested8p3 survey8p3atp392 v)
+      (apply_pane (h:=19920000) (g:=8) (k:=3) (n:=25) (b:=423) (by decide) tested8p3 survey8p3atp423 v) (by decide) (by decide))
+      (stitch (l:=448) (n:=420) (r₀:=868) (m:=794) (j:=1214)
+      (apply_pane (h:=19920000) (g:=8) (k:=3) (n:=420) (b:=448) (by decide) tested8p3 survey8p3atp448 v)
+      (stitch (l:=868) (n:=420) (r₀:=1288) (m:=374) (j:=794)
+      (apply_pane (h:=19920000) (g:=8) (k:=3) (n:=420) (b:=868) (by decide) tested8p3 survey8p3atp868 v)
+      (apply_pane (h:=19920000) (g:=8) (k:=3) (n:=374) (b:=1288) (by decide) tested8p3 survey8p3atp1288 v) (by decide) (by decide)) (by decide) (by decide)) (by decide) (by decide)) (by decide) (by decide)) (by decide) (by decide))
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem rowset8p3 (X : Verdict) (v : ∀ y ∈ hit8p3, X y.1 y.2.1 y.2.2) : Strip 19920000 8 3 1 X :=
+  of_pane (span8p3j0 X v)
+
+end A366724.Rowan.Hazel
+#print axioms A366724.Rowan.Hazel.rowset8p3

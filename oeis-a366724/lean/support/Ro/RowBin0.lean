@@ -1,0 +1,66 @@
+import HorizCover
+namespace A366724.Horizontal
+
+set_option maxHeartbeats 60000000 in
+set_option maxRecDepth 30000 in
+private theorem p0 : Cover 5500 6287 :=
+  tile (l:=695) (h:=701) (n:=0x1f8c7dc2508bf18fb84a117fa8f327ddcff51e631abdfbd7dc2508c03efb8b62f809d552759cfe91e64fbba0323cc9f773eb8ba8c2507e317509422fa21e631abdf5c3cc2508c0aeaa7ca8e801d550849efee9edf39be0b734be5473fba7b8ba10803e42f942105fd45f18bdf523e42508bfcee18ba4f7f567b094a10039ee30b39fa23cc9d47c14ed17c62f7aad7927ddcf7daf24fbb9f1b3e49f773e967c8c6af7bad7b2751ef75aee4fbba0972cbe54740de597ca8e) (by unfold Admit; decide +kernel) (by decide +kernel)
+
+set_option maxHeartbeats 60000000 in
+set_option maxRecDepth 30000 in
+private theorem p1 : Cover 6287 6860 :=
+  tile (l:=640) (h:=646) (n:=0x41dee37ba0e7d11f728c64f811e652b41f623cca56841feeb74a4e80bdf6f9420f991e652b41f923cca5683ce8ba94ad07bd175294a4f1a1e652949e945cca5293d8aba946b07f9df708c60fe39a612845e653cca5293fca7b846307f9df708c60f299f652949ea43e4a5293e9f2194a52833ed8f741d013cedf2841e753eca5293e367b94a91798d7b28ddef4a2f252b41e443eca5683cf67c94a91798d7b295a0f59aee52b41e633eca56840ae597ca8e) (by unfold Admit; decide +kernel) (by decide +kernel)
+
+set_option maxHeartbeats 60000000 in
+set_option maxRecDepth 30000 in
+private theorem p2 : Cover 6860 7268 :=
+  tile (l:=730) (h:=737) (n:=0x40567b8424f7f3cd308c61033bedf28420075545f37b9e47994a527568d5294a502e2e9f2841efd5dc61283f5efb846307254f7294a50b7b860e939d5d9dca5293fdf398ba8e7efed717cdee6ecf65294a0472cc6186bffe6b8be6f) (by unfold Admit; decide +kernel) (by decide +kernel)
+
+set_option maxHeartbeats 60000000 in
+set_option maxRecDepth 30000 in
+private theorem p3 : Cover 7268 7865 :=
+  tile (l:=780) (h:=789) (n:=0xfe696612b39f9774c5f37b88f2c94a52829dd2f9420fefcf62f9bdc2f364a31935047994a526fc8f329522de2c8652949f1fb0c5f183b4ee9946b06d1645294a504e2f5f28421555cbe317b5646294a526d08c5294a4d82a4652949b8c48ca5293daabb84a507db17708c60d0a9ee5294a26f70c1d2736bb1194a528b28fae8c5ce27a4652a45afd9dca529407efa8b62f7e3d5708c60d2ecf65294a0376cc5f573f666b8ba10) (by unfold Admit; decide +kernel) (by decide +kernel)
+
+set_option maxHeartbeats 60000000 in
+set_option maxRecDepth 30000 in
+private theorem p4 : Cover 7865 8320 :=
+  tile (l:=680) (h:=687) (n:=0xf2796652b420575dc2127c11abd8ba8e7808f329522fdeaee118c1fd55e423573f7a7b84a8f7ef0f708c60fc7b862f8c1d659eca5293fae7b84630) (by unfold Admit; decide +kernel) (by decide +kernel)
+
+set_option maxHeartbeats 60000000 in
+set_option maxRecDepth 30000 in
+private theorem p5 : Cover 8320 8730 :=
+  tile (l:=655) (h:=662) (n:=0xee2bee5294a04f5dc2127c12abd8428e7728f3294a4ec2aea5294a00f5ec2127c02a798428e7f14f708c6100bce5f28420543cbe547433f6c7ba0e813df70849eecd1ee52949ddb5dca5293a96bb94a52) (by unfold Admit; decide +kernel) (by decide +kernel)
+
+set_option maxHeartbeats 60000000 in
+set_option maxRecDepth 30000 in
+private theorem p6 : Cover 8730 9173 :=
+  tile (l:=745) (h:=754) (n:=0x6ad1f7294a51bbb8dee839a1c3cca52937287994a9183ecf307cdce739a6518c9d957dc9d283efefb8ba1083757b1751cda11e652a45be23cca548b7046a94a526eb645294a4e17b8a52949b22314a52937546294a5269b175294a4d862ea529499cc3cca52934d87994a526ad575294a4fbfbee118c204d3ebe508343a7994a527df4f708c60fbfbee118c1a0a3eca52935347c94a527416432859efcfc86118c1ccfb5ca3193cdb3b8c250825df70849f1babf5d0839a4a3eca52935b47b94a526a0d7b29522d89af252a459ac3eca5293476bc94a526b0d7b29522dbdaee52b419eb3eca52934f6bb94a52) (by unfold Admit; decide +kernel) (by decide +kernel)
+
+set_option maxHeartbeats 60000000 in
+set_option maxRecDepth 30000 in
+private theorem p7 : Cover 9173 9577 :=
+  tile (l:=785) (h:=796) (n:=0x183c6cca52935b8d9946b06871f728d60d023ee52b416dc3cca5292f347994a527ef5330959cfc7d662fab9f3754c6167347e6c94a52821ed71751cfafdee118c1fb75545f37b30eec94a525ce8f3294a4bfd1e6529498a2354a52931d46c94a5265d643294a4f2f9864eb39aa774ca52946e8ac7c66e86f176f949f27eaf5d0839832314a52931c46294a526588d5294a4bd22465294986c48ca5292e78ba94a525ff175294a4b3e1e65294973c5cca5292ffa9194a52661ea328c64cab946529499d7764a529355aba942cf821d7b0849f047ce9f2841927b64a5292dba7994a52839dd308d5d073b8611ab986c364a5292d967d94a525decf9294a4c7ec46529499a768ca529348f5194a527c964317d5cf9bdf62e841e97b5c6147c12f698ba8e7d5cf708c60fa7dae4eb3971d3eca5292f947b94a525ecd23294a4c322465294972b5eca5293086bc94a915970fb294a4b859f25294980348ca52931769194a525ded7b294a4c15aee529496ab3eca5292eb67b94a52) (by unfold Admit; decide +kernel) (by decide +kernel)
+
+set_option maxHeartbeats 60000000 in
+set_option maxRecDepth 30000 in
+private theorem p8 : Cover 9577 9868 :=
+  tile (l:=665) (h:=674) (n:=0x821dd6f942101fbee1093e0ffb4be527bf6f398463080f0f70849ef7bba6318c5fd77dc2318410abd8424f731123294a4fc22f22f9bdcef68ca5293aef5194a527ebd7b08c6101bdee1093e0a72cc2357414e59846ae) (by unfold Admit; decide +kernel) (by decide +kernel)
+
+set_option maxHeartbeats 60000000 in
+set_option maxRecDepth 30000 in
+private theorem p9 : Cover 9868 10245 :=
+  tile (l:=735) (h:=746) (n:=0x4206b983e2f8ad572f7c5d0a9aee0f8be1d55ebe5473bbea28ca908a3572f7c5ceefa8a32a422255ebe54734cad994a91818cf30851d1469e5ef8b9d257dc9d28410efb8424f88d67ae941ec8a9e65294a17f70c1f17b5886c946327b7cc3094231729e5d18b9a359e4a5293f1efb846308214f6f9420ecfdb24f8c598d9e4a5293fca7984a8f7e3df717420d7bdae5294999a3d4a52934647a94a528d11f2e949cefbdaa318c5aa791ca529366f6394a52681123294a4d422b252949a3c5e4a56833a8ac94a528348d4f9420fafa46118c1b67b5ca548c1aeaa7ca10821df6f9420d4bdae529498f33eca52933267b94a5271be472859edc3d8e52949a4791ca52935af6394a52) (by unfold Admit; decide +kernel) (by decide +kernel)
+
+set_option maxHeartbeats 60000000 in
+set_option maxRecDepth 30000 in
+private theorem p10 : Cover 10245 10585 :=
+  tile (l:=705) (h:=716) (n:=0x40f6bb8424f81f57b0849f065ae61093e16d9cc5d474058bc8ba8e81f57b0849f0662e61093e11d5ec1f17bf6ef9846ae7f9ed91742103fbee1093e0a59ebe527b4087994a526a70d9294a50161e61093e02d3cc2127b93f6994a9181fdf70849f03fbee1093e0c59cc5d47349a7b94a52835d730849f0d2ce610a3a09c7cc2357410afd8ba8e8351f30849f0d2be610a39abd5eca5683eceb9846307cded917c60cfaaf652949f673dc23183e6f6c8be307bfd47094a0f7fa8e12941eff51c252841fafd83e2f) (by unfold Admit; decide +kernel) (by decide +kernel)
+
+set_option maxHeartbeats 60000000 in
+set_option maxRecDepth 30000 in
+private theorem p11 : Cover 10585 10897 :=
+  tile (l:=670) (h:=679) (n:=0x837e46f949ef663ee12845f6a3cc9f773ed4798c6af831dd6f9420fe3aee118c1d1f554a5293e847993eee7f88f327ddce491aa52949ecc5d42508bd98ba84a117950f318d5ef3e1e612845efd5dc5f37bf3efb8463082d4f307cdd0ff9a5f19b9f9f7dc23183f3efb846307830fb18422f291f230845c9590ca5293a2f2194a527f767b0951efdfcee118c1ee23cc9d47bca47b8c21175ed7b27ddcf05af24fbb9e2b3ec9f773d767c93eee772d7b2751eeb9aee50c3a1772cbe547425e597ca8e) (by unfold Admit; decide +kernel) (by decide +kernel)
+
+theorem part0 : Cover 5500 10897 := (join (join (join p0 (join p1 p2)) (join p3 (join p4 p5))) (join (join p6 (join p7 p8)) (join p9 (join p10 p11))))
+end A366724.Horizontal
+#print axioms A366724.Horizontal.part0

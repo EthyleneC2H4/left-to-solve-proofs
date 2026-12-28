@@ -1,0 +1,71 @@
+import CedarTrial1p1
+namespace A366724.Cedar
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem span1p1j0 (X : Verdict) (v : ∀ y ∈ hit1p1, X y.1 y.2.1 y.2.2) : Pane 15630000 1 1 (-652) 1305 X :=
+  (stitch (l:=(-652)) (n:=515) (r₀:=(-137)) (m:=790) (j:=1305)
+      (stitch (l:=(-652)) (n:=382) (r₀:=(-270)) (m:=133) (j:=515)
+      (stitch (l:=(-652)) (n:=226) (r₀:=(-426)) (m:=156) (j:=382)
+      (stitch (l:=(-652)) (n:=147) (r₀:=(-505)) (m:=79) (j:=226)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=147) (b:=(-652)) (by decide) tested1p1 survey1p1atn652 v)
+      (stitch (l:=(-505)) (n:=42) (r₀:=(-463)) (m:=37) (j:=79)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=42) (b:=(-505)) (by decide) tested1p1 survey1p1atn505 v)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=37) (b:=(-463)) (by decide) tested1p1 survey1p1atn463 v) (by decide) (by decide)) (by decide) (by decide))
+      (stitch (l:=(-426)) (n:=79) (r₀:=(-347)) (m:=77) (j:=156)
+      (stitch (l:=(-426)) (n:=37) (r₀:=(-389)) (m:=42) (j:=79)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=37) (b:=(-426)) (by decide) tested1p1 survey1p1atn426 v)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=42) (b:=(-389)) (by decide) tested1p1 survey1p1atn389 v) (by decide) (by decide))
+      (stitch (l:=(-347)) (n:=38) (r₀:=(-309)) (m:=39) (j:=77)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=38) (b:=(-347)) (by decide) tested1p1 survey1p1atn347 v)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=39) (b:=(-309)) (by decide) tested1p1 survey1p1atn309 v) (by decide) (by decide)) (by decide) (by decide)) (by decide) (by decide))
+      (stitch (l:=(-270)) (n:=56) (r₀:=(-214)) (m:=77) (j:=133)
+      (stitch (l:=(-270)) (n:=19) (r₀:=(-251)) (m:=37) (j:=56)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=19) (b:=(-270)) (by decide) tested1p1 survey1p1atn270 v)
+      (stitch (l:=(-251)) (n:=18) (r₀:=(-233)) (m:=19) (j:=37)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=18) (b:=(-251)) (by decide) tested1p1 survey1p1atn251 v)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=19) (b:=(-233)) (by decide) tested1p1 survey1p1atn233 v) (by decide) (by decide)) (by decide) (by decide))
+      (stitch (l:=(-214)) (n:=40) (r₀:=(-174)) (m:=37) (j:=77)
+      (stitch (l:=(-214)) (n:=20) (r₀:=(-194)) (m:=20) (j:=40)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=20) (b:=(-214)) (by decide) tested1p1 survey1p1atn214 v)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=20) (b:=(-194)) (by decide) tested1p1 survey1p1atn194 v) (by decide) (by decide))
+      (stitch (l:=(-174)) (n:=19) (r₀:=(-155)) (m:=18) (j:=37)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=19) (b:=(-174)) (by decide) tested1p1 survey1p1atn174 v)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=18) (b:=(-155)) (by decide) tested1p1 survey1p1atn155 v) (by decide) (by decide)) (by decide) (by decide)) (by decide) (by decide)) (by decide) (by decide))
+      (stitch (l:=(-137)) (n:=135) (r₀:=(-2)) (m:=655) (j:=790)
+      (stitch (l:=(-137)) (n:=59) (r₀:=(-78)) (m:=76) (j:=135)
+      (stitch (l:=(-137)) (n:=19) (r₀:=(-118)) (m:=40) (j:=59)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=19) (b:=(-137)) (by decide) tested1p1 survey1p1atn137 v)
+      (stitch (l:=(-118)) (n:=20) (r₀:=(-98)) (m:=20) (j:=40)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=20) (b:=(-118)) (by decide) tested1p1 survey1p1atn118 v)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=20) (b:=(-98)) (by decide) tested1p1 survey1p1atn98 v) (by decide) (by decide)) (by decide) (by decide))
+      (stitch (l:=(-78)) (n:=37) (r₀:=(-41)) (m:=39) (j:=76)
+      (stitch (l:=(-78)) (n:=19) (r₀:=(-59)) (m:=18) (j:=37)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=19) (b:=(-78)) (by decide) tested1p1 survey1p1atn78 v)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=18) (b:=(-59)) (by decide) tested1p1 survey1p1atn59 v) (by decide) (by decide))
+      (stitch (l:=(-41)) (n:=19) (r₀:=(-22)) (m:=20) (j:=39)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=19) (b:=(-41)) (by decide) tested1p1 survey1p1atn41 v)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=20) (b:=(-22)) (by decide) tested1p1 survey1p1atn22 v) (by decide) (by decide)) (by decide) (by decide)) (by decide) (by decide))
+      (stitch (l:=(-2)) (n:=156) (r₀:=154) (m:=499) (j:=655)
+      (stitch (l:=(-2)) (n:=79) (r₀:=77) (m:=77) (j:=156)
+      (stitch (l:=(-2)) (n:=40) (r₀:=38) (m:=39) (j:=79)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=40) (b:=(-2)) (by decide) tested1p1 survey1p1atn2 v)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=39) (b:=38) (by decide) tested1p1 survey1p1atp38 v) (by decide) (by decide))
+      (stitch (l:=77) (n:=40) (r₀:=117) (m:=37) (j:=77)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=40) (b:=77) (by decide) tested1p1 survey1p1atp77 v)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=37) (b:=117) (by decide) tested1p1 survey1p1atp117 v) (by decide) (by decide)) (by decide) (by decide))
+      (stitch (l:=154) (n:=77) (r₀:=231) (m:=422) (j:=499)
+      (stitch (l:=154) (n:=40) (r₀:=194) (m:=37) (j:=77)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=40) (b:=154) (by decide) tested1p1 survey1p1atp154 v)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=37) (b:=194) (by decide) tested1p1 survey1p1atp194 v) (by decide) (by decide))
+      (stitch (l:=231) (n:=420) (r₀:=651) (m:=2) (j:=422)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=420) (b:=231) (by decide) tested1p1 survey1p1atp231 v)
+      (apply_pane (h:=15630000) (g:=1) (k:=1) (n:=2) (b:=651) (by decide) tested1p1 survey1p1atp651 v) (by decide) (by decide)) (by decide) (by decide)) (by decide) (by decide)) (by decide) (by decide)) (by decide) (by decide))
+
+set_option maxHeartbeats 48000000 in
+set_option maxRecDepth 65000 in
+theorem rowset1p1 (X : Verdict) (v : ∀ y ∈ hit1p1, X y.1 y.2.1 y.2.2) : Strip 15630000 1 1 1 X :=
+  of_pane (span1p1j0 X v)
+
+end A366724.Cedar
+#print axioms A366724.Cedar.rowset1p1

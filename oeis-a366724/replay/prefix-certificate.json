@@ -1,0 +1,16 @@
+{
+  "file": "A366724-Through1000001-verified.zip",
+  "bytes": 5930696,
+  "sha256": "f88ae4a439271f7b563bd7e500093372467a6208aa16a2a2546fca3d7eedf82b",
+  "lean_count": 1781,
+  "audit_count": 4070,
+  "seconds": 44182.02,
+  "files": 3871,
+  "warnings": {
+    "OMAStatements/S_oeis_a366724.lean": 1,
+    "R2Now.lean": 7,
+    "CheckedTree.lean": 2,
+    "AllNew.lean": 3,
+    "ProofLanesLink.lean": 1
+  }
+}

@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style.tex}
+\title[奇偶约束的一致赋号]{双层图上的奇偶约束与一致赋号}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+把带奇偶标记的边搬到每个顶点的两个副本上。若任意顶点的两个副本在不同连通分量，则按其分量编号的相对大小赋号，全部边约束同时成立。该构造给出 \decl{mo-514678.R2.H2} 的独立 Lean 证明。
+\end{abstract}
+\maketitle
+
+\section{抽象命题}
+
+原问题询问是否可把 \(\{-N,\ldots,N\}\) 排成一列，使每个相邻三元组对应二次式的判别式为平方 \cite{question}。固定绝对值以后，判别式
+\[
+ b_i^2-4b_{i-1}b_{i+1}
+\]
+取决于两端符号的乘积。两端同号使用减号，两端异号使用加号。一种平方条件失败时，就限制两端符号应相同或相反。归约把这些限制及重复绝对值的赋号限制写成奇偶关系 \(R(i,j,k)\)，其中 \(i,j\in\N\)，\(k\in\{0,1\}\)。记 \(\oplus\) 为异或。
+
+\begin{theorem}
+令 \(\sim\) 为由
+\[
+ (i,b)\sim (j,c)\qquad \bigl(R(i,j,b\oplus c)\bigr)
+\]
+生成的等价关系。若 \((i,0)\not\sim(i,1)\) 对每个 \(i\) 成立，则存在
+\(s:\N\longrightarrow\{0,1\}\)，使 \(R(i,j,k)\) 蕴含
+\(s(j)=s(i)\oplus k\)。
+\end{theorem}
+
+\section{从分量获得赋号}
+
+\begin{proof}
+设 \(C\) 为提升后图的分量集合。因为 \(\N\times\{0,1\}\) 可数，其商 \(C\) 也可数。选择一个单射 \(\lambda:C\to\N\)，并记
+\[
+ r_i(b)=\lambda([(i,b)]),\qquad s(i)=
+  \begin{cases}1,&r_i(0)<r_i(1),\\0,&r_i(1)<r_i(0).\end{cases}
+\]
+由无冲突假设及单射性，\(r_i(0)\ne r_i(1)\)，故此定义对每一个 \(i\) 成立。
+
+若 \(R(i,j,0)\)，提升后的两条边连接 \((i,0)\) 与 \((j,0)\)，以及 \((i,1)\) 与 \((j,1)\)。所以 \(r_i(0)=r_j(0)\) 与 \(r_i(1)=r_j(1)\)，得到 \(s(j)=s(i)\)。若 \(R(i,j,1)\)，相等式成为 \(r_i(0)=r_j(1)\) 与 \(r_i(1)=r_j(0)\)。交换两个不同编号后，严格小于的真假反转，得到 \(s(j)=s(i)\oplus1\)。上述推理对每条边成立，因此同一函数满足所有约束。
+\end{proof}
+
+冲突判据也可以从已有赋号反推。若 \(s\) 满足所有边约束，则 \((i,b)\mapsto s(i)\oplus b\) 在每条提升边上取值相同，因此在每个等价类上常值。\((i,0)\) 与 \((i,1)\) 的值相反，故二者属于不同分量。
+
+\section{形式化与适用范围}
+
+Lean 的 \decl{Quot edge} 是由关系生成的商，\decl{Quot.eqvGen_exact} 把两个商元素相同转回等价闭包中的可达性。\decl{Countable.exists_injective_nat} 提供分量编号。证明中的 \decl{transport} 把一条边提升成编号相等式，然后按 \(k\) 取两个布尔分支。归档源码的 \decl{OMA.solution} 直接证明上游 \decl{H2}，本地项目检查器返回 \code{accepted}。上游采用了 Incrediblez7 在 PR \#175173 中提交的证明 \cite{upstream}。原排列问题还需构造符合这些符号约束的绝对值序列，该构造在 R2 的另一条件中。
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{question} MathOverflow，\href{https://mathoverflow.net/questions/514678}{问题 514678}。
+\bibitem{upstream} Left to Solve，\href{https://github.com/lefttosolve2/open-math-agents/pull/175173}{归约 R2 与 H2 的上游合并记录}。归约源码注明带符号图的观察来自协作笔记 \#489689。
+\end{thebibliography}
+\end{document}
