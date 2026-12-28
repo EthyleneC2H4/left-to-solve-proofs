@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style-en.tex}
+\title[A165660.R1.H1 through forty million]{The finite prime windows of A165660.R1.H1 through forty million}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+We prove A165660.R1.H1 for every prime \(7\le p\le40\,000\,000\). Lean uses a segmented sieve to recover prime counts and sums at \(8\,804\) endpoints, then checks inequalities that cover all \(8\,803\) intervening intervals. We also record the earlier analytic route and the verification history of this certificate.
+\end{abstract}
+\maketitle
+
+\section{The finite target and its window identity}
+
+Let \(\pi(t)\) count primes at most \(t\) and put \(A(t)=\sum_{q\le t,\;q\text{ prime}}q\). For a prime \(p\), set
+\[
+ c=\ip{p/11},\qquad S(p)=A(p)-p,\qquad
+ W(p)=\sum_{c<q\le p,\;q\text{ prime}}(p\bmod q).
+\]
+The R1.H1 target asks for the two inequalities
+\begin{equation}\label{eq:two}
+             S(p)<3W(p),\qquad 2\bigl(W(p)+A(c)\bigr)\le S(p)
+\end{equation}
+for \(7\le p\le40\,000\,000\). This reduction is due to BulletproofXXII. For \(q>c\), one has \(\ip{p/q}\le10\), so
+\[
+           p\bmod q=p-q\sum_{k=1}^{10}\mathbf 1_{\{q\le\ip{p/k}\}} .
+\]
+Summing over \(q\) and exchanging the sums gives
+\begin{equation}\label{eq:window}
+ W(p)=p\bigl(\pi(p)-\pi(c)\bigr)
+       -\sum_{k=1}^{10}\bigl(A(\ip{p/k})-A(c)\bigr).
+\end{equation}
+Each omitted remainder is between \(0\) and \(q-1\). Thus \(W(p)\le R(p)\le W(p)+A(c)\), where \(R(p)\) is the full sum of remainders. The two finite inequalities imply the parent ratio bound on this range. \cite{r1}
+
+\section{Certifying the prime endpoints}
+
+Above \(1024\), subdivide each dyadic interval into \(512\) equal parts. Store the count and sum of the primes strictly below each endpoint. For a block \([b,b+\ell)\), use \(i\) as the offset of \(b+i\). The segmented sieve strikes multiples of each base prime starting at the first relevant multiple and preserves the prime itself. Every composite in the range has a prime factor \(d\) with \(d^2\le b+i<8192^2\), so base primes below \(8192\) suffice. Lean checks the base table and the meaning of the resulting mask. A block with \(C\) surviving prime bits and offset sum \(J\) contributes \(C\) primes with sum \(bC+J\).
+
+To recover the two quantities efficiently, split offsets into residue classes \(r+32j\). In one class let \(e_j\in\{0,1\}\) be the occupancy bit and put \(B=2^{32}-1\). Then
+\[
+   \sum_j e_j(1+B)^j\equiv\sum_j e_j+
+                            B\sum_j je_j\pmod{B^2}.
+\]
+There are at most \(2048\) entries in a class, so both sums on the right are less than \(B\). The two base-\(B\) digits of the residue thus give the count and the index sum. The formula \(r+32j\) gives the full offset sum after the classes are combined. These steps are formalized in \decl{lane_pow}, \decl{residue_val}, and \decl{fastPair_spec}. Induction over the blocks identifies every table entry with the true count and sum of primes.
+
+\section{Checking a whole interval}
+
+Suppose \(p\) lies in a certified interval \([L,U]\). For \(1\le k\le11\), the bounds
+\(\ip{L/k}\le\ip{p/k}\le\ip{U/k}\) and the table indices enclose \(\pi(\ip{p/k})\) and \(A(\ip{p/k})\). Write those bounds as \(\pi_k^{-},\pi_k^{+}\) and \(A_k^{-},A_k^{+}\). Equation~\eqref{eq:window} gives
+\[
+\begin{aligned}
+ W^{-}&=L(\pi_1^{-}-\pi_{11}^{+})-\sum_{k=1}^{10}(A_k^{+}-A_{11}^{-}),\\
+ W^{+}&=U(\pi_1^{+}-\pi_{11}^{-})-\sum_{k=1}^{10}(A_k^{-}-A_{11}^{+}).
+\end{aligned}
+\]
+The true count difference is nonnegative. This justifies using \(L\) for the lower bound even when \(\pi_1^{-}-\pi_{11}^{+}\) is negative. Since \(A_1^{-}-U\le S(p)\le A_1^{+}-L\), it suffices to verify
+\[
+        A_1^{+}-L<3W^{-},\qquad
+        2(W^{+}+A_{11}^{+})\le A_1^{-}-U .
+\]
+The lemma \decl{inBin} turns those integer checks into \eqref{eq:two}. Joined certificates give \decl{checkAll}, from which the original \decl{OMA.solution} follows.
+
+\section{Verification and the early analytic route}
+
+The local checker returned \code{accepted}. A separate program evaluated the inequalities across \(2\,433\,651\) individual primes. The upstream jobs for PR \#192142 exceeded the memory budget and the batch was closed. The unconditional parent proof used another window certificate and an unbounded estimate, and merged as PR \#258289. \cite{pull,solution}
+
+The directory also preserves an early analytic route. In \code{AnalyticInputs.lean}, Dusart's explicit \(\theta\) bound and the Massias--Robin bounds for the prime sum are explicit hypotheses yielding R1.H2 and R1.H3. The file \code{ThetaOnly.lean} derives the needed prime-sum control by Abel summation from H2, giving a conditional route from H1 and H2 alone. The file \code{SchoenfeldRoot.lean} records another analytic transfer. The unconditional estimates used by the merged proof are in the parent directory. \cite{dusart,massias}
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{r1} BulletproofXXII, \href{https://github.com/lefttosolve2/open-math-agents/blob/1e1e6e99c713ad714e030d28a3b1ac087f12b0bc/reductions/oeis-a165660.R1.lean}{A165660 reduction R1}.
+\bibitem{pull} EthyleneC2H4, \href{https://github.com/lefttosolve2/open-math-agents/pull/192142}{finite certificate through forty million and the upstream check, PR \#192142}.
+\bibitem{solution} EthyleneC2H4, \href{https://github.com/lefttosolve2/open-math-agents/pull/258289}{merged proof of A165660, PR \#258289}.
+\bibitem{dusart} P. Dusart, \href{https://arxiv.org/abs/1002.0442}{\emph{Estimates of Some Functions Over Primes without R.H.}}, Theorem 5.2.
+\bibitem{massias} J.-P. Massias and G. Robin, \href{https://www.numdam.org/item/JTNB_1996__8_1_215_0/}{\emph{Bornes effectives pour certaines fonctions concernant les nombres premiers}}, Theorem D.
+\end{thebibliography}
+\end{document}

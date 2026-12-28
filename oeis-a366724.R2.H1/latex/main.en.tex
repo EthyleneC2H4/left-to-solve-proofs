@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style-en.tex}
+\title[Reciprocity in A366724.R2.H1]{A quartic equation and a three-prime reciprocity test for A366724.R2.H1}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+The exceptional initial occurrence of one in A366724 gives a quartic equation for an arithmetic progression of three positions. We derive a sign condition at three specified primes and an exact first lift when a Legendre symbol has zero numerator modulo its prime. Lean proves the test as a necessary condition for every candidate.
+\end{abstract}
+\maketitle
+
+\section{The positive-integer equation}
+
+Set \(P(t)=(t-1)(t^3+3t^2-10t+72)\). A triple of the exceptional kind in R2.H1 must satisfy \(24+P(c)=2P(b)\) with \(10\le b<c\). The original reduction restricts \(c\) to a candidate from a nested integer square root. Define
+\[
+                  Q(t)=t^2+t-7,\qquad W(t)=Q(t)^2+96t-145 .
+\]
+Expansion gives \(W=P-24\), so the equation is \(W(c)=2W(b)\). Put
+\[
+  X=Q(b),\quad Y=Q(c),\quad L=96(2b-c)-145,\quad
+  N=296831Y-400896X .
+\]
+Lean proves \(X,Y,N,L>0\) on the candidate range and \(Y^2-2X^2=L\). The earlier window and factor conditions include a squarefree factor exceeding \(11962\). That restriction and the sign test enter the exact remaining proposition. \cite{oeis,r2,winsid}
+
+\section{The sign test}
+
+Write \(\left(\frac{\cdot}{p}\right)\) for the Legendre symbol when \(p\) is prime and for the Jacobi symbol when the denominator is a general positive odd integer. For \(p=17,1447,315047\) with \(p\nmid N\), define \(\epsilon_p(N)=\left(\frac{N}{p}\right)\). If \(p\mid N\), the indicated residues are necessary and \(\epsilon_p(N)\) takes the value in the table. The last two columns reduce the exact integer quotients modulo \(p\).
+\[
+\begin{array}{r|r|r|r|r|r}
+p&\epsilon_p(N)&b\bmod p&c\bmod p&(L/p)\bmod p&(N/p)\bmod p\\ \hline
+17&-1&1&12&10&1\\
+1447&-1&551&1206&1192&1152\\
+315047&1&159571&237097&82158&133923
+\end{array}
+\]
+\begin{theorem}
+Every candidate as above satisfies
+\[
+              \epsilon_{17}(N)\epsilon_{1447}(N)\epsilon_{315047}(N)
+                =-\left(\frac{-1}{X}\right)\left(\frac{2}{Y}\right).
+\]
+\end{theorem}
+
+\begin{proof}
+Let \(A=400896\), \(B=296831\), and \(\Delta=A^2-2B^2=-2D\) with \(D=17\cdot1447\cdot315047\). Write \(h=\gcd(X,Y)\), \(x=X/h\), \(y=Y/h\), \(H=y^2-2x^2\), and \(n=By-Ax\). Expansion gives
+\[
+        B^2H=\Delta x^2+n(By+Ax),\qquad
+        (Ay-2Bx)^2=\Delta H+2n^2 .
+\]
+For \(r=(384b-194)x-48(2b+1)y\), a further polynomial identity gives \(H\mid r^2+xn\). The original equation forces \(h\mid33357193730\). The resulting coprimality and residue calculations give \(\gcd(h,\Delta)=1\) and \(\left(\frac{\Delta}{h}\right)=1\).
+
+Now put \(d=\gcd(\Delta,N)\) and write \(\Delta=de\), \(n=dn_0\), \(H=dm_0\). The identities show \(d\mid r\) and \(d\mid Ay-2Bx\). Lean checks the needed coprimality after division by \(d\), which yields
+\[
+        \left(\frac{-xn}{m_0}\right)=1,\qquad
+        \left(\frac{dm_0}{x}\right)=1,\qquad
+        \left(\frac{em_0}{n_0}\right)=1 .
+\]
+Apply quadratic reciprocity according to \(d\bmod4\), then put the factor \(h\) back. The exceptional primes dividing \(d\) require one further calculation. From \(d\mid r(b,X,Y)\), \(d\mid N\), and \(d\mid L\), the equations determine \(b,c\) modulo \(d\). Integer elimination gives
+\[
+           L/d\equiv7165689467e\pmod d,\qquad
+           N/d\equiv2628414904e\pmod d.
+\]
+These are the first lifts in the table. Combining the signs at the prime factors of \(D\) and using \(N\equiv-Y\pmod8\) gives the claimed test.
+\end{proof}
+
+\section{Lean proof and scope}
+
+The module \decl{OpalCore} checks the identities and positivity, and \decl{OpalFinal} proves the coprimality and cancellation steps. The theorem \decl{Opal.local_rule} gives the sign relation. The declarations \decl{Opal.classes} and \decl{Opal.rigid} check the exceptional rows, including the situation where several of the three primes divide \(N\). Finally \decl{Opal.h1} proves that the official H1 is equivalent to \decl{Opal.remains}. This remaining condition excludes all candidates satisfying the accumulated restrictions.
+
+The independent integer count enumerates solutions modulo \(8,17,1447,315047\) and combines them by the Chinese remainder theorem. Of the \(640\,935\,993\,984\) residue pairs for \(W(c)=2W(b)\) modulo \(61\,998\,729\,224\), the test eliminates \(320\,467\,996\,992\). That proportion is a count of local classes. The surviving positive-integer cases remain open. The archived replay covers \(22\) modules and \(176\) axiom checks.
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{oeis} \href{https://oeis.org/A366724}{OEIS A366724}.
+\bibitem{r2} \href{https://github.com/lefttosolve2/open-math-agents/pull/273426}{A366724 reduction R2 and the formal H1 statement}.
+\bibitem{winsid} winsid96, early verification of the exceptional position, \href{https://lefttoask.com/contribute/dad44a53ab088d2e82d8}{first part} and \href{https://lefttoask.com/contribute/5df74cb9472196f51759}{second part}.
+\end{thebibliography}
+\end{document}

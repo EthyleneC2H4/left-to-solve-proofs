@@ -1,0 +1,119 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style-en.tex}
+\title[An unconditional proof of A165660]{An unconditional proof of the prime sum and remainder ratio in A165660}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+Let \(p\) be the \((n+1)\)-st prime, let \(S\) sum the primes below \(p\), and let \(R\) sum the remainders of \(p\) modulo those primes. We prove \(2\le S/R<3\) for \(n\ge1\), \(n\ne2\). The merged Lean proof combines a finite window certificate, exact prime counts, and an unconditional estimate for Chebyshev's theta function on an unbounded interval.
+\end{abstract}
+\maketitle
+
+\section{The ratio and the window identity}
+
+OEIS A165660 is the sequence of denominators after reducing \(S/R\). The conjecture in the entry concerns the ratio of the companion numerator and denominator. For \(p=p_{n+1}\), write
+\[
+ A(x)=\sum_{q\le x,\;q\text{ prime}}q,\quad
+ \pi(x)=\#\{q\le x:q\text{ prime}\},\quad
+ S=A(p)-p,\quad R=\sum_{q<p,\;q\text{ prime}}(p\bmod q).
+\]
+For every \(p\ge3\), the prime two contributes remainder one, so \(R>0\). The case \(p=3\) gives \(S=2,R=1\). For \(p=5\) the ratio is \(5/3\), explaining the excluded index. It remains to consider \(p\ge7\). \cite{oeis}
+
+For an integer \(K\ge1\), set \(c=\ip{p/(K+1)}\) and
+\[
+                    W_K=\sum_{c<q\le p,\;q\text{ prime}}(p\bmod q).
+\]
+The term at \(q=p\) vanishes. The terms omitted below the cutoff have remainders between zero and \(q-1\), giving
+\begin{equation}\label{eq:bound}
+                   W_K\le R\le W_K+A(c).
+\end{equation}
+It therefore suffices to show \(2(W_K+A(c))\le S<3W_K\). For each retained \(q\), the integers \(k\) with \(1\le k\le K\) and \(q\le\ip{p/k}\) are exactly the first \(\ip{p/q}\) integers. Exchanging the two finite sums yields
+\begin{equation}\label{eq:window}
+       W_K=p(\pi(p)-\pi(c))-\sum_{k=1}^{K}\bigl(A(\ip{p/k})-A(c)\bigr).
+\end{equation}
+The Lean lemmas \decl{quotient_weight}, \decl{prime_window_identity}, and \decl{prime_remainders_bounded} formalize these steps. The quotient window is based on the original R1. \cite{r1}
+
+\section{The finite certificate through ten million}
+
+The declaration \decl{A165660.finite_prime_windows} uses \(K=10\) and covers \(7\le p\le10^7\). In each interval \([b,e]\), certified endpoint data and monotonicity bound \(\pi(\ip{p/k})\) and \(A(\ip{p/k})\) for \(1\le k\le11\). Substituting these bounds into \eqref{eq:window} gives
+\[
+ W^{-}\le W_{10}\le W^{+},\qquad S^{-}\le S\le S^{+},\qquad A(c)\le A_c^{+}.
+\]
+The interval certificate verifies \(S^{+}<3W^{-}\) and \(2(W^{+}+A_c^{+})\le S^{-}\), including the strict first inequality.
+
+A segmented sieve recovers the number of set prime bits and the sum of their positions. Its correctness uses the existence of a prime factor at most the square root of any composite. Each packed block supplies both quantities, and the totals reconstruct the prime counts and sums at the endpoints. The \(4\,914\) intervals are checked in \(205\) groups by \decl{decide +kernel}, and the proofs are joined into the finite statement. The earlier R1.H1 used a different certificate through forty million. \cite{r1h1}
+
+\section{Abel estimates on the unbounded prime range}
+
+For \(p\ge10^7\), use \(K=19\). The \(k\)-th quotient layer is
+\[
+                      l_k=\frac p{k+1}<q\le\frac pk=u_k ,
+\]
+and \(p\bmod q=p-kq\) on that layer. Write \(\theta(t)=\sum_{q\le t,\;q\text{ prime}}\log q\). The estimate
+\begin{equation}\label{eq:theta}
+                   \abs{\theta(t)-t}\le t/200\qquad(t\ge500000)
+\end{equation}
+applies throughout \([p/20,p]\).
+
+To lower-bound the difference involving \(3W_{19}\), put \(f_k(t)=3p-(3k+1)t\). Abel summation gives
+\[
+ \sum_{l_k<q\le u_k,\;q\text{ prime}} f_k(q)\log q
+       =-u_k\theta(u_k)-2l_k\theta(l_k)
+         +(3k+1)\int_{l_k}^{u_k}\theta(t)\,dt .
+\]
+Use the upper side of \eqref{eq:theta} at the two endpoints and the lower side in the integral. The sign changes at \(z_k=3p/(3k+1)\). Removing the \(\log q\) weights uses opposite directions of logarithm comparison on the two sides of \(z_k\). In units of \(M=p^2/(2\log p)\), write the resulting lower bound for each layer as \(c_k'=\min\{c_k,\rho_kc_k\}\), with
+\[
+                 \rho_1=\frac{41}{40},\qquad
+                 \rho_k=\frac54\quad(k>1).
+\]
+Here \(c_k\) is the rational coefficient obtained from the endpoint and integral estimates before removing the logarithm. Lean checks \(\sum_{k=1}^{19}c_k'\ge7/1000\). The inequality \(A(p/20)\le13M/2000\) controls the mass omitted at the lower end, giving the strict upper ratio bound. For the lower ratio bound, the weight \(p-kt\) is nonnegative on each layer. Apply the upper Abel estimate to each layer and use the lower bound on the full prime mass. The resulting inequalities are collected in \decl{A165660R2Signed.windows} and transfer to the required ratio via \eqref{eq:bound}.
+
+\section{The intermediate theta estimate}
+
+On \(500\,000\le t\le450\,000\,000\), the proof starts from exact prime counts at \(3\,950\) grid points. For adjacent endpoints \(a<b\) with \(a\ge1\), it uses
+\[
+ (\pi(b)-\pi(a))\log a
+       \le\theta(b)-\theta(a)
+       \le(\pi(b)-\pi(a))\log b .
+\]
+A wheel sieve and finite grouping certify the counts. At the larger count queries, the code removes small prime factors, groups remaining factors by length and interval, and proves the counting identities that recover \(\pi\). The logarithmic weights are enclosed by integer intervals, using rational truncations with explicit errors. For example,
+\(\log((1+u)/(1-u))=2\sum_{j\ge0}u^{2j+1}/(2j+1)\)
+gives such enclosures after bounding the tail.
+
+Accumulate the lower and upper increments along the grid to get enclosures at both endpoints of each interval. Monotonicity of \(\theta\) then gives the required bound at every real \(t\) in the interval. The declarations \decl{theta_increment}, \decl{mark_step}, and \decl{theta_between} formalize the increment, accumulation, and interpolation, respectively. The theorem \decl{A165660FinCert.finite_theta} proves \eqref{eq:theta} on the full intermediate range.
+
+\section{The unbounded theta certificate}
+
+Put \(\psi(x)=\sum_{q^j\le x,\; j\ge1}\log q\), where \(q\) runs over primes. For \(y\ge0\), each contribution on the right of the identity
+\[
+                         \log(\ip y!)=\sum_{k\ge1}\psi(y/k)
+\]
+counts a prime power in the factorization of \(\ip y!\). The proof takes a linear combination of scaled factorial logarithms with coefficients \(c_d\). The corresponding integer quotient weight is \(\sum_d c_d\ip{k/d}\). To cancel the \(x\log x\) term of the Stirling expansion, take \(D=919\) and add \(-D\sum_d c_d/d\) times \(\log(\ip{x/D}!)\). The corrected combination \(T_c(x)\) satisfies
+\[
+       \abs{T_c(x)-x\sigma}\le563(1+\log x),\qquad
+                       0.999975\le\sigma\le0.999978 .
+\]
+The corresponding Lean estimates are \decl{trueKernel_stirling} and \decl{slope_bounds}.
+
+Reexpress \(T_c(x)\) as a sum
+\(\sum_k F(k)(\psi(x/k)-\psi(x/(k+1)))\).
+Bound \(F(k)-1\) above and below by step functions. For \(k\le400\,000\) the blocks are packed as signed integers, and the kernel verifies the inequalities in each block. Quotient and remainder split the packed word, and bounds on the guard digits keep the positions independent. A uniform envelope handles larger \(k\). Telescoping the staircase sums bounds the error by terms involving only \(\psi(x/d)\) with \(d\ge2\).
+
+Use strong induction on \(\ip x\). When \(x/d\le450\,000\,000\), the certified finite support table provides the needed estimates. For larger \(x/d\), the inequality \(\ip{x/d}<\ip x\) permits the induction hypothesis. This gives \decl{compact_psi},
+\[
+             0.99510x\le\psi(x)\le1.00485x\qquad(x\ge450\,000\,000).
+\]
+The difference \(\psi-\theta\) comes only from powers \(q^j\) with \(j\ge2\). Explicit bounds on their contribution give the remaining part of \eqref{eq:theta}, as formalized in \decl{compact_theta} and \decl{theta_large}.
+
+\section{Final Lean theorem and verification}
+
+The theorem \decl{OMA.solution} passes \decl{finite_prime_windows}, \decl{finite_theta}, and \decl{theta_large} to the inlined reduction. Its type is the original upstream target. The archived file matches the Git blob merged in PR \#258289, and the server receipt records kernel acceptance with \decl{propext}, \decl{Classical.choice}, and \decl{Quot.sound}. The platform credits EthyleneC2H4. \cite{solution}
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{oeis} Sudharsan Rajendiran, \href{https://oeis.org/A165660}{OEIS A165660} and the companion sequence \href{https://oeis.org/A165659}{A165659}.
+\bibitem{r1} BulletproofXXII, \href{https://github.com/lefttosolve2/open-math-agents/blob/1e1e6e99c713ad714e030d28a3b1ac087f12b0bc/reductions/oeis-a165660.R1.lean}{first reduction of A165660}.
+\bibitem{r1h1} EthyleneC2H4, \href{https://github.com/lefttosolve2/open-math-agents/pull/192142}{earlier finite certificate through forty million}.
+\bibitem{solution} EthyleneC2H4, \href{https://github.com/lefttosolve2/open-math-agents/pull/258289}{acceptance and merge of the parent proof}, with the \href{https://github.com/lefttosolve2/open-math-agents/blob/bae1759cc2dd4f2aa409e83842ca12c3b1a046d9/proofs/oeis-a165660.lean}{pinned Lean source}.
+\end{thebibliography}
+\end{document}

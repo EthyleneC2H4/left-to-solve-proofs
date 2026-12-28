@@ -1,0 +1,46 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style-en.tex}
+\title[Counterexamples to A135508.R3.H2]{Counterexamples to the two-factor premise of the A135508 reduction}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+The original premise R3.H2 asks for an earlier prime witness when a composite has at most two prime factors and lies below the fourth power of its least prime factor. At \(m=9\), all premises hold, and the only possible pair before the last primality test is \(q=3,s=7\). Since \(s-2=5\) is prime, this pair fails. The input \(m=21\) gives a second counterexample.
+\end{abstract}
+\maketitle
+
+\section{The original statement}
+
+Write \(\Omega(m)\) for the number of prime factors counted with multiplicity and \(\ell(m)\) for the least prime factor. The upstream premise R3.H2 states that if
+\[
+  5\le m,\qquad m\text{ is composite},\qquad m+2\text{ is prime},\qquad
+  \Omega(m)\le2,\qquad m<\ell(m)^4,
+\]
+then there exist primes \(q,s\) such that
+\[
+              q\mid m,\qquad s<m,\qquad q\mid s+2,\qquad
+                       s-2\text{ is nonprime}.
+\]
+The original Lean statement uses truncated natural-number subtraction. Every surviving candidate in the examples below is larger than two. \cite{r3}
+
+\begin{theorem}
+The inputs \(m=9\) and \(m=21\) both refute R3.H2.
+\end{theorem}
+\begin{proof}
+For \(m=9\), we have \(\Omega(m)=2\), \(\ell(m)=3\), \(9<81\), and \(m+2=11\) is prime. The divisibility \(q\mid9\) forces \(q=3\). Among the primes \(2,3,5,7\) below nine, only \(7\) satisfies \(3\mid s+2\), and \(7-2=5\) is prime.
+
+For \(m=21=3\cdot7\), the number \(m+2=23\) is prime and \(21<81\). If \(q=3\), the possible primes \(s\) are \(7,13,19\), with prime predecessors \(5,11,17\) at distance two. If \(q=7\), the possible values of \(s+2\) are \(7,14,21\), leaving the primes \(5,19\). Their predecessors at distance two are \(3,17\), again prime.
+\end{proof}
+
+\section{Lean proof and the repaired premise}
+
+The archived \decl{OMA.disproof} instantiates the original statement at \(9\), uses \(\operatorname{primeFactorsList}(9)=[3,3]\) to force \(q=3\), and combines a finite primality check with linear arithmetic to force \(s=7\). The proof concludes with \decl{Nat.Prime 5}, contradicting the witness condition. The companion declaration \decl{A135508Review.h2At21} proves the second counterexample. jswiergo independently checked the case \(m=9\) by hand. \cite{issue}
+
+The original reduction already derives \(5\le\ell(m)\) before calling H2. Adding this premise rules out both inputs. The remaining two-prime problem is characterized by \decl{h2RepairIffRemainingPairs}. The corresponding original conjecture instances at \(p=11\) and \(p=23\) hold, as checked by \decl{parentAtExceptions}.
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{r3} Left to Solve, \href{https://github.com/lefttosolve2/open-math-agents/blob/44f8b98cfceffcdc6724c7b858cf8144dff3f695/reductions/OeisA135508.conjecture.R3.lean}{pinned R3 Lean statement}.
+\bibitem{issue} \href{https://github.com/lefttosolve2/open-math-agents/issues/181059}{H2 review issue \#181059} and \href{https://github.com/lefttosolve2/open-math-agents/issues/181059#issuecomment-7337671805}{the independent hand check by jswiergo}.
+\end{thebibliography}
+\end{document}

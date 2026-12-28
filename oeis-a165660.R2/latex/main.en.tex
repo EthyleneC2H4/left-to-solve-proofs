@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style-en.tex}
+\title[The analytic reduction of A165660]{Nineteen quotient layers and two bounds for Chebyshev's theta in A165660}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+This note describes an independent reduction of A165660 that received a local \code{accepted} verdict. The large-prime case partitions the remainders into nineteen quotient layers and applies Abel summation to a signed weight. We state the three exact inputs and explain the cutoff changes in the final proof.
+\end{abstract}
+\maketitle
+
+\section{The three inputs}
+
+Let \(p\) be the \((n+1)\)-st prime and let \(A(x)\) be the sum of primes at most \(x\). Put
+\[
+ R(p)=\sum_{q<p,\;q\text{ prime}}(p\bmod q),\qquad
+ S(p)=A(p)-p,\qquad
+ W_K(p)=\sum_{p/(K+1)<q\le p,\;q\text{ prime}}(p\bmod q).
+\]
+The independent R2 file \code{Reduction.lean} uses the following assumptions.
+\begin{enumerate}
+\item For all primes \(7\le p\le4\cdot10^7\),
+   \(S(p)<3W_{10}(p)\) and \(2[W_{10}(p)+A(p/11)]\le S(p)\).
+\item For \(2\cdot10^6\le x\le4.5\cdot10^8\), one has
+   \(\abs{\theta(x)-x}\le x/200\).
+\item For \(x\ge4.5\cdot10^8\), the same bound holds.
+\end{enumerate}
+Here \(\theta(x)=\sum_{q\le x,\;q\text{ prime}}\log q\). The last two assumptions give the estimate for \(x\ge2\cdot10^6\), covering every \(x\in[p/20,p]\) when \(p>4\cdot10^7\). The original conjecture asks for \(2\le S(p)/R(p)<3\) at each admissible index. \cite{source}
+
+\section{Signed Abel summation}
+
+Partition \(W_{19}\) into the layers \(p/(k+1)<q\le p/k\). On layer \(k\), \(p\bmod q=p-kq\). To compare \(3W_{19}\) with the prime sum, put
+\(f(t)=3p-(3k+1)t\), \(l=p/(k+1)\), and \(u=p/k\). Abel summation gives
+\[
+ \sum_{l<q\le u,\;q\text{ prime}}f(q)\log q
+ = f(u)\theta(u)-f(l)\theta(l)+(3k+1)\int_l^u\theta(t)\,dt .
+\]
+The endpoint values are \(f(l)=2l\) and \(f(u)=-u\), so both endpoint terms use the upper bound on \(\theta\), and the integral uses the lower bound. The zero of \(f\) is \(z=3p/(3k+1)\). On each side of \(z\), compare \(\log q\) with the endpoint logarithms using the sign of \(f(q)\). This gives a lower bound for the sum without the logarithmic weight, formalized in \decl{signed_bucket}. The window and Abel approach follow the original R1. \cite{r1}
+
+For \(p\ge4\cdot10^7\), the general ratio bound is \(\log p/\log(p/20)<5/4\). The first layer uses the sharper bound \(\log p/\log(3p/4)\le41/40\). In units of \(M=p^2/(2\log p)\), the sum of the nineteen lower bounds is at least \(7/1000\), while the omitted prime mass satisfies \(A(p/20)\le13M/2000\). The strict inequality between these coefficients yields \(S(p)<3W_{19}(p)\). For the other side, apply the upper Abel estimate with the nonnegative weight \(p-kt\) on each layer. Add the bound for \(A(p/20)\), and use \decl{prime_mass_lower} to bound \(S(p)\) from below. Together these give
+\[
+                 2\bigl(W_{19}(p)+A(p/20)\bigr)\le S(p)<3W_{19}(p).
+\]
+
+\section{Closing the conditional proof}
+
+Termwise comparison of the omitted remainders gives
+\(W_K(p)\le R(p)\le W_K(p)+A(p/(K+1))\).
+For small primes use the finite assumption with \(K=10\), and for large primes use the nineteen layers. In both ranges we obtain \(2R(p)\le S(p)<3R(p)\). The prime two contributes remainder one for every \(p\ge3\), so \(R(p)>0\). The case \(p=3\) gives ratio two directly, and \(p=5\) corresponds to the excluded index. Dividing by \(R(p)\) proves the implication.
+
+The checker certified the exact reduction \decl{OMA.R_oeis_a165660_R2.main}. In the merged parent proof, the finite window extends through \(10^7\) and the intermediate theta estimate starts at \(500\,000\). The merged file supplies unconditional proofs of all three of its inputs. \cite{root}
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{source} Sudharsan Rajendiran, \href{https://oeis.org/A165660}{OEIS A165660}.
+\bibitem{r1} BulletproofXXII, \href{https://github.com/lefttosolve2/open-math-agents/blob/1e1e6e99c713ad714e030d28a3b1ac087f12b0bc/reductions/oeis-a165660.R1.lean}{the window identity and Abel estimates in R1}.
+\bibitem{root} EthyleneC2H4, \href{https://github.com/lefttosolve2/open-math-agents/pull/258289}{merged parent proof with the revised reduction and its three inputs}.
+\end{thebibliography}
+\end{document}

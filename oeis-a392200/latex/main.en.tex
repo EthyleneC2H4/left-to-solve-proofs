@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style-en.tex}
+\title[Finite checks for A392200]{Finite checks for the gcd recurrence A392200}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+We formally check the integer form of the conjectured bound for \(2\le n\le256\) and independently recompute the record values through \(114\,279\,184\), where the gcd reaches \(94\). The counterexample to the global conjecture is due to divmxnd0x.
+\end{abstract}
+\maketitle
+
+\section{The recurrence and its integer test}
+
+Start with \(b_0=4\). For every \(n\ge1\), define the entries of A392200 by
+\[
+ a_n=\gcd(b_{n-1},n),\qquad
+ b_n=\begin{cases}
+ b_{n-1}+n & \text{if }a_n=1,\\
+ n/a_n & \text{if }a_n>1 .
+ \end{cases}
+\]
+The upstream conjecture states \(a_n<1+\log(n)/\log(6/5)\) for \(n\ge2\). Because \(\log(6/5)>0\) and \(a_n\ge1\), it is equivalent to the exact integer comparison
+\[
+                         6^{a_n-1}<n\,5^{a_n-1}.
+\]
+This form can be evaluated without rounding. \cite{oeis,upstream}
+
+\begin{proposition}
+The integer inequality holds for \(2\le n\le256\). On \(1\le n\le256\) one has \(a_n\le16\), and \(a_{48}=16\).
+\end{proposition}
+\begin{proof}
+The function \decl{A392200Prefix.b} recurses structurally, passing the previous state to the gcd computation. The Lean kernel checks the integer inequality and the bound \(a_n\le16\) for each \(n\ge2\) in \(\mathrm{Fin}(257)\). Separate evaluations give \(a_1=1\) and \(a_{48}=16\).
+\end{proof}
+
+\section{Record values and the upstream counterexample}
+
+The archived program \code{records.c} updates the recurrence in order, and \code{records.tsv} lists each strict record. Once the bound is checked at a record index \(n\ge2\), it holds until the next record since \(a_n\) stays at or below the record and the index grows. For the initial record \(a_1=1\), the strict inequality begins with \(1<2\). The computation through \(114\,279\,184\) includes the following records.
+\[
+\begin{array}{rr@{\qquad}rr}
+ n & a_n & n & a_n\\ \hline
+ 48&16 & 1\,524\,300&60\\
+ 570&30 & 38\,391\,807&69\\
+ 45\,396&52 & 114\,279\,184&94
+\end{array}
+\]
+The longer range is an independent integer computation. The Lean declarations cover the prefix through \(256\). The platform accepted the counterexample by divmxnd0x at \(n=9\,138\,037\,331\,548\,164\), where \(a_n=214\). \cite{counter}
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS entries \href{https://oeis.org/A392200}{A392200} and \href{https://oeis.org/A381466}{A381466}.
+\bibitem{upstream} Left to Solve, \href{https://lefttosolve.com/p/oeis-a392200}{A392200 problem and formal statement}.
+\bibitem{counter} divmxnd0x, \href{https://github.com/lefttosolve2/open-math-agents/pull/127181}{formal disproof of A392200, PR \#127181}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style-en.tex}
+\title[The R2 reduction of A366724]{The phase model and three arithmetic conditions in A366724.R2}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+We explain the merged second reduction of A366724. An explicit description of positions in each phase gives an unconditional within-phase upper bound. The remaining obstructions are two kinds of triples of label one and a path condition for larger labels across phases.
+\end{abstract}
+\maketitle
+
+\section{Positions and the within-phase upper bound}
+
+Put \(P(k)=(k-1)(k^3+3k^2-10k+72)\), so the one-based starting position of phase \(k\ge2\) in the model is \(P(k)/24\). Starting at that position, write \(k\), then \(j\) copies of \([j,\ldots,k]\) for each \(j=1,\ldots,k-1\), and finish with \(k,k\). The phase length is \(3+\sum_{j<k}j(k+1-j)\), equal to \((P(k+1)-P(k))/24\). The description and the strong induction are from wsy2220's R1. \cite{problem,r1}
+
+The original recurrence seeks the longest arithmetic progression of positions with the preceding value. In the induction, repeated rows give a progression of the predicted length, and the upper bound excludes a progression with one extra term. A position in phase \(k\) has a row \(j\) and a copy number \(r\). Within a row, positions of the same label have difference \(k+1-j\). The R2 theorem \decl{single_phase} expresses a candidate progression entirely within a phase in these block coordinates. When the progression crosses adjacent groups of equal-length blocks, the coordinate differences constrain the common difference to a fixed multiple. Bounding the sum of the remaining gaps and comparing neighboring row endpoints rules out an overlong progression. Lean proves this within-phase step unconditionally. \cite{r2}
+
+\section{The two conditions for label one}
+
+Before the phases there are two initial ones. Each later phase contributes one ordinary occurrence of one. The theorem \decl{one_stage} reduces the triple obstruction to two cases.
+\begin{itemize}
+\item \(\mathrm{H1}\) handles the exceptional initial position. For \(b\ge10\), growth bounds restrict the other endpoint's odd coordinate to the candidate
+\[
+             y=\left\lfloor\sqrt{\left\lfloor\sqrt{2(2b+1)^4}\right\rfloor}\right\rfloor .
+\]
+If \(y\) is odd, the remaining condition is \(24+P(\ip{y/2})\ne2P(b)\). The reduction checks smaller \(b\) directly.
+\item \(\mathrm{H2}\) concerns three ordinary phases. Write \(I(a,h)=P(a+h)-P(a)\). Let the jumps be \(h=l+d,l>0\), where \(d\ge2\). The triple equation is \(I(a,h)=I(a+h,l)\). The reduction forces \(h+l\le100d^2\) and \(1\le a<4l(h+l+1)\). For fixed jumps, the crossing of the difference as \(a\) increases leaves the initial case \(a=1\) and the candidate at the first nonnegative difference. The formal H2 asks that \(I(a+h,l)\le I(a,h)\) imply strict inequality on the specified candidates, thereby excluding equality.
+\end{itemize}
+
+\section{The path condition for larger labels}
+
+For \(v\ge2\), write a candidate progression of \(v+2\) copies of \(v\) at zero-based positions \(x+im\), \(0\le i\le v+1\), with \(m\ge1\). Let \(u_i\) be the phase of position \(i\). Its offset from the phase start comes from the leading entry, a repeated row, or one of the two closing entries. Since the phase of each index is unique and the positions increase, \(u_i\) is nondecreasing. The theorem \decl{single_phase} rules out a candidate confined to one phase, so \(u_0<u_{v+1}\).
+
+The theorem \decl{cross_stage} shows that \(u_i<u_{i+1}\) whenever \(u_i\ge4v\). If \(u_{i+1}\ge3v^2\), \(u_i>v\), and a further position remains, the next phase jump is strictly smaller than the preceding one. The formal condition \(\mathrm{H3}\) is the nonexistence of a path under these necessary conditions. It quantifies over every positive common difference \(m\).
+
+\section{Return to the original recurrence}
+
+The entry point \decl{OMA.R_oeis_a366724_R2.main} has the type
+\[
+                      \mathrm{H1}\to\mathrm{H2}\to\mathrm{H3}\to\mathrm{A366724}.
+\]
+It invokes \decl{FromBlocks.from_blocks} to convert the phase induction into the original recurrence. H1 and H2 supply the upper bound for label one. H3 and the within-phase theorem handle larger labels. Explicit progressions give the lower bounds. The archived source is the reduction merged in PR \#273426. Each of the three unbounded arithmetic conditions still has open cases. The parent directory gives the unconditional first-occurrence theorem through \(1\,000\,001\). \cite{r2}
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{problem} OEIS \href{https://oeis.org/A366724}{A366724} and the defining recurrence \href{https://oeis.org/A366574}{A366574}.
+\bibitem{r1} wsy2220, \href{https://github.com/lefttosolve2/open-math-agents/pull/239901}{merged R1, phase description and induction}.
+\bibitem{r2} EthyleneC2H4, \href{https://github.com/lefttosolve2/open-math-agents/pull/273426}{merged R2, PR \#273426}.
+\end{thebibliography}
+\end{document}

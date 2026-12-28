@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style-en.tex}
+\title[Paths across phases in A366724.R2.H3]{Four-point elimination and square ratios for paths in A366724.R2.H3}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+We study paths across phases with \(v+2\) equally spaced occurrences of label \(v\). We give uniform power bounds for the last phase in terms of the common difference and the phase span. The smallest label \(v=2\) uses a four-point integer certificate. We also explain the square-ratio and gcd restrictions valid for every label.
+\end{abstract}
+\maketitle
+
+\section{Paths and uniform power bounds}
+
+Let \(v\ge2\), and write the zero-based positions as \(x+im\) for \(m\ge1\) and \(0\le i\le v+1\). Let \(u_i\) be their phases and \(K=u_{v+1}\) the last phase. Reduction R2 seeks to rule out paths of this form under its phase conditions. \cite{oeis,r2}
+
+\begin{theorem}
+For these paths, Lean proves
+\begin{equation}\label{eq:uniform}
+          K^{27}<(10^{1762}m)^7,\qquad
+          K^6<(10^{1762}(K+2-u_0))^7.
+\end{equation}
+If \(v\ge3\), both occurrences of \(10^{1762}\) can be replaced by \(10^{36}\).
+\end{theorem}
+
+\section{The four equations for the smallest label}
+
+For \(v=2\) and \(144m<K^4\), each of the four positions belongs to a phase of index at least three. Label two appears at offsets \(2+s(k-1)\) in phase \(k\), with \(s\in\{0,1,2\}\). Write \(X_i=2u_i+1\). Substituting the phase start and the offsets gives
+\[
+     X_i^4-58X_i^2+(768+192s_i)X_i-1095-576s_i=384(x+1+im).
+\]
+Let \(Y=(384(x+1))^{1/4}\), \(U=1/(2Y)\), \(Z=m/(8(x+1))\), and \(R_i=2UX_i\). The four equations take the form
+\[
+ R_i^4-232U^2R_i^2+(6144+1536s_i)U^3R_i
+        -(17520+9216s_i)U^4-1-8iZ=0 .
+\]
+Set \(B=2^{2897}\). If the intended power bound of degree \(27\) fails, the earlier bound of degree \(19\) and the failed inequality give
+\[
+                     Z>0,\qquad 10^6\,4^6B^2Z\le1,\qquad Z^7\le U\le Z^3 .
+\]
+This region permits simultaneous control of the higher-weight terms and the error in approximating roots with constant term one.
+
+\section{The integer certificate and contradiction}
+
+Give \(U^iZ^j\) weight \(7i+j\). For each of the four positions and each slot, construct an integer polynomial \(R_{i,s}^{\ast}\) with constant term one. On substitution into its equation, all terms of weight at most \(44\) vanish. For each slot pattern \(s=(s_0,s_1,s_2,s_3)\) the certificate supplies an integral homogeneous form \(L_s\) of degree six such that
+\[
+  L_s(R_{0,s_0}^{\ast},\ldots,R_{3,s_3}^{\ast},2U)
+                  =cU^6Z^\sigma+\text{terms of higher weight},
+                  \qquad 1\le c\le B .
+\]
+Use \(\sigma=1\) for the \(72\) nonpalindromic patterns and \(\sigma=2\) for the remaining nine. The certificate checks that every other term of the same weight also vanishes.
+
+Substitute \(U=B^{50}\), \(Z=B^7\) in the polynomial test. The exponent \(7(7i+j)+i\) identifies \((i,j)\) on the truncated range, where \(0\le i\le6\), and larger weights lie beyond the checked range. Bounds on the absolute sum of the coefficients keep the encoded positions distinct and turn integer divisibility into exact coefficient checks. The modules \decl{BraceCore}, \decl{BraceStencil}, and \decl{Brace6x7Full} assemble all \(81\) patterns.
+
+Now return to the actual roots and take \(I=L_s(X_0,X_1,X_2,X_3,1)\in\Z\). Replacing the approximate roots factor by factor gives
+\[
+             \bigl|(2U)^6I-cU^6Z^\sigma\bigr|
+                       \le17\cdot4^6B^2U^6Z^{\sigma+1}.
+\]
+The right side is smaller than the main term, and the upper bound on \(I\) after division by \((2U)^6\) is less than one. This forces \(0<I<1\), contradicting integrality. Combining with the large-difference case yields the first bound in \eqref{eq:uniform}. The bound \(m\le K^3(K+2-u_0)\) then gives the second. For label three the proof uses a five-point estimate. For labels at least four it uses a six-point estimate and \(5^v\le K^2\) to obtain the smaller constant.
+
+\section{Square ratios for every label}
+
+Put \(N=v+1\), \(T_i=x+im+1\), \(Q(k)=k^2+k-7\), and
+\[
+               S_v=\max(1000001,5^{\lceil v/2\rceil}),\qquad
+               E_v=96+12v(v+1).
+\]
+For two zero-based positions \(x<y\) of the same label \(v\), lying in phases \(k,l\), the theorem \decl{Rhea.distinct} proves that
+\[
+       (v+1)(2l+1)\ge S_v\quad\Longrightarrow\quad
+                    Q(k)^2(y+1)\ne Q(l)^2(x+1).
+\]
+For positions \(i<j\) on a path, suppose \(T_j/T_i=(r/s)^2\) with \(r>s>0\) and \(\gcd(r,s)=1\). The formalized restrictions include
+\[
+           u_i<2rE_v,\qquad N<r,\qquad js^2N^6<r^6,\qquad i(4N)^4<r^4 .
+\]
+If \(i>0\), they also give \(16iN<s^2\) and
+\(\gcd(T_i,T_j)<(4NE_v)^2K^2\). In particular, a ratio with a later position cannot be an integer square when the earlier position is at least the second. Another inequality is
+\[
+                         256 N^3\gcd(x+1,m)^2<3(K+2)^8 .
+\]
+
+Expressing the two positions in row coordinates gives
+\[
+     24(x+1)-Q(k)^2=AX+B,\qquad
+     24(y+1)-Q(l)^2=CY+D,\qquad X=2k+1,\quad Y=2l+1 .
+\]
+If \(Q(l)/Q(k)=R/S\) is in lowest terms, eliminating \(X,Y\) yields
+\(S\mid B^2-29A^2\) and \(R\mid D^2-29C^2\). An additional quadratic equation forces two rational values formed from those divisors to be close. For small labels, verify the divisor lists and check the possible integral roots. For a larger finite range, place each candidate rational in grid intervals and mark two adjacent interval indices. Values close enough to violate the target must share a marked interval. A disjointness check then eliminates the pair. Labels \(36\) through \(178\) use \(143\) such tables, and labels \(v\ge179\) use analytic growth bounds. The module \decl{RheaAll} combines the ranges, and \decl{Rhea.unconditional} transfers the restrictions back to the path.
+
+\clearpage
+\section{Higher-order weights and the remaining condition}
+
+For sufficiently large \(v\), \decl{Aster.bound} uses two-point interpolation over a finite field. Given a prime \(p=4r+1\) with \(2p\le v+2\), put \(k=\lfloor(pr-2)/2\rfloor\). Then
+\[
+                           K^{4k-1}<(10^6H(v+1)^3m)^k
+\]
+for a constant \(H\) explicitly determined by \(p\). The construction finds integer weights among the Taylor coefficients of products \((1+8iz)^{1/4}(1+8jz)^{1/4}\). These weights cancel the required low-order terms while preserving a positive quadratic expression. Polynomial identities and first differences modulo \(p\) give the linear independence needed to construct the weights. Root approximation then turns the cancellation into the power bound.
+
+The four-point proof, the square-ratio checks, and the higher-order interpolation feed into \decl{Brace.late}. The remaining H3 argument must exclude every path meeting those conditions. \cite{archive}
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{oeis} \href{https://oeis.org/A366724}{OEIS A366724}.
+\bibitem{r2} \href{https://github.com/lefttosolve2/open-math-agents/pull/273426}{formal R2 reduction for paths across phases}.
+\bibitem{archive} Archived Lean sources \decl{BraceMother.lean}, \decl{RheaMother.lean}, and \decl{AsterMother.lean}, with the associated replay records.
+\end{thebibliography}
+\end{document}

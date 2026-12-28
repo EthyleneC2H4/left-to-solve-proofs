@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style-en.tex}
+\title[Partial results for A135508]{Timely prime factors and first divisibility in A135508}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+We study the least-common-multiple recurrence underlying A135508. Lean verifies the original conjecture on two unbounded residue classes and characterizes the remaining two-factor problem in a repaired reduction. We also prove that the first index at which a prime divides the recurrence can exceed every fixed linear deadline. The general conjecture remains open.
+\end{abstract}
+\maketitle
+
+\section{The recurrence and witnesses}
+
+Let \(x_1=1\) and \(x_j=2x_{j-1}+\operatorname{lcm}(x_{j-1},j)\) for \(j>1\). The entries of A135508 are \(a_n=x_{n+1}/x_n-2\). Bill McEachen conjectured that \(a_{p-1}=p\) whenever \(p\) is prime and \(p-2\) is nonprime. Put \(g_j=\gcd(x_{j-1},j)\) and \(f_j=j/g_j\). For \(j\ge2\),
+\begin{equation}\label{eq:rec}
+                 x_j=x_{j-1}(f_j+2),\qquad a_{j-1}=f_j .
+\end{equation}
+In particular, divisibility by a given integer persists after its first occurrence. \cite{oeis,formal}
+
+Suppose \(p\ge7\) and a prime factor \(d\) of \(m=p-2\) already divides \(x_{m-1}\). Then \(f_m\) is a proper divisor of \(m\). For \(2\le j\le p-2\), the multiplier \(f_j+2\) is at most \(p\). Equality would require \(j=p-2\) and \(f_j=j\), which the proper divisor at \(m\) rules out. At \(j=p-1\), equality would require \(p-2\mid p-1\), which is impossible for \(p\ge7\). The multiplier there is at most \(p+1<2p\), so it still cannot be divisible by \(p\). Since \(x_1=1\), we get \(p\nmid x_{p-1}\) and \(a_{p-1}=p\). This is the role of \decl{target_of_noncoprime}.
+
+An upstream witness lemma gives an effective sufficient condition. If \(s>5\) is prime, \(s\equiv2\pmod3\), and \(d\mid s+2\), then \(d\mid x_s\). Therefore a witness \(s<m\) makes \(d\) available by the required time. \cite{witness}
+
+\section{Two unbounded residue classes}
+
+\begin{theorem}
+Let \(q=10000000000370407\) and \(r=10000000000794803\). If \(p\) satisfies the assumptions of the original conjecture and \(q\mid p-2\) or \(r\mid p-2\), then \(a_{p-1}=p\).
+\end{theorem}
+\begin{proof}
+For \(d=q\), take \(s_q=295q-2\), and for \(d=r\), take \(s_r=263r-2\).
+Both witnesses are primes greater than five, are congruent to \(2\) modulo three, and satisfy \(s_d<295d\). Set \(b=\ell(m)\), where \(m=p-2\). If \(b>295\), the cofactor \(m/d\) is at least \(b\), and hence \(s_d<m\). For \(5\le b\le295\), a finite Lean table gives a witness for \(b\) below \(b^2\le m\). For \(b<5\), the small factors already divide \(x_4\) and the finite starting cases are handled directly. The preceding sufficient condition applies.
+\end{proof}
+
+Large primality checks use Lucas certificates. Fully factor \(N-1\) for a candidate \(N\). Then give an element \(g\) modulo \(N\) with \(g^{N-1}=1\) and \(g^{(N-1)/\ell}\ne1\) for every prime factor \(\ell\) of \(N-1\). Smaller certificates or direct checks prove the primality of those factors. The composite table supplies proper divisors and lets Lean check each divisibility exactly. The declarations \decl{noShortPrime} and \decl{firstWitness} show that \(qk-2\) and \(rk-2\) are composite for \(1\le k<263\), while \(263r-2\) succeeds for the pair \(p=qr+2\). Composite indices can also introduce a factor through the recurrence, so the first divisibility index needs its own argument.
+
+\section{The repaired reduction}
+
+The short-factor assumptions of the original R3 fail at \(9,21\) and at \(27\), respectively. Over the full range \(m\ge5\), \(m+2\) prime, and \(\ell(m)<5\), the declaration \decl{smallMinFacFailures} identifies these three exceptions exactly. If \(\ell(m)=2\), use \(q=s=2\) in the natural-number witness predicate. If \(\ell(m)=3\) and \(m>37\), use \(q=3,s=37\). Among the small remaining inputs, \(m=15\) has \(q=5,s=3\). The original equality holds at the corresponding primes \(p=11,23,29\). \cite{h2,h3}
+
+The main R3 proof already has \(5\le\ell(m)\) at the call sites. Adding this bound to H2 and H3 gives the conditional theorem \decl{repairedReduction}. For the repaired H2, the remaining pair consists of primes with
+\[
+     11\le q<r<q^3,\qquad qr+2\text{ prime},\qquad
+                       q-2,\ r-2\text{ nonprime}.
+\]
+If \(q=r\ge5\), the number \(q^2+2\) is a multiple of three larger than three. If either prime factor has a prime predecessor at distance two, \decl{witnessOfTwinDivisor} supplies a witness. In the remaining case the possible witness forms are \(kq-2\) with \(1\le k<r\) and \(kr-2\) with \(1\le k<q\). The endpoint \(qr-2\) is composite because it is divisible by three and larger than three. The precise equivalences are \decl{h2RepairIffRemainingPairs} and \decl{witnessIffEarlierMultiple}. One proved family has \(q\equiv2\pmod3\) and \(5q-2\) prime. For example, \(p=409\), \(p-2=11\cdot37\), and the witness is \(53=5\cdot11-2\).
+
+\section{Failure of every fixed linear deadline}
+
+For a prime \(q\ge5\), define \(E(q)=\min\{j\ge1:q\mid x_j\}\). Dirichlet's theorem and the witness lemma imply that \(E(q)\) exists.
+
+\begin{theorem}
+For every \(C,T\in\N\), there is a prime \(q>T\) with \(E(q)>Cq\). Also, every prime \(q\ge5\) is the least prime factor of \(p-2\) for arbitrarily large admissible primes \(p\) with \(q^2\nmid p-2\) and \(a_{p-1}=p\).
+\end{theorem}
+\begin{proof}
+Set \(B=2C+5\). For \(1\le k\le C+1\) choose a prime divisor \(d_k\) of \(kB!-1\). Each \(d_k\) exceeds \(B\), since a prime divisor at most \(B\) would divide \(B!\). Choose \(N\ge1\) with \(d_k\mid x_N\) for every \(k\). The residue \(2B!\) is coprime to the product of the \(d_k\), so Dirichlet's theorem supplies a prime
+\[
+     q\equiv2B!\pmod{\prod_k d_k},\qquad q>\max(N+5,T).
+\]
+
+If \(q\) first divides \(x_j\) at some \(j\le Cq\), then \eqref{eq:rec} gives \(f_j+2=kq\) with \(1\le k\le C+1\). The congruence for \(q\) implies \(d_k\mid f_j\). Also \(j\ge q-2\), so \(j-1\ge N\) and \(d_k\mid x_{j-1}\). As \(d_k\mid f_j\mid j\), it follows that \(d_k\mid g_j\). Thus
+\[
+                          j=f_jg_j\ge(q-2)d_k>Cq ,
+\]
+a contradiction. This argument covers all indices, including composite ones.
+
+For the assertion about \(p-2\), impose \(p\equiv q+2\pmod{q^2}\) and \(p\equiv1\pmod{(q-1)!}\). The moduli are coprime and the specified residues are units. The Chinese remainder theorem and Dirichlet's theorem yield arbitrarily large primes \(p\) in the resulting progression. The first congruence makes \(q\) divide \(p-2\) exactly once, and the second excludes smaller prime factors. Taking \(p>q+2\) and \(p\ge E(q)+3\) makes \(p-2\) composite and supplies the timely factor for the parent equality.
+\end{proof}
+
+\clearpage
+\section{Formalized scope and related drafts}
+
+The declarations \decl{arbitrarilyLateEntry}, \decl{parentAtLeastFactor}, and \decl{lateLeastFactorsOfInputs} carry these conclusions. The lemma \decl{absentOfCover} also works with a prime power \(d^e\). If \(d\mid f_j\) and \(d^e\mid x_{j-1}\), the implication \(d^i\mid g_j\Rightarrow d^{i+1}\mid f_jg_j=j\) yields \(d^{i+1}\mid g_j\) as long as \(i<e\). The power can serve as the obstruction when \(d^e>2C+5\).
+
+The development notes contain a draft on the upper limit of \(E(q)/(q\log q)\). It covers multipliers by coprime congruences and uses Linnik's theorem to control the selected prime. A second draft uses average prime distribution in progressions and the Brun--Titchmarsh inequality to study whether infinitely many primes \(q\) admit a witness before \(q^{5/3}\). Lean verifies the consequence of such a witness in \decl{parentOfPowerWitness}. The two asymptotic arguments remain paper drafts. The general pair case of repaired H2, repaired H3, and R3.H1 remain open in this reduction. \cite{pack}
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{oeis} Bill McEachen's conjecture in \href{https://oeis.org/A135508}{OEIS A135508}.
+\bibitem{formal} Formal Conjectures, \href{https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/OEIS/135508.lean}{Lean statement of the conjecture}.
+\bibitem{witness} Left to Solve, \href{https://github.com/lefttosolve2/open-math-agents/blob/44f8b98cfceffcdc6724c7b858cf8144dff3f695/reductions/OeisA135508.conjecture.R1.H2.R1.lean}{merged witness lemma} and \href{https://lefttosolve.com/p/OeisA135508.conjecture/agent.txt}{workspace discussion of first divisibility}.
+\bibitem{h2} \href{https://github.com/lefttosolve2/open-math-agents/issues/181059}{Public R3.H2 counterexample}.
+\bibitem{h3} \href{https://github.com/lefttosolve2/open-math-agents/issues/186368}{Public R3.H3 counterexample}.
+\bibitem{pack} \href{https://gist.github.com/EthyleneC2H4/a7369ee7d3e9e4c0434e249caa1d42d4/866b57a5a417829d6099b8fd8a7ef1f27d8704f9}{Pinned original proof bundle}.
+\end{thebibliography}
+\end{document}

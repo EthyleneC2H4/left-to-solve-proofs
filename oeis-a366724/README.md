@@ -1,25 +1,27 @@
 # OEIS A366724
 
-对 $2\le n\le1\,000\,001$ 已证明 $24\,\mathrm{firstIdx}(n)=(n-1)(n^3+3n^2-10n+72)$。无界母题仍开放。[证明论文](proof.pdf) · [LaTeX](latex/main.tex) · [平台题面](https://lefttosolve.com/p/oeis-a366724)
+[简体中文](README.zh-CN.md) · [Proof archive](../README.md)
 
-## Lean 入口
+The first-occurrence formula $24\,\mathrm{firstIdx}(n)=(n-1)(n^3+3n^2-10n+72)$ is proved in Lean for $2\le n\le1\,000\,001$. The unbounded conjecture remains open. [English PDF](proof.en.pdf) · [English LaTeX](latex/main.en.tex) · [中文 PDF](proof.pdf) · [中文 LaTeX](latex/main.tex) · [Problem](https://lefttosolve.com/p/oeis-a366724)
 
-| 内容 | 源码 | 核验 |
+## Lean entry points
+
+| Result | Lean source | Verification |
 | --- | --- | --- |
-| 百万项首现公式，以及端点前的阶段模型 | [Through1000001.lean](lean/Through1000001.lean) | [独立复编](replay/Through1000001-independent.json) · [入口输出](replay/Through1000001.log) |
-| 首现范围外的原题等价式 | [More1000001.lean](lean/More1000001.lean) | [入口输出](replay/More1000001.log) |
-| 已合并 R2 的正式归约 | [R_oeis_a366724_R2.lean](../oeis-a366724.R2/lean/OMAReductions/R_oeis_a366724_R2.lean) | [PR #273426](https://github.com/lefttosolve2/open-math-agents/pull/273426) |
-| H1 的特殊点判据 | [OpalMother.lean](../oeis-a366724.R2.H1/lean/OpalMother.lean) | [复验](../oeis-a366724.R2.H1/replay/Opal-independent.json) |
-| H2 的差曲线与最新母题等价式 | [ThymeMother.lean](../oeis-a366724.R2.H2/lean/ThymeMother.lean) | [独立复编](../oeis-a366724.R2.H2/replay/Nettle-independent.json) · [入口输出](../oeis-a366724.R2.H2/replay/ThymeMother.log) |
-| H3 的统一幂界和全标签条件 | [BraceMother.lean](../oeis-a366724.R2.H3/lean/BraceMother.lean) · [RheaMother.lean](../oeis-a366724.R2.H3/lean/RheaMother.lean) | [四点复编](../oeis-a366724.R2.H3/replay/Brace-independent.json) · [全标签输出](../oeis-a366724.R2.H3/replay/RheaMother.log) |
+| First-occurrence formula through $1\,000\,001$, with the phase description before the endpoint | [Through1000001.lean](lean/Through1000001.lean) | [Independent replay](replay/Through1000001-independent.json) · [Entry-point log](replay/Through1000001.log) |
+| An equivalent form of the unbounded conjecture after the finite prefix | [More1000001.lean](lean/More1000001.lean) | [Entry-point log](replay/More1000001.log) |
+| The merged R2 reduction | [R_oeis_a366724_R2.lean](../oeis-a366724.R2/lean/OMAReductions/R_oeis_a366724_R2.lean) | [PR #273426](https://github.com/lefttosolve2/open-math-agents/pull/273426) |
+| H1 reciprocity test for the exceptional initial position | [OpalMother.lean](../oeis-a366724.R2.H1/lean/OpalMother.lean) | [Independent replay](../oeis-a366724.R2.H1/replay/Opal-independent.json) |
+| H2 curve conditions and the latest archived equivalence for the full conjecture | [ThymeMother.lean](../oeis-a366724.R2.H2/lean/ThymeMother.lean) | [Independent replay](../oeis-a366724.R2.H2/replay/Nettle-independent.json) · [Entry-point log](../oeis-a366724.R2.H2/replay/ThymeMother.log) |
+| H3 uniform power bounds and restrictions for every label | [BraceMother.lean](../oeis-a366724.R2.H3/lean/BraceMother.lean) · [RheaMother.lean](../oeis-a366724.R2.H3/lean/RheaMother.lean) | [Four-point replay](../oeis-a366724.R2.H3/replay/Brace-independent.json) · [All-label log](../oeis-a366724.R2.H3/replay/RheaMother.log) |
 
-支持模块原样保存在 [lean/support](lean/support/) 中，按文件名首两个字母排列。`R2Now` 是原复验包中导入正式 R2 的进展汇编，正式归约仍可从上表单独进入。百万项复验覆盖 `1781` 个精确源码版本，其他复验报告覆盖其中列明的模块。本次另复验百万项、最新母题等价式及跨阶段幂界的 Lean 入口。[入口复验](replay/entrypoint-recheck.json)
+The supporting modules are organized by the first two characters of their filenames. `R2Now` is the working compilation from the original replay bundle that imports the formal reduction linked above. The finite-prefix replay covered 1,781 exact source files. The archive also records rechecks of the finite-prefix entry point, the latest archived equivalence, and the cross-phase power bounds. [Supporting modules](lean/support/) · [Entry-point rechecks](replay/entrypoint-recheck.json)
 
-源码哈希检查从仓库根目录运行。
+Run the checksum and Lean commands from the repository root.
 
 ~~~bash
 shasum -a 256 --quiet -c oeis-a366724/replay/source-sha256.txt
 python3 tools/check_lean.py oeis-a366724 --formal-conjectures ../formal-conjectures
 ~~~
 
-H1、H2、H3 的重跑命令共用这个导入闭包与构建缓存。发布源码保留所有算术证书，完整首次复编的耗时取决于机器，百万项的原独立核验耗时约十二小时。
+The H1, H2, and H3 replay commands share the import closure and build cache. The archive includes the arithmetic certificates. Full first-build time depends on the host. The original independent replay of the finite prefix took about twelve hours.

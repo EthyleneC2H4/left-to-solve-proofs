@@ -1,0 +1,35 @@
+% Shared settings for the English AMS articles. Compile with XeLaTeX.
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[a4paper,textwidth=153mm,textheight=240mm,centering]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem,etoolbox}
+\usepackage{xurl}
+\usepackage[unicode,hidelinks,pdfusetitle]{hyperref}
+\hypersetup{bookmarksopen=true}
+\makeatletter
+\patchcmd{\@maketitle}{\global\topskip42\p@\relax}{\global\topskip28\p@\relax}{}{}
+\patchcmd{\@maketitle}{\dimen@34\p@}{\dimen@26\p@}{}{}
+\makeatother
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\decl}[1]{\nolinkurl{#1}}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\ip}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\authorship}{\section*{AI disclosure}
+Codex prepared this English edition from the archived Lean source and verification records. The references credit prior methods and independent contributions.}

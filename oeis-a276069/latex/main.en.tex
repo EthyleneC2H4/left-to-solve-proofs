@@ -1,0 +1,71 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style-en.tex}
+\title[Finite classification for A276069]{Reflected primes in A276069 and a finite classification}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+Lean proves that, for \(1\le n\le131\,071\), the even number \(2n\) is a sum of two reflected primes exactly when \(n\) is outside the seventeen OEIS exceptions. For any finite set of primes we also obtain decompositions of all sufficiently large even integers whose two summands and their reflections avoid every prime in the set. The full conjecture implies the strong Goldbach conjecture.
+\end{abstract}
+\maketitle
+
+\section{Definition and reflection}
+
+For a positive integer \(p\), let
+\[
+          T(p)=3^{\ip{\log_3(2p-1)}},\qquad p^\ast=2T(p)-p.
+\]
+Call \(p\) eligible if both \(p\) and \(p^\ast\) are prime. A276069 lists positive indices \(n\) for which \(2n\) has no expression as the sum of two eligible primes. The two summands may be equal. The exceptional set in the conjecture is
+\[
+ \mathcal E=\{1,2,16,26,64,97,107,122,146,167,194,391,451,496,707,856,958\}.
+\]
+For a fixed center \(T=3^k\), the band of integers \(p\) with \(T(p)=T\) is
+\([(T+1)/2,(3T-1)/2]\). Reflection \(p\mapsto2T-p\) is an involution of that band. The Lean declarations \decl{A276069.reflection} and \decl{partner_eligible} record these properties. \cite{oeis,rep,good}
+
+\section{The finite classification}
+
+\begin{theorem}
+For \(1\le n<131072\), there is no decomposition \(2n=p+q\) into eligible primes if and only if \(n\in\mathcal E\). The full conjecture is equivalent to the assertion that every \(n\ge131072\) has such a decomposition.
+\end{theorem}
+
+\begin{proof}
+For \(n\in\mathcal E\), finite enumeration checks every \(p\le2n\) and \(q=2n-p\). The proof relates the Boolean primality test to \decl{Nat.Prime} and proves the equivalence of the eligibility tests. Exhaustion then establishes \decl{listed_are_exceptions}.
+
+For the positive direction, encode membership by the bits of a natural number. First construct a certified prime mask through \(524287\). On a fixed band, take the intersection of the prime mask with its reversal. The reversed index represents \(2T-p\). A set bit in the intersection therefore gives both primality tests. The bounds required to read the mask, including the highest band, are carried by \decl{rev_spec} and \decl{good_of_bit}.
+
+Next select \(303\) fixed eligible summands. For each selected summand \(p\), shift the eligibility mask by \(p\) and take the union. A set bit in this union gives a selected summand and an eligible complement. The kernel computes the union with the exception mask and verifies coverage of the required even bits. For \(n\notin\mathcal E\), its \(2n\)-th bit must come from a shifted mask. The finite classification and the unconditionally excluded exceptional indices now give the exact tail equivalence.
+\end{proof}
+
+\section{Avoiding a finite set of prime divisors}
+
+\begin{theorem}
+Let \(S\) be a finite set of primes and \(M=\prod_{r\in S}r\). For every \(n\ge10M+10\), there are \(x,y>1\) with \(x+y=2n\) such that \(x,x^\ast,y,y^\ast\) are indivisible by every prime in \(S\).
+\end{theorem}
+\begin{proof}
+First find \(M\) consecutive choices of \(x\) on which \(T(x)=T_x\) and \(T(2n-x)=T_y\) are fixed positive powers of three. The lemma \decl{stable_band} finds a band of a specified length within a region of twice that length once the starting point is sufficiently large. Apply it first to \(y\) with requested length \(2M\). Reflect that interval by \(x=2n-y\) and apply the lemma again to find an interval of length \(M\) for \(x\). The bound on \(n\) ensures both applications take place within the required range.
+
+For \(r\in S\), the prohibited residues of \(x\) are
+\[
+                  0,\quad 2T_x,\quad 2n,\quad 2n-2T_y \pmod r .
+\]
+For \(r\ge5\) four residues cannot exhaust the residue field. For \(r=2\) they reduce to a single residue, and for \(r=3\) the centers are multiples of three and there are at most two prohibited residues. Choose a permitted residue for each \(r\). The Chinese remainder theorem supplies one residue class modulo \(M\), and the selected interval contains a representative. Set \(y=2n-x\).
+\end{proof}
+
+For \(n\ge20\), put \(b=\ip{\log_4(\ip{(n-10)/10})}\). The product of the primes at most \(b\) is bounded by \(4^b\), so \decl{A276069Sieve.survives_growing_sieve} applies with this growing range of sieving primes.
+
+\section{Numerical evidence and implications of the tail}
+
+The independent search through \(n=10^8\) found exactly the same seventeen exceptions. It first uses a bitset sieve and then enumerates the summands at uncovered indices.
+
+If the full conjecture holds, every \(n\notin\mathcal E\) has a Goldbach decomposition by dropping the reflection tests. For \(n\in\mathcal E\) and \(n\ge2\), an ordinary Goldbach decomposition can be checked directly. The theorem \decl{implies_goldbach} in the namespace \decl{A276069} therefore yields the strong Goldbach statement. For \(k\ge7\), apply the conjecture at \(n=(3^k+1)/2\). The larger eligible summand lies between \(3^k/2\) and \(3^k\), with reflection center \(3^k\). Reflecting it gives a distinct prime on the other side of the center. Thus the two primes sum to \(2\cdot3^k\) and each lies at distance less than \(3^k/2\) from the center.
+
+The general conjecture remains open. The sieve theorem guarantees avoidance of a finite set of small divisors, while the unbounded statement in \decl{iff_tail} requires primality of all four integers. \cite{site}
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{oeis} \href{https://oeis.org/A276069}{OEIS A276069}, the seventeen exceptional indices.
+\bibitem{rep} \href{https://oeis.org/A276034}{OEIS A276034}, representation counts and their relation to Goldbach.
+\bibitem{good} \href{https://oeis.org/A274987}{OEIS A274987}, the reflection condition on primes.
+\bibitem{site} \href{https://lefttosolve.com/p/oeis-a276069}{Left to Solve statement and Lean formulation}.
+\end{thebibliography}
+\end{document}

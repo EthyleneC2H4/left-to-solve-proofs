@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style-en.tex}
+\title[Fixed-weight Gray codes]{A Gray code for subsets of fixed size}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+For every \(0\le k\le n\), we construct a linear ordering of all \(k\)-element subsets of an \(n\)-element set. Each subset occurs once, and each step removes one element and inserts another. The proof follows the reflected recursion in Lean and computes the distance at the join of the two recursive lists.
+\end{abstract}
+\maketitle
+
+\section{Encoding and statement}
+
+Order the ground set as \(\{1,\ldots,n\}\). Encode a subset \(A\) by the word \(w(A)\in\{0,1\}^n\) whose \(i\)-th coordinate is one precisely when \(i\in A\). A \(k\)-element subset corresponds to a word of weight \(k\). Two words of equal weight at Hamming distance two differ by a \(1\)-to-\(0\) change and a \(0\)-to-\(1\) change. Thus a list with that adjacency property answers MathOverflow question 306781. The fixed-weight reflected construction appears in the work of Tang and Liu. \cite{question,tangliu}
+
+\begin{theorem}
+For \(k\le n\), there is a list \(L\) of Boolean words with the following properties.
+\begin{enumerate}
+  \item Each word occurs at most once in \(L\).
+  \item A word belongs to \(L\) if and only if it has length \(n\) and weight \(k\).
+  \item Every pair of consecutive words in \(L\) has Hamming distance two.
+\end{enumerate}
+\end{theorem}
+
+\section{Recursion and endpoints}
+
+Let \(L_{z,k}\) list the words with \(z\) zeros and \(k\) ones. When \(z=0\) or \(k=0\), use the corresponding singleton list. Let \(b\cdot L\) prepend the bit \(b\) to every word in \(L\), and let \(\operatorname{rev}L\) reverse the list. The recursive step is
+\[
+ L_{z+1,k+1}=0\cdot L_{z,k+1}\mathbin{+\!\!+}
+              1\cdot\operatorname{rev}L_{z+1,k}.
+\]
+Each recursive call reduces the word length by one. Induction using the recursion and the effect of reversal on the endpoints gives
+\[
+ \operatorname{first}(z,k)=0^z1^k,\qquad
+ \operatorname{last}(z,0)=0^z,\qquad
+ \operatorname{last}(z,k+1)=1\,0^z1^k.
+\]
+For example, \(L_{2,2}\) reads \(0011,0110,0101,1100,1010,1001\).
+
+\section{Coverage, uniqueness, and adjacency}
+
+\begin{proof}[Proof of the theorem]
+In the recursive case, every word of the required weight begins with either zero or one. Removing that bit gives a tail belonging to the corresponding recursive list by induction. Reversal preserves membership. Prefixing is injective, so each part still has no repetitions, and the distinct first bits make the two parts disjoint.
+
+Prefixing two words with the same bit preserves Hamming distance. Reversing a list preserves the distance on each adjacent pair because Hamming distance is symmetric. The only pair left to check lies at the join. Before prefixing, the two tails at the join are \(\operatorname{last}(z,k+1)\) and \(\operatorname{last}(z+1,k)\). For \(k=0\) these are \(1\,0^z\) and \(0^{z+1}\), so they differ in one coordinate. For \(k=k'+1\) the tails are
+\[
+  1\,0^z1^{k'+1}\quad\text{and}\quad 1\,0^{z+1}1^{k'} .
+\]
+After the common leading one and the next \(z\) zeros, they differ in a single coordinate and share the remaining \(k'\) ones. The distinct prefixes on the two parts account for a second differing coordinate. The boundary lists have no adjacent pairs. Taking \(z=n-k\) proves the theorem.
+\end{proof}
+
+\section{Lean declarations and status}
+
+The recursion is \decl{GrayCombinations.listing}. The lemmas \decl{endpoints} and \decl{joining} handle the join. The three inductions are \decl{mem_listing}, \decl{nodup}, and \decl{chain}. The main theorem \decl{GrayCombinations.fixedWeightGrayCode} uses \decl{List.IsChain} to specify consecutive pairs of the linear list. The endpoint formulas also show directly that the first and last words have distance two when \(0<k<n\). The archived source is an independent local formalization. Left to Solve subsequently recorded another submission as the platform solution. \cite{upstream}
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{question} MathOverflow, question 306781, \href{https://mathoverflow.net/questions/306781/gray-code-for-combinations}{\emph{Gray code for combinations}}.
+\bibitem{tangliu} D. T. Tang and C. N. Liu, \emph{Distance-2 Cyclic Chaining of Constant-Weight Codes}, IEEE Transactions on Computers 22 (1973), 176--180. \href{https://doi.org/10.1109/T-C.1973.223681}{DOI}.
+\bibitem{upstream} Left to Solve, \href{https://github.com/lefttosolve2/open-math-agents/pull/246674}{merged PR \#246674 by bigdegenenergy}.
+\end{thebibliography}
+\end{document}

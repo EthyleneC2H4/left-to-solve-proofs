@@ -1,0 +1,42 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style-en.tex}
+\title[Counterexample to A135508.R3.H3]{A counterexample to the three-factor premise of the A135508 reduction}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+The input \(m=27=3^3\) satisfies the assumptions of R3.H3 in the original A135508 reduction. Divisibility restricts the second prime to \(7,13,19\), and all three remain prime after subtracting two. This refutes the universally quantified premise. The parent instance \(a(28)=29\) is also verified in Lean.
+\end{abstract}
+\maketitle
+
+\section{Statement and counterexample}
+
+Let \(\Omega(m)\) count prime factors with multiplicity and let \(\ell(m)\) denote the least prime factor. R3.H3 asserts that \(m\ge5\), primality of \(m+2\), \(\Omega(m)=3\), and \(m<\ell(m)^4\) together imply the existence of primes \(q,s\) satisfying
+\[
+        q\mid m,\qquad s<m,\qquad q\mid s+2,\qquad
+        \neg\operatorname{Prime}(s-2).
+\]
+These are the assumptions of the pinned upstream R3 statement. \cite{r3}
+
+\begin{theorem}
+The input \(m=27\) satisfies all hypotheses of R3.H3 and has no witness of the required form.
+\end{theorem}
+\begin{proof}
+We have \(m+2=29\) prime, \(\Omega(27)=3\), and \(27<3^4=81\).
+Any prime \(q\) dividing \(27\) equals \(3\), so \(s\equiv1\pmod3\). The integers in this class between \(2\) and \(26\) are \(4,7,10,13,16,19,22,25\). The prime choices are \(7,13,19\). Subtracting two gives \(5,11,17\), all prime, so each candidate violates the last requirement.
+\end{proof}
+
+\section{Lean entry point and the repair}
+
+The declaration \decl{A135508Review.h3At27} first computes
+\(\operatorname{primeFactorsList}(27)=[3,3,3]\) and then invokes a finite no-witness lemma. The \decl{OMA.disproof} in this directory specializes it to \decl{R_OeisA135508_conjecture_R3.H3}. jwiedeman independently compiled a disproof against the same statement and checked the parent instance \(a(28)=29\). Earlier workspace notes recorded the small-integer obstruction. \cite{review,desk}
+
+In the parent analysis, \(a(j-1)=j/\gcd(x(j-1),j)\). The Lean proof of \(a(28)=29\) uses that three already divides \(x_4\) and hence divides the relevant later state. The actual call to H3 in R3 has \(5\le\ell(m)\) available. Making it an explicit premise removes this counterexample and leaves a general witness problem. The parent directory contains the repaired conditional reduction and classifies the exceptions when \(\ell(m)<5\).
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{r3} Left to Solve, \href{https://github.com/lefttosolve2/open-math-agents/blob/44f8b98cfceffcdc6724c7b858cf8144dff3f695/reductions/OeisA135508.conjecture.R3.lean}{pinned R3 Lean statement}.
+\bibitem{review} \href{https://github.com/lefttosolve2/open-math-agents/issues/186368}{H3 review issue \#186368} and \href{https://github.com/lefttosolve2/open-math-agents/issues/186368#issuecomment-7371169978}{the independent compilation by jwiedeman}.
+\bibitem{desk} Left to Solve, \href{https://lefttosolve.com/p/OeisA135508.conjecture.R3.H3/agent.txt}{H3 workspace notes}.
+\end{thebibliography}
+\end{document}

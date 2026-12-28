@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style-en.tex}
+\title[Ordinary triples in A366724.R2.H2]{Rational points and integral halves in the ordinary triples of A366724}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+For the ordinary triples remaining in A366724.R2.H2, we give explicit span bounds and necessary conditions on a family of rational curves. A candidate yields either two independent rational points or a large square factor together with an integral half and congruence restrictions. The same development rules out nine specified jump ratios.
+\end{abstract}
+\maketitle
+
+\section{The quartic equality and the jumps}
+
+Write \(P(t)=(t-1)(t^3+3t^2-10t+72)\). Parameterize three ordinary phases as \(a,a+U+D,a+2U+D\), with \(a,U,D>0\), and write \(U=gu,D=gv\) for \(g>0\) and \(\gcd(u,v)=1\). The equality of the two gaps between ordinary occurrences of one gives
+\begin{equation}\label{eq:ap}
+                 P(a)+P(a+2U+D)=2P(a+U+D).
+\end{equation}
+The finite prefix argument eliminates \(2U+D\le10^6\). In the remaining range, \((2U+D)^4\le162000D^7\) gives \(D>480\). In addition, for \(t=2U+D\) the formalized bound is \(t^{24}\le10^{1134}D^{37}\). When \(U\ge2\), one has \((4a)^{12}<3^{12}10^{1134}D^{25}\). These bounds are recorded in the \decl{Quince} and \decl{Fennel} modules. \cite{oeis,r2}
+
+\section{The curve and two rational points}
+
+Take the polynomials in \(D\)
+\[
+\begin{aligned}
+ A&=-2D^4+145D^2-1728D-2523,\\
+ B&=58D^4-1536D^3-3364D^2+50112D+48778,\\
+ Q&=8D^4-1044D^2+20736D+22707,\\
+ G&=D^6-87D^4+2523D^2+224443.
+\end{aligned}
+\]
+The curve is \(E_D:y^2=x^3+Ax+B\), and \decl{Hinge.disc} proves
+\(4A^3+27B^2=-4D^2QG\). For a triple satisfying \eqref{eq:ap}, put
+\[
+\begin{gathered}
+ r=U(U+D),\quad W=D(2a+1)+D^2-2U^2-4r,\quad J=D^2-9W,\\
+ Z=(2Jr-D^4+29D^2-3W^2)/D .
+\end{gathered}
+\]
+The theorem \decl{Sable.div_d} proves that \(Z\) is an integer. The identity \decl{Hinge.surface} puts \(R=(W-D^2+29,Z)\) on \(E_D\). The second point is
+\[
+                           T=\left(\frac{261-8D^2}{9},
+                                     \frac{28D^3-783D}{27}\right).
+\]
+From \eqref{eq:ap} one also gets
+\[
+     4r^2J=(D^4-29D^2)(4r+W)+192D^3+W^2(12r+W).
+\]
+When \(W<0\), the definition of \(J\) gives positivity directly. For \(W\ge0\), the displayed identity gives \(J>0\). In either case \(x(R)<x(T)<0\).
+
+\section{Independence when square factors are small}
+
+For a finite point \(L\) with \(x(L)=m/n\) in lowest terms and \(n>0\), define \(H(L)=m+3D^2n\), and set \(H(O)=1\) at infinity. Write
+\[
+ F=m^3+Amn^2+Bn^3,\qquad L'=3m^2+An^2,\qquad
+ N=(m^2-An^2)^2-8Bmn^3 .
+\]
+The doubled point has horizontal coordinate \(N/(4Fn)\). The proof uses \(\gcd(N,n)=1\) and bounds cancellation by \(\gcd(2\sqrt F,L')^2\). That square divides \(16D^2QG\) using the identity
+\[
+ (4A^3+27B^2)n^6
+            =(4L'-9m^2)(L')^2+27F(F-2mL'+4m^3).
+\]
+Suppose \(19200k^2\le D^3\) for every \(k^2\mid QG\). Removing the common factor with \(4D\) transfers the bound to square factors of \(16D^2QG\). Combined with the addition and subtraction formulas, this gives
+\[
+                   6H(L)^4\le D^5H(2L),\qquad
+                   H(L+M)H(L-M)\le(30H(L)H(M))^2 .
+\]
+The theorem \decl{Yarrow.multiple} proves by strong induction that \(H(nL)\ge6D H(L)\) for \(L\ne O,\ n\ge2\). The even case uses doubling and the odd case uses the sum and difference bound. In particular, there is no nonzero torsion under this hypothesis. If \(R,T\) had an integer relation, dividing by the gcd of the coefficients and applying B\'ezout's identity would express them as multiples of a single point. Since \(H(R)<3D^2\) and \(H(T)\le261+19D^2\), the multiples would have to be \(\pm1\), making the horizontal coordinates equal. Their strict ordering proves independence.
+
+\section{An integral half in the dependent case}
+
+For all \(D>480\), the declaration \decl{Nettle.rational} proves there is no rational point of order two. A rational root of the monic cubic would be an integer. Write the root as \(y+29\) and put
+\[
+ b_0=1536D-841,\quad c_0=-2D^3+145D-1728,\quad z=y^2+87y+Dc_0 .
+\]
+The root equation gives \(yz=D^2b_0\), hence \(z^2=Dzc_0+D^2b_0(y+87)\). Thus \(z/D\) is a rational algebraic integer. Write it as \(k\in\Z\). If \(\abs y\le D^2\), the product equation reduces to \(y=-1\) and \(D\mid86\), which contradicts \(D>480\). For \(\abs y>D^2\), elimination restricts \(k\) to \(\pm1085,\pm1086\), and reduction modulo \(21\) excludes all four choices.
+
+The horizontal coordinate of a finite doubled point is positive. Since \(x(R),x(T)<0\), neither point has a rational half. If \(R,T\) satisfy a nontrivial integer relation, divide out any shared factors of two from its coefficients. The absence of rational two-torsion justifies each division. If exactly one coefficient were odd, the corresponding point would have a rational half. Both coefficients are therefore odd, and rearranging gives \(R-T=2L\) for some rational point \(L\).
+
+The chord formula gives \(x(R-T)=V\), where
+\[
+       V=36a^2+38aD+72aU+36a+12D^2+44DU+19D+42U^2+36U-49 .
+\]
+This is an integer. Coprimality of the doubling numerator with the denominator of \(x(L)\) then forces \(i=x(L)\) to be integral. Its ordinate \(j\) is also integral and obeys
+\[
+                  j^2=i^3+Ai+B,\qquad
+                  (i^2-A)^2-8Bi=4j^2V .
+\]
+Also \(V+2i\) is a square. Write \(i-29=g_0x,D=g_0v_0\) with \(\gcd(x,v_0)=1\). Substitution into the integral identities gives \(g_0\mid j\). With \(w=\gcd(g_0,v_0)\), cancellation using the two remaining coprime factors yields
+\[
+         D=w^2b,\qquad b\mid2693316g^2,\qquad
+         z^2\equiv87\pmod w\quad\text{for some }z\in\Z.
+\]
+In the absence of independent points one must also have some \(k^2\mid QG\) with \(19200k^2>D^3\). These conditions form the second branch of \decl{Nettle.combined}.
+
+\section{Residue restrictions and nine ratios}
+
+Checking the integral halves modulo \(4,32,128\) and using
+\(P(t+32)\equiv P(t)\pmod{64}\) leaves sixteen classes of \((D\bmod32,a\bmod8,U\bmod4)\).
+\[
+\begin{array}{c|l}
+D\bmod32 & (a\bmod8,U\bmod4)\\ \hline
+4h+2,\ 0\le h<8 & (7-h,\ -2h-1\bmod4)\\
+7 &(3,1),(4,0)\\
+15&(2,2),(5,3)\\
+17&(2,1),(5,2)\\
+25&(3,0),(4,3)
+\end{array}
+\]
+The theorem \decl{Nettle.classify} verifies the finite representatives and transfers them to arbitrary integers. The table applies to the integral-half branch.
+
+The equality \eqref{eq:ap} is excluded for each of the displayed values of \((U+D)/U\).
+\[
+ \frac{57}{11},\quad\frac{45}{23},\quad\frac{47}{21},\quad
+ \frac{49}{19},\quad\frac{53}{23},\quad\frac{73}{19},\quad
+ \frac{77}{23},\quad\frac{93}{23},\quad\frac{101}{23}.
+\]
+For a fixed ratio, the two jumps have fixed coprime coefficients. After elimination, the corresponding rational-point map, a reciprocity test, and exact integer certificates rule out every nonzero common scaling. The nine proofs enter through \decl{PineAt57q11} and its companion modules. The import chain also contains earlier results for \(3/2,5/3,4/3\) and for integer ratios.
+
+\section{The remaining exact condition}
+
+The theorem \decl{Thyme.required} collects the restrictions, including the nine ratio exclusions. The theorem \decl{Thyme.h2} identifies the original H2 with the conjunction of \decl{Thyme.short} and \decl{Thyme.long}, according to the normalized short-jump coefficient \(u\). Both the independent-point case and the integral-half case still need unbounded arguments. The replay covers \(88\) modules and \(504\) axiom checks. \cite{lemma}
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{oeis} \href{https://oeis.org/A366724}{OEIS A366724}.
+\bibitem{r2} \href{https://github.com/lefttosolve2/open-math-agents/pull/273426}{A366724 reduction R2 and the ordinary triple target}.
+\bibitem{lemma} Archived Lean sources \decl{ThymeMother.lean}, \decl{NettleSquareCore.lean}, \decl{YarrowFree.lean}, and \decl{NettleChoiceCore.lean}, with the replay \decl{Nettle-independent.json}.
+\end{thebibliography}
+\end{document}

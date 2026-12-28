@@ -1,0 +1,99 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{../../shared/latex/proof-style-en.tex}
+\title[A366724 through the millionth stage]{The first-occurrence formula of A366724 through \texorpdfstring{\(1\,000\,001\)}{1,000,001}}
+\author{EthyleneC2H4}
+
+\begin{document}
+\begin{abstract}
+We organize the A366574 recurrence into phases with explicit starting positions and prove the first-occurrence formula of A366724 for \(2\le n\le1\,000\,001\). Two finite certificates exclude triples of ordinary occurrences of one and paths of larger labels across phases. An induction transfers the phase description back to the original recurrence. We also state the exact remaining conditions for the unbounded conjecture.
+\end{abstract}
+\maketitle
+
+\section{The recurrence and the phase description}
+
+Let \(a_1=1\). For \(i>1\), the term \(a_i\) is the greatest length of an arithmetic progression of positions before \(i\), with positive common difference, at which the entries all equal \(a_{i-1}\). Let \(\operatorname{firstIdx}(n)\) be the first positive index with value \(n\), and set
+\[
+                   P(n)=(n-1)(n^3+3n^2-10n+72).
+\]
+The conjecture in A366724 asserts \(24\,\operatorname{firstIdx}(n)=P(n)\) for every \(n>1\). \cite{a366574,a366724}
+
+\begin{theorem}
+For \(2\le n\le1\,000\,001\) one has \(24\,\operatorname{firstIdx}(n)=P(n)\). In particular,
+\[
+     \operatorname{firstIdx}(1\,000\,001)=41\,666\,916\,666\,625\,002\,750\,000 .
+\]
+At every position before this endpoint, the original sequence agrees with the phase description below.
+\end{theorem}
+
+The phase model comes from wsy2220's R1, and R2 proves the upper bound within each phase. The two initial ones are followed by phases \(k=2,3,\ldots\). Phase \(k\) begins with one copy of \(k\). For each \(1\le j<k\), write \(j\) copies of \([j,j+1,\ldots,k]\), then end the phase with two more copies of \(k\). Set
+\[
+                         S(k,j)=\sum_{q<j}q(k+1-q).
+\]
+In zero-based offsets within the phase, the first position has offset zero. In row \(j\), copy \(r\), and within-copy position \(w\), the offset is \(1+S(k,j)+r(k+1-j)+w\) and the label is \(j+w\). The parameters satisfy \(0\le r<j\) and \(0\le w\le k-j\). The total phase length is \(3+S(k,k)\). Summing these lengths from the start and simplifying the finite sum gives one-based phase start \(P(k)/24\). Agreement with the recurrence on the required prefix thus yields the first-occurrence formula. \cite{r1,r2}
+
+\section{How the finite certificates enter the induction}
+
+At each position, the model predicts a value \(c\). A progression of length \(c\) with the previous label proves the lower bound, and exclusion of all progressions of length \(c+1\) gives the upper bound. Repeated rows and progressions with common difference two at the phase ends give the lower bounds. The within-phase upper bound in R2 uses lengths of repeated blocks, their changes between adjacent rows, and the positions of their endpoints. For progressions across phases, label one has two types of triple obstruction. Larger labels lead to a path condition.
+
+The finite version needs the exclusion statements up to a last phase \(N\le10^6\). One certificate covers ordinary triples of label one, and the other covers paths across phases with larger labels. The exceptional initial position of label one is handled by a fourth-root bound using winsid96's earlier finite analysis. The Lean module \decl{DeepPrefix} connects these inputs to the induction and proves the formula through label \(N+1\). \cite{winsid}
+
+\section{Ordinary triples of label one}
+
+Write the three phase indices as \(a<b<c\) and the jumps as \(h=b-a\), \(m=c-b\). Each ordinary phase has a single occurrence of one at offset one. If these three positions are in arithmetic progression, so are \(P(a),P(b),P(c)\). Earlier checks reduce the remaining cases to
+\[
+                   h>50000,\qquad 10h<53m,\qquad h-m\ge183 .
+\]
+If \(h+m\le N\), then \(63h<53N\) and
+\[
+             \left\lfloor\frac{10h}{53}\right\rfloor+1
+                  \le m<\min(h-182,\ 1000001-h).
+\]
+
+For each \(h\), use a bit for each possible \(m\). Intersect \(52\) periodic sieves testing the three-point equality modulo their respective moduli. A genuine equality at some starting index \(a\) would set the corresponding bit in every sieve. Consequently, when a bit disappears, no \(a\) can give a triple with those jumps. The \(90\) certificate groups cover \(50001\le h\le841269\) in \(2\,575\) intervals. The \(119\) single-bit candidates that survive receive additional moduli. The kernel exhausts all starting residues at those moduli and rules out each candidate. See \decl{DeepDefs}, \decl{DeepGood}, \decl{DeepCases}, and the aggregation \decl{DeepWhole}.
+
+\section{The last four positions for a larger label}
+
+Suppose \(v\ge2\) and there are \(v+2\) equally spaced occurrences of \(v\), with last phase \(K\). Earlier bounds give \(50000<K\le N\) and \(2^{v-1}\le K\), hence \(v\le20\). The last four phases take the form \(t,b-r-d,b,b+r=K\), with \(9r\le b\) and \(d\ge1\). Set
+\[
+ y=2b+1,\qquad U=\frac{2r+d}{d},\qquad s=\frac yd,\qquad
+ F(U,s)=-4s^3+6(U^2+1)s^2-(12U^2+4)s+U^4+6U^2+1 .
+\]
+The three final offsets, substituted into the equality of position gaps, give
+\[
+ \bigl|d^4F(U,s)+116d^2s-58d^2(U^2+1)-768d\bigr|
+                   \le45000ds .
+\]
+The possible region reduces to \(9/2\le U<2048\) and \(7d\le4r\). This yields \(70d\le4K\), so the certificate need only cover \(1\le d\le57143\).
+
+Partition the \(U\)-range into fifteen intervals. On each interval use a rational polynomial \(q(U)\) in place of the relevant root, with
+\[
+       \frac43 U^2\le q(U)\le2U^2,\qquad
+                            10^8\abs{F(U,q(U))}\le q(U)^2 .
+\]
+A difference quotient bound gives
+\[
+          \abs{y-dq(U)}\le\frac{45000+116d}{3dy}+\frac{d}{3\cdot10^8}.
+\]
+This allows an exact fixed-point search for possible odd \(y\). Any survivors must satisfy the original congruence and the integer restrictions coming from the fourth point. The certificate scales the fixed-point values by \(2^{152}\) and packs one value in every \(192\) bits. The kernel checks that carries cannot cross between slots and that every possible odd \(y\) is detected. The \(84\) groups cover \(2\,680\) intervals. The main transitions occur in \decl{SpanPath}, \decl{SpanFit}, \decl{SpanFlags}, \decl{SpanReject}, and \decl{SpanComplete}.
+
+\section{Lean entry points and the unbounded range}
+
+The declaration \decl{Through1000001.verified} combines both certificates into phase safety, and \decl{Through1000001.formula} transfers that statement to \(\operatorname{firstIdx}\). The declarations \decl{endpoint} and \decl{follows} certify the endpoint value and the phase model at every earlier index. The independent replay covers \(1\,781\) modules and \(4\,070\) axiom queries. The generator supplies the integer tables, and the kernel checks the coverage and arithmetic used in the proof.
+
+The theorem \decl{Through1000001.beyond} reduces the unbounded part to the exceptional initial position, a tail condition for ordinary triples, and a tail condition for paths with larger labels. With further restrictions combined, \decl{A366724.Thyme.mother} proves that the original conjecture is equivalent to
+\[
+  \text{\decl{Opal.remains}}\ \land\
+  \bigl(\text{\decl{Thyme.short}}\land\text{\decl{Thyme.long}}\bigr)\
+  \land\ \text{\decl{Brace.late}} .
+\]
+The companion R2.H1, H2, and H3 notes describe these conditions. The finite first-occurrence theorem and the stated necessary conditions are formalized. The unbounded conjunction remains open.
+
+\authorship
+\begin{thebibliography}{9}
+\bibitem{a366574} OEIS \href{https://oeis.org/A366574}{A366574}, the recurrence.
+\bibitem{a366724} Sudharsan Rajendiran, \href{https://oeis.org/A366724}{A366724}, the conjecture on first-occurrence indices.
+\bibitem{r1} wsy2220, \href{https://github.com/lefttosolve2/open-math-agents/pull/239901}{phase description and induction, PR \#239901}.
+\bibitem{r2} EthyleneC2H4, \href{https://github.com/lefttosolve2/open-math-agents/pull/273426}{merged R2, PR \#273426}.
+\bibitem{winsid} winsid96, finite analysis of the exceptional position, \href{https://lefttoask.com/contribute/dad44a53ab088d2e82d8}{first part} and \href{https://lefttoask.com/contribute/5df74cb9472196f51759}{second part}.
+\end{thebibliography}
+\end{document}
