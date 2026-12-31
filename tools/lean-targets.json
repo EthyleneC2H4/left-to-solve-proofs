@@ -110,6 +110,10 @@
       ],
       "More1000001": [
         "A366724.Through1000001.beyond"
+      ],
+      "DuneMother": [
+        "A366724.Dune.h2",
+        "A366724.Dune.mother"
       ]
     },
     "cache_group": "oeis-a366724"
@@ -132,6 +136,12 @@
     "entries": {
       "OpalMother": [
         "A366724.Opal.h1"
+      ],
+      "AspenFloor": [
+        "A366724.Aspen.isolated"
+      ],
+      "AspenMother": [
+        "A366724.Aspen.h1"
       ]
     },
     "cache_group": "oeis-a366724"
@@ -148,6 +158,24 @@
         "A366724.Thyme.required",
         "A366724.Thyme.h2",
         "A366724.Thyme.mother"
+      ],
+      "HickoryCore": [
+        "A366724.Hickory.consecutive"
+      ],
+      "HickoryMother": [
+        "A366724.Hickory.required",
+        "A366724.Hickory.h2"
+      ],
+      "MulberryAll": [
+        "A366724.Mulberry.sixth_power"
+      ],
+      "SweetgumAll": [
+        "A366724.Sweetgum.power23",
+        "A366724.Sweetgum.count_ap"
+      ],
+      "DuneFinal": [
+        "A366724.Dune.seven_two_jump",
+        "A366724.Dune.curve_empty"
       ]
     },
     "cache_group": "oeis-a366724"

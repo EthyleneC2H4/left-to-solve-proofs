@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-Lean 4 源码、核验回执与中文数学论文。目录采用平台的完整命题编号。中文论文的源码为 `latex/main.tex`，PDF 为 `proof.pdf`。英文论文的源码为 `latex/main.en.tex`，PDF 为 `proof.en.pdf`。两种版本均使用 AMS 的 `amsart` 模板和 XeLaTeX。状态已按 2026-12-28 的上游记录核对。
+Lean 4 源码、核验回执与中文数学论文。目录采用平台的完整命题编号。中文论文的源码为 `latex/main.tex`，PDF 为 `proof.pdf`。英文论文的源码为 `latex/main.en.tex`，PDF 为 `proof.en.pdf`。两种版本均使用 AMS 的 `amsart` 模板和 XeLaTeX。进展和上游状态核对截至 2026-12-31。
 
 | 命题 | 进展与核验范围 | 文件 |
 | --- | --- | --- |
@@ -16,11 +16,11 @@ Lean 4 源码、核验回执与中文数学论文。目录采用平台的完整�
 | **OeisA135508.conjecture.R3.H3** | $m=27$ 反驳原 H3，已有独立编译复核。[审查单 #186368](https://github.com/lefttosolve2/open-math-agents/issues/186368) | [论文](OeisA135508.conjecture.R3.H3/proof.pdf) · [Lean](OeisA135508.conjecture.R3.H3/lean/Disproof.lean) |
 | **mo-306781** | 固定重量格雷码的本地独立形式化。平台已采用 bigdegenenergy 的投稿。[PR #246674](https://github.com/lefttosolve2/open-math-agents/pull/246674) | [论文](mo-306781/proof.pdf) · [Lean](mo-306781/lean/GrayCombinations.lean) |
 | **mo-514678.R2.H2** | 双层图一致赋号的独立 Lean 证明获本地 `accepted`。平台已采用 Incrediblez7 的投稿。[PR #175173](https://github.com/lefttosolve2/open-math-agents/pull/175173) | [论文](mo-514678.R2.H2/proof.pdf) · [Lean](mo-514678.R2.H2/lean/Solution.lean) · [核验](mo-514678.R2.H2/replay/local-accepted.json) |
-| **oeis-a366724** | 首现公式在 $2\le n\le1\,000\,001$ 上已获无条件 Lean 证明。无界母题开放。[题面](https://lefttosolve.com/p/oeis-a366724) | [论文](oeis-a366724/proof.pdf) · [百万项入口](oeis-a366724/lean/Through1000001.lean) · [复验索引](oeis-a366724/README.zh-CN.md) |
+| **oeis-a366724** | 首现公式已无条件证明至 $1\,000\,001$。最新无界等价式为 `Dune.mother`，母题仍开放。[题面](https://lefttosolve.com/p/oeis-a366724) | [论文](oeis-a366724/proof.pdf) · [百万项入口](oeis-a366724/lean/Through1000001.lean) · [复验索引](oeis-a366724/README.zh-CN.md) |
 | **oeis-a366724.R2** | 阶段内上界和三项条件归约已证明，R2 已合并。[PR #273426](https://github.com/lefttosolve2/open-math-agents/pull/273426) | [论文](oeis-a366724.R2/proof.pdf) · [Lean](oeis-a366724.R2/lean/OMAReductions/R_oeis_a366724_R2.lean) |
-| **oeis-a366724.R2.H1** | 特殊值一位置的三素数互反律及一级提升。剩余正整数情形开放。 | [论文](oeis-a366724.R2.H1/proof.pdf) · [Lean](oeis-a366724.R2.H1/lean/) · [复验](oeis-a366724.R2.H1/replay/) |
-| **oeis-a366724.R2.H2** | 普通三点的差曲线、整点二分约束及九个新增比例排除。剩余无界情形开放。 | [论文](oeis-a366724.R2.H2/proof.pdf) · [Lean](oeis-a366724.R2.H2/lean/) · [复验](oeis-a366724.R2.H2/replay/) |
-| **oeis-a366724.R2.H3** | 四点消去、显式公差界、适用于全标签的平方比例条件。剩余跨阶段路径开放。 | [论文](oeis-a366724.R2.H3/proof.pdf) · [Lean](oeis-a366724.R2.H3/lean/) · [复验](oeis-a366724.R2.H3/replay/) |
+| **oeis-a366724.R2.H1** | 特殊值一位置的三素数互反律，以及公差平方自由部分大于 $65,536$ 的 Lean 证明。其余情形开放。 | [论文](oeis-a366724.R2.H1/proof.pdf) · [Lean](oeis-a366724.R2.H1/lean/) · [复验](oeis-a366724.R2.H1/replay/) |
+| **oeis-a366724.R2.H2** | 已排除 $7/2$ 跳长比例。新增高次素因子条件及无独立点的跳长差 $O(N^{19/23})$ 计数界。其余无界情形开放。 | [论文](oeis-a366724.R2.H2/proof.pdf) · [Lean](oeis-a366724.R2.H2/lean/) · [复验](oeis-a366724.R2.H2/replay/) |
+| **oeis-a366724.R2.H3** | 四点消去、显式公差界与全标签的平方比例条件。全标签证明已完成独立复算，其余跨阶段路径开放。 | [论文](oeis-a366724.R2.H3/proof.pdf) · [Lean](oeis-a366724.R2.H3/lean/) · [复验](oeis-a366724.R2.H3/replay/) |
 | **oeis-a392200** | 数值搜索到 $114\,279\,184$，Lean 核验到 $256$。远处的母题反例及平台归属来自 divmxnd0x。[PR #127181](https://github.com/lefttosolve2/open-math-agents/pull/127181) | [论文](oeis-a392200/proof.pdf) · [Lean](oeis-a392200/lean/Prefix.lean) · [整数纪录](oeis-a392200/replay/records.tsv) |
 
 ## 重建

@@ -1,0 +1,38 @@
+verified sources 176
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+160 RheaAt164 206.39 True
+161 RheaAt165 190.98 True
+162 RheaAt166 213.85 True
+163 RheaAt167 181.86 True
+164 RheaAt168 185.73 True
+165 RheaAt169 165.57 True
+166 RheaAt170 191.83 True
+167 RheaAt171 171.57 True
+168 RheaAt172 205.8 True
+169 RheaAt173 144.71 True
+170 RheaAt174 213.93 True
+171 RheaAt175 140.82 True
+172 RheaAt176 96.5 True
+173 RheaAt177 56.32 True
+174 RheaAt178 58.88 True
+175 RheaUpper 2.44 True
+176 RheaAll 1.84 True
+PASS 176 RheaAll
+     2589.68 real      2135.63 user       102.69 sys
+          4259987456  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            10693830  page reclaims
+              748699  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+              113924  voluntary context switches
+             6019911  involuntary context switches
+          1982218669  instructions retired
+          1248186577  cycles elapsed
+            19333672  peak memory footprint

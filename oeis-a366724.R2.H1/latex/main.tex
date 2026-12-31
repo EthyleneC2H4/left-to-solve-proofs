@@ -5,7 +5,7 @@
 
 \begin{document}
 \begin{abstract}
-将 A366724 的 R2.H1 转成含初始值一位置的三点等差问题。对候选四次方程推出一个由三个指定素数控制的符号判据，并在符号分子为零时给出精确的一级提升。Lean 证明这一判据是所有候选的必要条件。
+将 A366724 的 R2.H1 转成含初始值一位置的三点等差问题。对候选四次方程推出一个由三个指定素数控制的符号判据，并在符号分子为零时给出精确的一级提升。Lean 证明这一判据是所有候选的必要条件。新证书给出特殊三点公差的平方自由部分下界 \(65\,536\)。
 \end{abstract}
 \maketitle
 
@@ -74,10 +74,44 @@
 
 独立的整数计数先在 \(8,17,1447,315047\) 各模数下枚举，再按中国剩余定理合成。对 \(W(c)=2W(b)\) 在模 \(61\,998\,729\,224\) 的 \(640\,935\,993\,984\) 组余数对，这个检验排除 \(320\,467\,996\,992\) 组。该比例描述的是局部剩余类。对原正整数方程，剩余类仍需要全称论证。历史复验报告收录 \(22\) 个模块与 \(176\) 项公理检查。
 
+
+\section{特殊三点公差的平方自由部分}
+
+互反律检验继续作为 H1 的必要条件。记 \(R(t)=P(t)-24=t^4+2t^3-13t^2+82t-96\)。新证书给出公差平方自由部分的无条件下界。 \cite{aspen}
+
+\begin{theorem}
+设自然数 \(b,c,C,z,n\) 满足 \(10\le b<c\)、\(R(b)=24C\)、\(R(c)=48C\) 和 \(C=z^2n\)，且 \(n\) 平方自由。则 \(n>65\,536\)。
+\end{theorem}
+
+\begin{proof}[证书与区间覆盖]
+\decl{Maple.lower} 先排除 \(n\le11\,962\)，\decl{Dahlia.lower} 将范围扩展到 \(15\,419\)。\decl{Aspen.all} 用相邻端点拼接 \(50\) 页，覆盖 \([15\,420,65\,536)\)。最后一个端点 \(65\,536\) 可被 \(2^2\) 整除。
+
+若没有平方因子，令 \(k=\gcd(6,n)\)、\(d=n/k\)。于是 \(k\in\{1,2,3,6\}\)，且 \(d\) 与 \(6\) 互素。证书选择 \(p\mid d\)，由小于 \(256\) 的素数表及 \(p<65\,536\) 验证 \(p\) 的素性。每个记录存四个候选根 \(r_i\) 及次数至多为三的多项式 \(M\)，并检验
+\[
+              (X^p-X)M(X)=\prod_{i=0}^{3}(X-r_i)
+                    \qquad\text{于 }\mathbb F_p[X]/(R).
+\]
+由费马小定理，每个模 \(p\) 的根均使左边为零，故出现在列表中。过滤并提升这些剩余类，得到模 \(d\) 的端点候选。
+
+联合检验还使用模 \(576\) 的端点余数。令 \(m=c-b\)、\(T=b+c+1\)、\(G=T^3+(m^2-29)T+192\)，由四次式恒等式得 \(mG=48C\)。将 \(m=r i^2\)、\(G=s j^2\) 代入，余下的检验使用
+\[
+                  r=\gcd(m,d)\ell,\qquad s=48kd/r,\qquad \ell\mid12k .
+\]
+同一对端点余数须同时通过符号、模 \(288\) 及 \(7,13,17,19,23\) 处的局部检验，含辅助素数整除 \(d\) 的情况。\decl{Aspen.survives} 和 \decl{Cress.common} 保证这一量词次序。所有候选均被排除，得到 \decl{Aspen.isolated}。
+\end{proof}
+
+独立整数复算解码了 \(1\,567\) 段内的 \(50\,116\) 条记录。其中 \(19\,647\) 条找到平方因子，\(18\,462\) 条在所取素数模下无根。其余恰有一、二、三、四个根的记录数依次为 \(6\,379\)、\(5\,037\)、\(12\)、\(579\)。独立 Lean 复算覆盖 \(180\) 个模块与 \(533\) 项公理检查。 \cite{aspen}
+
+此前的因子条件也已接入。对 \(G=2j^2\) 或 \(3j^2\)，\decl{BrookMother} 利用从 \(j-t\)、\(j+t\) 分离出来的两个大因子。对 \(G=6j^2\)，得到精确的三因子分解及十二个禁用素数类。\decl{Aspen.h1} 将新下界纳入 \decl{Aspen.remains}，平方自由部分更大的正整数候选仍待排除。 \cite{brook,aspen}
+
 \authorship
 \begin{thebibliography}{9}
 \bibitem{oeis} \href{https://oeis.org/A366724}{OEIS A366724}。
 \bibitem{r2} \href{https://github.com/lefttosolve2/open-math-agents/pull/273426}{A366724 的 R2 归约及 H1 的正式声明}。
 \bibitem{winsid} winsid96，特殊位置的早期核验，\href{https://lefttoask.com/contribute/dad44a53ab088d2e82d8}{第一段}及\href{https://lefttoask.com/contribute/5df74cb9472196f51759}{第二段}。
+
+\bibitem{brook} \href{https://github.com/EthyleneC2H4/left-to-solve-proofs/blob/main/oeis-a366724.R2.H1/lean/BrookMother.lean}{\decl{BrookMother.lean}} 及其独立复验。
+\bibitem{aspen} \href{https://github.com/EthyleneC2H4/left-to-solve-proofs/blob/main/oeis-a366724.R2.H1/lean/AspenFloor.lean}{\decl{AspenFloor.lean}}、\decl{AspenMother.lean} 及归档的 Lean 与整数复验记录。
+
 \end{thebibliography}
 \end{document}

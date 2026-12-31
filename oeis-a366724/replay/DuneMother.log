@@ -1,0 +1,6 @@
+A366724.Dune.mother : (∀ (n : ℕ),
+    1 < n → 24 * ↑(OMA.S_oeis_a366724.firstIdx n) = (↑n - 1) * (↑n ^ 3 + 3 * ↑n ^ 2 - 10 * ↑n + 72)) ↔
+  A366724.Aspen.remains ∧ (A366724.Dune.short_range ∧ A366724.Sweetgum.long) ∧ A366724.Brace.late
+'A366724.Dune.short_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Dune.h2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Dune.mother' depends on axioms: [propext, Classical.choice, Quot.sound]

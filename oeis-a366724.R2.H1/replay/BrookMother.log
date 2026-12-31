@@ -1,0 +1,25 @@
+A366724.Brook.mother : (∀ (n : ℕ),
+    1 < n → 24 * ↑(OMA.S_oeis_a366724.firstIdx n) = (↑n - 1) * (↑n ^ 3 + 3 * ↑n ^ 2 - 10 * ↑n + 72)) ↔
+  A366724.Brook.remains ∧ (A366724.Thyme.short ∧ A366724.Thyme.long) ∧ A366724.Brace.late
+'A366724.Brook.obtain_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Brook.off_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Brook.h1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Brook.mother' depends on axioms: [propext, Classical.choice, Quot.sound]
+      223.13 real         5.12 user        28.51 sys
+          4150591488  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              586909  page reclaims
+             1166024  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+              180089  voluntary context switches
+             1300099  involuntary context switches
+        137447914284  instructions retired
+        104986356509  cycles elapsed
+          1053869232  peak memory footprint

@@ -1,0 +1,5 @@
+'A366724.Dune.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Dune.seven_two_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Dune.seven_two_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Dune.plane_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Dune.curve_empty' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,24 @@
+A366724.Ironwood.mother : (∀ (n : ℕ),
+    1 < n → 24 * ↑(OMA.S_oeis_a366724.firstIdx n) = (↑n - 1) * (↑n ^ 3 + 3 * ↑n ^ 2 - 10 * ↑n + 72)) ↔
+  A366724.Aspen.remains ∧ (A366724.Ironwood.short_range ∧ A366724.Ironwood.long) ∧ A366724.Brace.late
+'A366724.Ironwood.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Ironwood.h2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Ironwood.mother' depends on axioms: [propext, Classical.choice, Quot.sound]
+       45.26 real         3.37 user         8.70 sys
+          6263373824  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              400625  page reclaims
+              261972  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               72656  voluntary context switches
+              239555  involuntary context switches
+         71941692590  instructions retired
+         37862869245  cycles elapsed
+          1053773112  peak memory footprint

@@ -76,18 +76,19 @@ A366724 的猜想断言 \(24\,\mathrm{firstIdx}(n)=P(n)\) 对所有 \(n>1\) 成�
 \]
 这样可先按分母和整系数的精确区间筛选可能的奇数 \(y\)，再将留下的值代入原三点同余及第四点的整数限制。证书把定点值放大 \(2^{152}\)，每个条目占 \(192\) 位。内核证明这些条目的进位不会互相干扰，且任意可行奇数都被检出。最后以 \(84\) 组证书覆盖 \(2\,680\) 个区间。关键转换依次在 \decl{SpanPath}、\decl{SpanFit}、\decl{SpanFlags}、\decl{SpanReject} 及 \decl{SpanComplete}。
 
+\clearpage
 \section{入口与未覆盖的范围}
 
 \decl{Through1000001.verified} 接受两套汇总输入，推出阶段安全谓词。\decl{Through1000001.formula} 把该谓词转回原命题的 \(\mathrm{firstIdx}\)；\decl{endpoint} 给出端点，\decl{follows} 记录端点前的所有实际位置。独立复算记录包含 \(1\,781\) 个模块和 \(4\,070\) 项公理查询。数表由生成程序提供，证明完备性所需的覆盖和判定关系均在 Lean 内核中重验。
 
-范围外有进一步的严格归约。\decl{Through1000001.beyond} 把母题化为值一的特殊点、普通三点尾部和较大标签跨阶段尾部三项。\decl{A366724.Thyme.mother} 结合更多进展，把母题精确等价为
+范围外有进一步的严格归约。\decl{Through1000001.beyond} 把母题化为值一的特殊点、普通三点尾部和较大标签跨阶段尾部三项。最新入口 \decl{A366724.Dune.mother} 证明母题精确等价于
 \[
-      \text{\decl{Opal.remains}}
-      \ \land\ 
-      \bigl(\text{\decl{Thyme.short}}\land\text{\decl{Thyme.long}}\bigr)
+      \text{\decl{Aspen.remains}}
+      \ \land\
+      \bigl(\text{\decl{Dune.short_range}}\land\text{\decl{Sweetgum.long}}\bigr)
       \ \land\ \text{\decl{Brace.late}} .
 \]
-这三个方向分别在 R2.H1、R2.H2 和 R2.H3 的归档文章中展开。有限首现结论及各项必要条件已有 Lean 证明，完整母题仍待证。
+H1 新纳入特殊公差的平方自由部分下界 \(n>65\,536\)。H2 纳入七次幂、十五次幂条件以及无独立点时跳长差的 \(N^{19/23}\) 阶计数上界。短跳分支还由 \decl{Dune.seven_two_jump} 排除了 \(7/2\) 的固定比例。分题论文给出精确陈述和证书，完整母题仍待证。 \cite{dec30}
 
 \authorship
 \begin{thebibliography}{9}
@@ -96,5 +97,7 @@ A366724 的猜想断言 \(24\,\mathrm{firstIdx}(n)=P(n)\) 对所有 \(n>1\) 成�
 \bibitem{r1} wsy2220，\href{https://github.com/lefttosolve2/open-math-agents/pull/239901}{阶段模型及归纳，PR \#239901}。
 \bibitem{r2} EthyleneC2H4，\href{https://github.com/lefttosolve2/open-math-agents/pull/273426}{已合并 R2，PR \#273426}。
 \bibitem{winsid} winsid96，特殊位置的有限分析，\href{https://lefttoask.com/contribute/dad44a53ab088d2e82d8}{第一段}及\href{https://lefttoask.com/contribute/5df74cb9472196f51759}{第二段}。
+\bibitem{dec30} \href{https://github.com/EthyleneC2H4/left-to-solve-proofs/blob/main/oeis-a366724/lean/DuneMother.lean}{\decl{DuneMother.lean}} 与更新后的 H1、H2、H3 说明。
+
 \end{thebibliography}
 \end{document}

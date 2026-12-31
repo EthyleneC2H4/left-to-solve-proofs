@@ -1,0 +1,4071 @@
+{
+  "summary": {
+    "chapters": [
+      "DuneJump",
+      "JuncoPage54",
+      "JuncoPage534",
+      "JuncoPage1014",
+      "JuncoPage1493",
+      "JuncoPage1906",
+      "JuncoPage2277",
+      "JuncoPage2617",
+      "JuncoPage2933",
+      "JuncoPage3239",
+      "JuncoPage3527",
+      "JuncoPage3803",
+      "JuncoPage4070",
+      "JuncoPage4327",
+      "JuncoPage4580",
+      "JuncoPage4825",
+      "JuncoPage5061",
+      "JuncoPage5294",
+      "JuncoPage5524",
+      "JuncoPage5746",
+      "JuncoPage5962",
+      "JuncoPage6176",
+      "JuncoPage6386",
+      "JuncoPage6597",
+      "JuncoPage6800",
+      "JuncoPage7002",
+      "JuncoPage7202",
+      "JuncoPage7397",
+      "JuncoPage7591",
+      "JuncoPage7783",
+      "JuncoPage7970",
+      "JuncoPage8162",
+      "JuncoPage8345",
+      "JuncoPage8525",
+      "JuncoPage8707",
+      "JuncoPage8885",
+      "JuncoPage9061",
+      "JuncoPage9239",
+      "JuncoPage9410",
+      "JuncoPage9583",
+      "JuncoPage9754",
+      "JuncoPage9922",
+      "JuncoPage10090",
+      "JuncoPage10259",
+      "JuncoPage10426",
+      "JuncoPage10594",
+      "JuncoPage10762",
+      "JuncoPage10930",
+      "JuncoPage11098",
+      "JuncoPage11266",
+      "JuncoPage11434",
+      "JuncoPage11601",
+      "JuncoPage11767",
+      "JuncoPage11933",
+      "JuncoPage12101",
+      "JuncoPage12269",
+      "JuncoPage12437",
+      "JuncoPage12605",
+      "JuncoPage12771",
+      "JuncoPage12938",
+      "JuncoPage13106",
+      "JuncoPage13274",
+      "JuncoPage13442",
+      "JuncoPage13610",
+      "JuncoPage13778",
+      "JuncoPage13946",
+      "JuncoPage14114",
+      "JuncoPage14282",
+      "JuncoPage14450",
+      "JuncoPage14618",
+      "JuncoPage14786",
+      "JuncoPage14954",
+      "JuncoPage15122",
+      "JuncoPage15290",
+      "JuncoPage15458",
+      "JuncoPage15626",
+      "JuncoPage15795",
+      "JuncoPage15962",
+      "JuncoPage16130",
+      "JuncoPage16298",
+      "JuncoPage16466",
+      "JuncoPage16634",
+      "JuncoPage16802",
+      "JuncoPage16970",
+      "JuncoPage17138",
+      "JuncoPage17306",
+      "JuncoPage17476",
+      "JuncoPage17642",
+      "JuncoPage17810",
+      "JuncoPage17978",
+      "JuncoPage18146",
+      "JuncoPage18316",
+      "JuncoPage18482",
+      "JuncoPage18650",
+      "JuncoPage18820",
+      "JuncoPage18986",
+      "JuncoPage19157",
+      "JuncoPage19326",
+      "JuncoPage19493",
+      "JuncoPage19663",
+      "JuncoPage19833",
+      "JuncoPage20002",
+      "JuncoPage20170",
+      "JuncoPage20341",
+      "JuncoPage20509",
+      "JuncoPage20680",
+      "JuncoPage20849",
+      "JuncoPage21017",
+      "JuncoPage21188",
+      "JuncoPage21359",
+      "JuncoPage21529",
+      "JuncoPage21698",
+      "JuncoPage21867",
+      "JuncoPage22037",
+      "JuncoPage22209",
+      "JuncoPage22379",
+      "JuncoPage22550",
+      "JuncoPage22721",
+      "JuncoPage22893",
+      "JuncoPage23065",
+      "JuncoPage23237",
+      "JuncoPage23410",
+      "JuncoPage23582",
+      "JuncoPage23754",
+      "JuncoPage23927",
+      "JuncoPage24098",
+      "JuncoPage24269",
+      "JuncoPage24441",
+      "JuncoPage24613",
+      "JuncoPage24787",
+      "JuncoPage24962",
+      "JuncoPage25133",
+      "JuncoPage25307",
+      "JuncoPage25482",
+      "JuncoPage25657",
+      "JuncoPage25829",
+      "JuncoPage26005",
+      "JuncoPage26179",
+      "JuncoPage26354",
+      "JuncoPage26530",
+      "JuncoPage26705",
+      "JuncoPage26882",
+      "JuncoPage27057",
+      "JuncoPage27233",
+      "JuncoPage27410",
+      "JuncoPage27589",
+      "JuncoPage27764",
+      "JuncoPage27941",
+      "JuncoPage28117",
+      "JuncoPage28297",
+      "JuncoPage28472",
+      "JuncoPage28651",
+      "JuncoPage28826",
+      "JuncoPage29005",
+      "JuncoPage29185",
+      "JuncoPage29363",
+      "JuncoPage29540",
+      "JuncoPage29717",
+      "JuncoPage29897",
+      "JuncoPage30077",
+      "JuncoPage30257",
+      "JuncoPage30439",
+      "JuncoPage30619",
+      "JuncoPage30800",
+      "JuncoPage30977",
+      "JuncoPage31157",
+      "JuncoPage31341",
+      "JuncoPage31522",
+      "JuncoPage31705",
+      "JuncoPage31886",
+      "JuncoPage32069",
+      "JuncoPage32251",
+      "JuncoPage32434",
+      "JuncoPage32618",
+      "JuncoPage32801",
+      "JuncoPage32986",
+      "JuncoPage33170",
+      "JuncoPage33361",
+      "JuncoPage33539",
+      "JuncoPage33722",
+      "JuncoPage33910",
+      "JuncoPage34094",
+      "JuncoPage34278",
+      "JuncoPage34463",
+      "JuncoPage34650",
+      "JuncoPage34835",
+      "JuncoPage35024",
+      "JuncoPage35210",
+      "JuncoPage35402",
+      "JuncoPage35593",
+      "JuncoPage35779",
+      "JuncoPage35967",
+      "JuncoPage36155",
+      "JuncoPage36346",
+      "JuncoPage36535",
+      "JuncoPage36725",
+      "JuncoPage36917",
+      "JuncoPage37109",
+      "JuncoPage37298",
+      "JuncoPage37490",
+      "JuncoPage37685"
+    ],
+    "files": 277,
+    "size": 6481580,
+    "checks": 510,
+    "axiom_free": 0,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "seconds": 10348.95
+  },
+  "records": {
+    "JuncoCore.lean": {
+      "sha256": "2994d1db851322469724164f8adb6db012740e2294c79df6ae4ed8828f035d4e",
+      "words": 142826,
+      "audits": 0,
+      "free": 0,
+      "axioms": [],
+      "olean": "bd68b493190325c3ef205467fdac1e487f9bece3242837b185b101639e19b905",
+      "log": "5248a87a6fd617bf70cb3c2c943b5e5d2ba2ef91ef94bbf06708c8f9ddedea1e",
+      "seconds": 1.44
+    },
+    "JuncoGate.lean": {
+      "sha256": "02380a0848fa7a0e9d1cad187b3ffc04f0921a36af1f40cb7e7778e25ff636ce",
+      "words": 1215,
+      "audits": 3,
+      "free": 0,
+      "axioms": [
+        "propext"
+      ],
+      "olean": "7248ef7d68f248f5380caea61eab29f455b8bc4c5c839b160f3b3934fb3262da",
+      "log": "2511aafca1d52e4ebe72b986183b8de600bbbc1992c22f270d05531da684850f",
+      "seconds": 0.58
+    },
+    "ArkMinkowski.lean": {
+      "sha256": "5462aeee939f97a49e66cd5538eef5798e0ccc1b4853834dc5604b6a85c68014",
+      "words": 3403,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "677ac92320d00d273540d2bafcedc891406ba1fac2a72c7db0cbb149383aa423",
+      "log": "e08d7819d7d8e41e3aa076f0e4f8b61c6fa411df60aaafbbe2c1aa93e002593d",
+      "seconds": 2.92
+    },
+    "FenCore.lean": {
+      "sha256": "01b60fabb024a3349ba5b0f74c8a032e8db1f6050bdc079bf6de157b0db1970a",
+      "words": 10459,
+      "audits": 13,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "310939aeb461aa1e0c0829f36e03026afb6416ec0e90edb6b620db711ba92e59",
+      "log": "b3508d500b75b8452e3086fb23e22a249d2f4b8325712f736e7c26b1c8f2e802",
+      "seconds": 29.7
+    },
+    "FenForms.lean": {
+      "sha256": "12027944497fde1a41986905e5559c395e594ac61ed61bff307892566cdf2c39",
+      "words": 3838,
+      "audits": 8,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "3292c9f435630826b404ce12eec693bbf045b7dd6191d80767cb52e6552351a0",
+      "log": "ee88931cfc7fae8e224a0c45419bdbb74592363d30eefcf1ee608d9027e9958a",
+      "seconds": 72.41
+    },
+    "EiderCore.lean": {
+      "sha256": "2d07e4b59f2ea582e7a58e7210928b049566a069e48d0a59bd0949b0d087162c",
+      "words": 5572,
+      "audits": 8,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "b6af3ad3afe50a2ac9d6c784d200be9eae52b4a77d32991989e47bbec71fc5f6",
+      "log": "4d292eb7ad7faa21934a34ea8169f127a5df916f1e5e6d8ba9efef8e436c5f92",
+      "seconds": 64.76
+    },
+    "FenBound.lean": {
+      "sha256": "bde1e5c370414c61a3daa97c8018d1ac5f76f02398f0a416b5242deab84bc82c",
+      "words": 7609,
+      "audits": 12,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "b7cb90fd29063989cdf69ba443e36d9747ffeeaca401b39a6de006a7106e324e",
+      "log": "b223941ff3d25b3d03048b3c278b90c3f0818d80de1ad03230ca6cf8ae473661",
+      "seconds": 21.25
+    },
+    "FenLimit.lean": {
+      "sha256": "10cd35a0cf0f92e253561040313424ee5ab83fc0e3bef4f23c99b5f27f9ffc5c",
+      "words": 7810,
+      "audits": 14,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "0310e8771850c3f82d2f1c12f63adaeac5cee3531fe535c13de2eb694e24cdad",
+      "log": "795ea380089a80c3bd6626e877bbfb97c9711c484128d18458a6ecab2e833366",
+      "seconds": 50.98
+    },
+    "FenValid.lean": {
+      "sha256": "b1b07216107562adb4259281bfe1aa3fb29c3b54d56ef838c3c5f9bd77c62e31",
+      "words": 7676,
+      "audits": 13,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "34e6511f870401d28cf529cb1f7024dae6ed4a9079f00eae56e4145c38584f15",
+      "log": "5a0d9ca1df25c642a6c6ff83b6ed9bea32bcac07c7090b7808e8a668e4880a40",
+      "seconds": 9.04
+    },
+    "ArkMask.lean": {
+      "sha256": "25c70916e8dc79f2fd8f108c9e2efa207e3182c4847c445bb5db70338b00f072",
+      "words": 3302,
+      "audits": 0,
+      "free": 0,
+      "axioms": [],
+      "olean": "2c24d8e824cf76158223cca7cd6401e9412dc4b2d4fcbbc516ef7717c9d0796e",
+      "log": "137c2559023bb81fcad4db1c8fc578aff639199fbfa9a1a2e41cf04e6132dccc",
+      "seconds": 1.56
+    },
+    "ArkBits.lean": {
+      "sha256": "4b49163aa4efb8db9c922767cfde439c0c030db09d25f49cffc91373cc413166",
+      "words": 4365,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "ea17021fce4f9ef51185b37f868b7da4edccc241810d9480e17f61ebe73a2e73",
+      "log": "1328d0de511552278d74afc2e3d6186c11d8d8bfcd47acf03668b5b713c8194e",
+      "seconds": 1.88
+    },
+    "ArkForm.lean": {
+      "sha256": "a856e575c6838de3a7006868bb72d5ccde47c98d6488408b5c156b6e3bb84045",
+      "words": 1956,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "380a36e5c7fbb2fef72a4012f4a03a40e6b04e67f47233d2a11cb568306572d9",
+      "log": "2de1ff41ce227b64b3897511389c0f93bbdbc8dcc4679a8491e592f560197f27",
+      "seconds": 1.64
+    },
+    "ArkCorrect.lean": {
+      "sha256": "84609ee795bc0a8d45c9283984d69b7e00b5b628956a99e74d6ba58003fe0693",
+      "words": 2466,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "435cf586f99926f962c03141fb9caf0c54264bfe59be460ad2020fb157be9285",
+      "log": "68c77ca23031d886c8f7ff466fa43ffa3127bcbb494104c6f9729d8f5abd2a25",
+      "seconds": 1.58
+    },
+    "JuncoTable.lean": {
+      "sha256": "141be0df099b93b7d377cbcb22b149bae29db5b2da45eeaa948e54f80095a840",
+      "words": 1784,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "577c65e7a239ebe7435d7483d3f3933c694d75ab6595ed67eb24c0f5dd375acd",
+      "log": "38ef66e6ea41c486088e7aafc921fbc43a92f1618bc55e532d92e1e5d950bf8c",
+      "seconds": 4.56
+    },
+    "JuncoFacts.lean": {
+      "sha256": "60beb8d5e0f862e0db132ccf277cb7209b3abbbeb3cfe6c90ada3a1fcf8b0e22",
+      "words": 3685,
+      "audits": 8,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "887e8aa0f632dff630dc095fb70d05369cb70a7c063f5468a6c281e791066016",
+      "log": "f10b3858fcdbfb000fa867c21b96b68559af85b0c698f3fb82b0f9b8cad70634",
+      "seconds": 11.03
+    },
+    "JuncoLocal.lean": {
+      "sha256": "86d59822da07997321c5241d2c5e130b4da75ee9abc04f721a2c4d5731848974",
+      "words": 2291,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "b116cf3f8fd0890939445d3ed2cd6dff9f2bba8e2f783e4290d6b590f8364f2a",
+      "log": "df84c0332eeb92ccacb5a24dd104dc8f16d680416387026f3bc617a3373220c8",
+      "seconds": 4.97
+    },
+    "JuncoLocalProof.lean": {
+      "sha256": "865af819c1df0b07d90183fd20fc10a3298387d2b18749975f001f6243e682b6",
+      "words": 7276,
+      "audits": 15,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "a1108365b981524e9dc9dc490593c4e30038952dfb5deb4fa83586cda734be98",
+      "log": "f1c8819ce21c52644d78f303d0b6fc856681ec8c85704db500f83cf4b5fbbebd",
+      "seconds": 38.59
+    },
+    "JuncoWheel.lean": {
+      "sha256": "ef490f9d37b5efcbe7ea9b9429a72a5cb03a7939af41e25ac81db68554631bd5",
+      "words": 6818,
+      "audits": 10,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "36591af74ab52a362ba15fbe0a4969bb0d98159ebb44eca6a9a5f809d6c30476",
+      "log": "422ba087cd26841beb263c2a088af6e152a8237ecee9252dddff2eacd1885ed2",
+      "seconds": 18.67
+    },
+    "JuncoRange.lean": {
+      "sha256": "025a88ba289c5b5c1e87d293937d57e4269544733011fa6433e5655740d8f017",
+      "words": 5308,
+      "audits": 7,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "827ee41651b10f11983f3155fe377976a6668113638bceadb905668550525918",
+      "log": "407f8daab51ad259cae344dd4f667e584b9a434ecffe884aed674ca49aaeff4b",
+      "seconds": 15.45
+    },
+    "JuncoRowsA.lean": {
+      "sha256": "858a315fc9f3b2d0ed1fe79a6eda27e17a0a07b0e8f5c67799866b756f23b2aa",
+      "words": 1340,
+      "audits": 16,
+      "free": 0,
+      "axioms": [
+        "propext"
+      ],
+      "olean": "5f2bb24553818e215241e6fb5818d9a8705427c560303845fd30a48723035094",
+      "log": "2700aed6d67bbd69aeeceaf579551de2f37858cb3fa0d6331f3fe49a909630ed",
+      "seconds": 7.42
+    },
+    "JuncoRowsB.lean": {
+      "sha256": "922b29a142269f5d2540a3bb0e89010adab6d4a7db97dedd32fbd120d54d7e97",
+      "words": 744,
+      "audits": 8,
+      "free": 0,
+      "axioms": [
+        "propext"
+      ],
+      "olean": "90ad134617462e32be461eb83655c0d30d3e9d3b60320e0a039e2591467fed91",
+      "log": "272f8797e92a5f55b5c039eebd782b0b72da12c00dde97c5990ecf3fdcedbf2f",
+      "seconds": 12.46
+    },
+    "JuncoRowsC.lean": {
+      "sha256": "dce44f2c0cb5a19f0256b0d51d952d516f13d8f25a33a6c2080aefadf72be281",
+      "words": 604,
+      "audits": 6,
+      "free": 0,
+      "axioms": [
+        "propext"
+      ],
+      "olean": "b5ca689eec671a0a2861ba1ebb50edc0946e5ddae90682ea4b294cf8019e6724",
+      "log": "b8935c0e98eb6eca646b2952f116cb54f17df016551d7bbe70c27c7320fad244",
+      "seconds": 17.86
+    },
+    "JuncoRowsD.lean": {
+      "sha256": "e0ed716e94780b49209d8cdb8fd6258c2a110c13b071f189de773d423bb8218c",
+      "words": 524,
+      "audits": 5,
+      "free": 0,
+      "axioms": [
+        "propext"
+      ],
+      "olean": "59dd462b91b9b75a150cad76cc1fe653b9e7ad1bf3b5a787132c79ffdbf07603",
+      "log": "99746dba0e7818544e0a814ce5a6556082d64018fd028c93e532420c40cb87f0",
+      "seconds": 47.41
+    },
+    "JuncoRowsE.lean": {
+      "sha256": "68451d625c3563d7d6161c5f0399ba77188874b8aa1c3cf9c34b7393bcd91ae9",
+      "words": 604,
+      "audits": 6,
+      "free": 0,
+      "axioms": [
+        "propext"
+      ],
+      "olean": "b212493149468a8602f9a29fb54624206dd5e2e638662b57bf23364f4098ff26",
+      "log": "9721997dabc405bb90b6e1a06c984225586f352a6356fdd26ec9d31885d66dac",
+      "seconds": 62.45
+    },
+    "JuncoAssemble.lean": {
+      "sha256": "4b0abfb46b612a10a809858161cbaaaaf5795d4418e81f44c143f9278e41d9e4",
+      "words": 9864,
+      "audits": 3,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "724d0bc0489cafa24d5f4c822fddc5bf23d27bd185e1de0333c1b2ca5feff066",
+      "log": "c89cb1816a25168cbaa03ba1986c5f07b2fa934f951704ee6ebee4829cb2f101",
+      "seconds": 7.37
+    },
+    "JuncoLocalChecks.lean": {
+      "sha256": "d6a537f44b4a8642366cb33189286dd3469b1d4aa1e9fe26b66191ad2b737003",
+      "words": 3324,
+      "audits": 3,
+      "free": 0,
+      "axioms": [
+        "propext"
+      ],
+      "olean": "9f9d1e30b56711057e6bcc8b95893bedb412969f2295ad77b8b9b61f45fd7a9c",
+      "log": "b33b0c01b86dd8b8af64769305b9e05eb782001a5238d6259f97730593d70b7e",
+      "seconds": 291.35
+    },
+    "JuncoWheelChecks.lean": {
+      "sha256": "f9df1d136fc97807f892e2c27818111b5fd55b2fb4985f7ed0622028a8b4ac0d",
+      "words": 945,
+      "audits": 4,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "e77f61a4bbe329f7c78952632b4bee6a27740fa7e8bf3e3a6ae6c703f09f08b0",
+      "log": "83f5fc00d4f200ad67bdcaf3484bb34814e301b992e27389db2af25e60bb5fd1",
+      "seconds": 94.18
+    },
+    "JuncoLink.lean": {
+      "sha256": "fc54cd4d27bbc65b7a6bb3a1cfa263a3996e0ec0417c42bc3c189993e9e4f7cf",
+      "words": 2735,
+      "audits": 4,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "1211de70513a5f7961ea071ec04843022118349ff22edab8c2a7e6466046f6a7",
+      "log": "4e021e5b907324628c52b5fa490fd7906ccf884e3ec67fcf0386245e80bd36ac",
+      "seconds": 13.39
+    },
+    "JuncoSmall.lean": {
+      "sha256": "c0b12e0a486f561fb400efcee99b4be8ff03aa7e100ffe3765b9ac54b2dbd466",
+      "words": 3736,
+      "audits": 4,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "73dfb813d37510fab2104a11d1affd571438140525f680a9a35f46fc93879da1",
+      "log": "0d562fc1823100779a2fd87eb4e6b7d7bab6187e1bc206df4d3fa807f233a6b8",
+      "seconds": 16.03
+    },
+    "JuncoRejected.lean": {
+      "sha256": "f62efa60a56c2a17986756fc234717a9e74cf2a869da270d95a80055d9a48baa",
+      "words": 2405,
+      "audits": 3,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "63dd447fe0e4deeddd6ae47e757544c8dea3924c1f82daf6ee2b81f464146b9e",
+      "log": "de1440cfba5c35bc4853837c007ace46b05973f6049cb046a766f57f649cabea",
+      "seconds": 43.24
+    },
+    "DuneCore.lean": {
+      "sha256": "9206e3bb29175d914d1718154b5bda6d058fc3401f58526c729b700271fda4a2",
+      "words": 8368,
+      "audits": 10,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "6c0b2526c052959f6c1b36eae05d8eb07e26dde9394054c2dab62c9714c48a9b",
+      "log": "d043e98c046f47454cac0e6c54e8b3d4aca9e96e8178014cce0f4d9eb12f2e15",
+      "seconds": 6.61
+    },
+    "DuneCurve.lean": {
+      "sha256": "86ab80b454bacb3aafc7fc3816d4d2b58a9ee5cb82a240e457c9088fc8c3dce7",
+      "words": 10055,
+      "audits": 13,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "aa07bc0f966f543ea85e4d1ee5c44b88596694aeb3b14ec3fed9c6e10594976d",
+      "log": "341d2bb9c3e1c88f23f8905dbd98842e5d81c32ef55c8b6a3e11cbb2b8d94ee6",
+      "seconds": 5.49
+    },
+    "WedgeFive.lean": {
+      "sha256": "94a2fa973aaabd200c5eed39681fcddcbba27c8e2a1c6daac536bcad85445216",
+      "words": 3327,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "c9a8ca0817c266983ca913fd1e9d83767a3cb4ffb75814e41d99538f0e705afd",
+      "log": "0c224c73882fedec42d3227dbd3cf529ab051d8ed9217f5f2fd647bc4d7876a0",
+      "seconds": 2.64
+    },
+    "WedgeLocus.lean": {
+      "sha256": "5e550c729917c12692fb1fde3741803f53eb607e00a2223e767d87d9e4a60b2a",
+      "words": 2732,
+      "audits": 5,
+      "free": 0,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "1a4b4c11265716dd81823d1011c9027c9f242bd4eda2965e94e1cad70cec827d",
+      "log": "b13b6541bb49317809e3fa3af3299e9d477ba1420d19037b548aa719340c8551",
+      "seconds": 3.65
+    },
+    "StoneStrip.lean": {
+      "sha256": "0db1f6e4a03c480481704a1886bc094d2b7d37a7e77920782c9ca0d73740d1f1",
+      "words": 2130,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "c76cfa6d4e8e1186c9bbec8449a07a5a8e09010e7d0114a54b421ac609d0c426",
+      "log": "24b2bfb50a54f341c2463fed2dcc2fda5eaf55f48da5fc755dbf20db2ec94e34",
+      "seconds": 8.07
+    },
+    "StoneCubic.lean": {
+      "sha256": "144c7c7af7ddbbcb61b487386eb8fc1b9b049b7b5da6c8d7b7d4ee74a90d1fe9",
+      "words": 1810,
+      "audits": 3,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "42b519ea1471e749c5636832df9678531963d72cfcfdc21b6e9ed12a9e81828f",
+      "log": "80bf5eadafcaede6d6f7aaffec51296d0be511e47641355d991a4b2b063470d4",
+      "seconds": 5.16
+    },
+    "StonePrime.lean": {
+      "sha256": "852c21849011bbb2b163f1b524322947bb3f037c062a51b54d5d2245128fe59e",
+      "words": 2450,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "6ed03407c8c64559c49dab628767a43cf920728eb8b29a01ffdb3f04d813a7b0",
+      "log": "ef810157a13e576259ece7fad47499770625b55b4c238dcb96ad08b2a9bdab40",
+      "seconds": 2.8
+    },
+    "StoneRecover.lean": {
+      "sha256": "7a50927a9ea9bfaf60c60ff06f5c988d2d2b30acb76146cd9b839a8f2caf9ac0",
+      "words": 2554,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "d8fc6e104c8784f6ec75a8b52c166d40bdc818443b43f6ec28e8dbe59afa05de",
+      "log": "9e2388f4cffa5c232610e6b4f613593130642530a02e465a03ce3887d320c145",
+      "seconds": 2.56
+    },
+    "StoneExact.lean": {
+      "sha256": "3ebdd3e014c46514e664b6ef85eca247b70c94ae9c683e35a2ac72071209fd91",
+      "words": 2695,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "1681aa5974c950eb04f464cc5899ea922e436e233a723ee4ac2fc89b9a154b8a",
+      "log": "7a7f0b0c317e03130418a896c343413c715fcc521886a2e3d37f4cd71f07eeb6",
+      "seconds": 3.06
+    },
+    "StoneMinor.lean": {
+      "sha256": "a3c0bd5316c84e3620af90889c83a73cd8d5b142f872c04f40c2b28f1a7df2aa",
+      "words": 2187,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "96d9cbffcd483d890f14fd5f06d447f919da09c821c3368aff82c186f64b7f33",
+      "log": "5f034282f18f6dbcf42465d4584a2151f27243465eacafa5bd09be6aca7d1906",
+      "seconds": 2.58
+    },
+    "StoneRatio.lean": {
+      "sha256": "4659dbc5a97a87220bcc308ef97a625e5c718fb0e9c7f4ac0ee76d5fd09c937d",
+      "words": 2345,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "423a2ca45746d9329016df40961656602a3a9c8b218e7c6c7848faad34422645",
+      "log": "464a9f512f1ed7b5aa3a5ae266670ce885877a24455cb8f2c6fa28ef8500a24b",
+      "seconds": 3.05
+    },
+    "StoneControl.lean": {
+      "sha256": "0976374d15de54177b99fc47837ef011bc4d78355b839fc6244149cb543c9110",
+      "words": 2586,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "5340f49aeb5f12cbdecda5c3434b83b21ff9f36378655a61f18666378e5d0ec6",
+      "log": "0123d9b7a16cb66f1042dbed1883ed4f0e9ad9d99d1607ebfa467422734aad06",
+      "seconds": 2.88
+    },
+    "StoneBound.lean": {
+      "sha256": "84d768723229fc8d2810211f7a257f2efeaaad18cf0c82e2ea5e8a2b6db3aa11",
+      "words": 2100,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "28ce72c58f41175c0e01f891b4821e9aeba6cd0531c3b24171b4f1306475a616",
+      "log": "54b40bd6b8061bf629c4abc2cf756cc54642039440f22350f26ae570ab5fa689",
+      "seconds": 2.62
+    },
+    "ForkPlane.lean": {
+      "sha256": "0cdacf7f5a0e5f0dca31c7aba5a0c9bacbaf873ef9915f9b521bdb5c14e6aa7c",
+      "words": 2795,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "0464580e7eef5ea51eb646888bb90961c9507b8f2e3ffddb4458b011ac5501df",
+      "log": "b2cb1c9b314b26d98d22cc73268c287a96759624d369ed07bec5f8c5032bb9e8",
+      "seconds": 4.69
+    },
+    "ForkConstant.lean": {
+      "sha256": "d4d592e03c8bed98d40ba09dcd8845f033d7679682c9482105dd2df3eb3fae3f",
+      "words": 2133,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "b4bbb9f76c1da712a456e7ef3cf195d97d55b9f07cb40cc33574a285fecbf0ef",
+      "log": "f0304f89fb6f1af2c00e3a8afc9de99b238a860a121d2222e98c1b5db221b041",
+      "seconds": 4.82
+    },
+    "ForkCompare.lean": {
+      "sha256": "3e7a42a0b59ca581926c06cb5df146e4032be84558a20dfb69b5e760ac8cfbd5",
+      "words": 2568,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "d48bd9f9e621b38c9c1504305b132b8116d371b692a84940766bc4af5c64925b",
+      "log": "05ae448725f4c8fc97d8d73173c1ff45eee5b89d68d913f953067d06659b70b7",
+      "seconds": 4.32
+    },
+    "ForkResult.lean": {
+      "sha256": "c2701ba79c771c3827af74fd41c34d2fece8778658a6e8da72aad3fb1a6a2c79",
+      "words": 2214,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "874c0f2a6f76475fca0987d8b9c840c6e7a2e92615ede628b1d34399119b3c8d",
+      "log": "6435d614d37a847b6c9e953bb5f14218328139cd8b76879ced2df3486a2f9917",
+      "seconds": 2.84
+    },
+    "ForkLimit.lean": {
+      "sha256": "e1f6530654835262e1d613b278ccae7b51d011485730e545bb707e84c34ab90d",
+      "words": 2886,
+      "audits": 3,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "9403a2510c44a369692266d9e231458e6f08940b2e29bffbb912d02bf85da83d",
+      "log": "67d790329cc6a2332acac932dbb151cfb475e8cb3bb455d8751e7e4d4ad67e03",
+      "seconds": 13.56
+    },
+    "ForkCF.lean": {
+      "sha256": "8b248be04d654bba9da35c71a74aa6cdbe82574521b93b470e210a169a1e27f2",
+      "words": 2540,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "1a6ac41d21300d9ad3c23c6708d518be7ceefb68afb856d98beb334f014f3e56",
+      "log": "475ff5c73bf10c8c81665536474e6e0f4ab3be1f65e052af402da02fa2b7df2f",
+      "seconds": 5.39
+    },
+    "ForkRestore.lean": {
+      "sha256": "5079c560af67884726b252ea7a68d1e4c1af95e3938216834169774ead9ea7c2",
+      "words": 2072,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "fd33a11f7b123c3e6bbd0e1840fc5a74542fb3f6f03b284376aa7a1b3ae82dee",
+      "log": "ff2fb8ca5f321efb9e2acf6644efcf4c05fd3d735186c95183fda5a27102ec8d",
+      "seconds": 6.3
+    },
+    "ForkEntry.lean": {
+      "sha256": "ce285bd977a4dba4fad291e01c1833e2632ed4d5e170d67666b816afa0d2f938",
+      "words": 1847,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "e5bd028b8167e1d5eb25208c1800adc8006c532efb60950d80aca6cd033f57bd",
+      "log": "78584c85b3b4a104c05b8ff2eead347401ad8de1c1839c8c03c7b457edee3bf0",
+      "seconds": 5.54
+    },
+    "PlumbCore.lean": {
+      "sha256": "d2b01a2b3fa96fbf7ff979f02e714e7fedc4a06cbdc483fbd5653ee971211bb1",
+      "words": 4447,
+      "audits": 9,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "4f67fbcb72b041736e7b429be1f792e4e7108ac4c2574fe0c1eb499a3eb91728",
+      "log": "3e11ebfcdee747f1d7eabc60e53f1f9741c56304954ff9a68b68e16501fa7750",
+      "seconds": 34.79
+    },
+    "PlumbForm.lean": {
+      "sha256": "bfa7b50403617623cfa39174b68f77d4466df2863918d4778dda62b96b9b15b1",
+      "words": 5715,
+      "audits": 6,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "a2c3018a09fb83a6d536d812bc872eaf1a848988f6e9d3238ed10ef0d7a088cd",
+      "log": "efad837637078062ad9fb1c9413706a71fc9a389806b198a1616df9bd24d4183",
+      "seconds": 29.69
+    },
+    "QuadRoot.lean": {
+      "sha256": "6c23b0174a1006c6c182e07a5dffa6fe340f703986c32311d020a6c6ba86b3db",
+      "words": 2635,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "f8719869c3e767f65e0022d3cc79b5dc95d482d6f1e3b1feb1fc38e19e9938b5",
+      "log": "8b160c13a8852bd11369ceac9ce193faa7fb8a79d8a01c09e7f5bb5f6a281fb4",
+      "seconds": 2.78
+    },
+    "QuadInteger.lean": {
+      "sha256": "62dd53e189ad4930a0ee7da3fc274f3b3d4abfa52cc787c662cb25c842b88b4b",
+      "words": 2095,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "95cf854609b398651159b46bb41dd3e7c761bb318f64beab281423bfda51eb22",
+      "log": "bf0294d2cd052d4f94d6f385b622d8da417edfd1d713d07a6968fac932ca8953",
+      "seconds": 2.1
+    },
+    "QuadPlane.lean": {
+      "sha256": "d7225d3e02a081aa4f010077f5f4069786f041a3f1ab83430532e66d231a0c05",
+      "words": 2837,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "13eea86656f3fe7a725fa51c1b9aafa130493065244f4ea7d5bc35335079fbab",
+      "log": "032d5244b89c9023dad190b0ea6dada79097c146d7ffc4d2a5f1613649d40749",
+      "seconds": 2.11
+    },
+    "QuadTable.lean": {
+      "sha256": "2660430ef62bd84f12910a6aa8156ad474b143213b6fe25ccab82a2e85471028",
+      "words": 4132,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "21d2efc8fcdb7fbde54512b2be4ecf1a4062d850320fb42f0c480367f3971236",
+      "log": "c4d4a1e9cceaf1d459c6b2a707d673dbe91e6c715a5ff427a3974b63d50b69c1",
+      "seconds": 47.22
+    },
+    "QuadScale.lean": {
+      "sha256": "d9c19227b976d949462ac23e5674d37666c3f2ecc0f09e29e5aa08cf3bf0c5c5",
+      "words": 1699,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "b29b4bb7378375930a5968237887906d45a7e9599dab28ed4dbe7bac7e1036ce",
+      "log": "10c3f4420200649e05c033dd408bb00ba6d6ea77cf9b12f6004b3dde3f471ea0",
+      "seconds": 10.96
+    },
+    "QuadSieve.lean": {
+      "sha256": "2c33ff4bf8d23c72ce70f43ab9e3786fbc7919987fa923230df54328d2a5e135",
+      "words": 1613,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "23863814b0f5f62cba4736a45da082a992ac554aee852c7e0260da3b45523aa9",
+      "log": "9b6d54d2957d37ca460da4996579c1b2a66ed57521bca1813a73b00f7852b498",
+      "seconds": 1.56
+    },
+    "QuadDiv.lean": {
+      "sha256": "747bad3fabb5f15fc3ca28b49bb7cbe0ac6373791ea0565413e8214ec78d7e54",
+      "words": 1841,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "1d1c5775e8e16f63da03612c97c7117e8f63e59a8a0670fd3a7ab268eee6bf12",
+      "log": "a4e3822baf8276d3b14302adc2c7d75e7972fe608eaf77d5980448c4d0f6ab0a",
+      "seconds": 1.64
+    },
+    "QuadInterp.lean": {
+      "sha256": "7e86229c5a709cc05c3ad15e3ce54f36a4d1b91b005e1b41d0f942bbba2ff8f3",
+      "words": 2362,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "70335e9ed6a225424958dd058b41a57c0ba5be5e91deaec9a9a01b3f2fd7de41",
+      "log": "168631a2b1e10d434192497a9d729695350b1dd72c72cd2eea972dcde813823c",
+      "seconds": 1.72
+    },
+    "QuadResidual.lean": {
+      "sha256": "1e9a01813e951e742a4f55543f5a85b87e9899566433d9c9f0f63b552efb4a8c",
+      "words": 2039,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "f9e6fe61e512f7e790a0ced5424b7a4d374984dcb6b2df98f23757d9f089ac31",
+      "log": "cf56af72761986dd8461e4d5a7a6cfec83ada971b70beee1ec7529b3054d3b4d",
+      "seconds": 1.65
+    },
+    "QuadRaise.lean": {
+      "sha256": "c766adc8aeb10ddcdbbec80252049bcaffc3d4ef041336134d8f4ceccd869533",
+      "words": 2443,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "93d5e21dea170a5366bbf5382b20b58105dddf247613ca1258ee2cbac706d069",
+      "log": "865fa10ebb96369a1b083133147409a3abd973f76a68b25763bac8f9c7a301e8",
+      "seconds": 1.68
+    },
+    "QuadAt.lean": {
+      "sha256": "92548e9cb57e0acc502a2720681318b3b61120c8370c5e468e473934440f7f0c",
+      "words": 1590,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "428c537c6f63b2edaaa2e9e5f0dd7a51ddb10818932c8225be962565d78e2deb",
+      "log": "a78c5cf446728fb42de32bb6d1d28a1bc2992ebe74a147c58aa7021367c52192",
+      "seconds": 1.66
+    },
+    "QuadLift.lean": {
+      "sha256": "99588d3a82223596d17d7ce6e25bc30b97110c6226c61cc41bfc9efafb245588",
+      "words": 2563,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "bae9b22eeff77fdffac7cfadc740465f8f58562588a470081d60ac90a63d5e23",
+      "log": "5ff74fc4b5246e48e67c7d4192e1fa387bdb86a47846c0e80dd12c5914b2d28b",
+      "seconds": 1.78
+    },
+    "QuadAll.lean": {
+      "sha256": "528ab386955260b36cb91a1561641a77fd6c0541a76a0bc2952a5eb0e08ef55d",
+      "words": 1833,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "d918cd54f7044afd4b37ed9848d394ed35f817229afaf3168fe66bac7000ba3a",
+      "log": "aba6a517976adae3aa1f9d4e065c3816a383873001474a9f7f42505a8299fa7b",
+      "seconds": 1.49
+    },
+    "QuadProject.lean": {
+      "sha256": "21e77c477eef2c7aeb1981d77e3f1aa9d8deebdad8f40dc7531653008daa5dfd",
+      "words": 2584,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "9d39444b16899d20ffb8ef1bd851b853da8e3af315d94d3c489e73a73a60d247",
+      "log": "6f5cb03f165bcfbc0b09d3fef796effb61757b431e19883d4898dc620a647b08",
+      "seconds": 1.73
+    },
+    "QuadInfinity.lean": {
+      "sha256": "4d64606bc7e7e32bc6b6aa280ff47472d1f2d1aedbc82702094fa6e61e2e99f7",
+      "words": 2227,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "72c784c48584ef3f8c0aff12e40844ac6be1e9a2b040664cf54e03d2f53724dd",
+      "log": "7a35e8d09d5dbdaa909de4ef9991501842b850530a129a69c8babb42f1c2067b",
+      "seconds": 2.02
+    },
+    "QuadUnique.lean": {
+      "sha256": "272a906151c83fbdf816acfc375d64071d0ab74b0f78291db6eef891ec53ae34",
+      "words": 2607,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "70b5c7a044ff8a9499de0560f3049c44b902ebe70bbfb9886ffbf321e784ee4c",
+      "log": "0caec1ea22436d495cbbc7425a302c314b3faaa46f97487421092715e3b81d3a",
+      "seconds": 1.89
+    },
+    "QuadRational.lean": {
+      "sha256": "970507befefc65559f2ed0e88719d33f536d6c9162c091003003d933dc07afca",
+      "words": 2084,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "8efb8dd1642b70028bdfe8eeaca3ff7d08b35c87fb6440289f262dfff4744032",
+      "log": "8824b09383c48d494fb51de9535061f7319d41847a0142262471395943bb359c",
+      "seconds": 1.63
+    },
+    "QuarticAxes.lean": {
+      "sha256": "9940869b6e557c6d0b058d37863c6aeb6c38038b8c5df2c680862a0f404af313",
+      "words": 2412,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "8225cfee4ac777524a3b289e3c99d7911cddb73e57b32cf32350774430cea0f6",
+      "log": "89dbba62b8cb6d356b3e9c58170aaa020370ee9e3d10939388dcdd1932d2d743",
+      "seconds": 3.02
+    },
+    "QuarticPlanes.lean": {
+      "sha256": "d6ef39c53d854fc34d2023d9955c06193d866b40d63ece1da80e6309ef1ef593",
+      "words": 2250,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "a6b88a7bf89603eb5dfa9c427083c917b0073823d876194a28cd1eeed717d2ab",
+      "log": "f80f3deb3e444a275f4c66d6095b1f28ae5873869bf84fbbf1f26d5d17c51e95",
+      "seconds": 2.05
+    },
+    "RaySlope.lean": {
+      "sha256": "2564806e8a4b1af3ef4c074c8a88f3affd438ae48590ea45ca4b77d09a39c992",
+      "words": 1904,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "b49a3e64d005afaf6b4d3134c11f87f4c451df21a51cd46e2370e2c0c8d44a12",
+      "log": "76179f41fdab8a0326d8983d6764420f3561cea4aa751d42d53cb7b81e95b10e",
+      "seconds": 1.82
+    },
+    "RayDiscriminant.lean": {
+      "sha256": "ca572f336bfa1a97aff34f43884a9415ed511beb1d43806e54c8722a0de4fb9f",
+      "words": 1777,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "7cbccdf3700c7dedab1911afefc90018af4e7657e7d9ffdbc7a2bb780ef32faf",
+      "log": "f708846d0c2dd63b1437a28999ead499e75741f0c7e27b4cc0874c529a5535a5",
+      "seconds": 1.64
+    },
+    "PlumbFinal.lean": {
+      "sha256": "b347462230f82cb6c6636ba6dc5c5024b5686ecc5de7f2a66b18e4d9eb9c4193",
+      "words": 3258,
+      "audits": 8,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "d802bfd82c9eb9320c76d1f6c7104e6be2ce6fa32c0c09fe86242889b476ff16",
+      "log": "49a14c9280dc74003b37cc2adc201756adccb8166776acd071f85fed27dbf016",
+      "seconds": 60.87
+    },
+    "DuneJump.lean": {
+      "sha256": "b30882341114b15c224ae525bf95f885b8cab88cd69ec98d6f50ee475771b658",
+      "words": 2720,
+      "audits": 6,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "57db7f17e628311850010b254938269d2853f17189976189060ac0012bc11643",
+      "log": "b91de405d110fe96ae62cd3673c5a474a477cbbefa95568f076f3e426cc26a4b",
+      "seconds": 12.18
+    },
+    "JuncoSplit.lean": {
+      "sha256": "9abb95a792b1febef0356156d32dc39359a30f3341d98a44d9fd5f66e81d0738",
+      "words": 1709,
+      "audits": 2,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "52d75caa29dcd5e6b0842c687e7d2bd892478c07fb38d265ac1fff4b3310e597",
+      "log": "b800c4f6c31258ce8eec9a69bb449c43d75a763c3a2d9bbaabd43d431f1c736a",
+      "seconds": 0.49
+    },
+    "JuncoPage54.lean": {
+      "sha256": "3f53a3c838dc8327ae1a8feb9444f6613041a51659d79bf014cb3eadf843eb22",
+      "words": 16050,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "propext"
+      ],
+      "olean": "616bc240e3ca8498247eb125880ddd9748715dd9abf20afd7812d7b4f4871527",
+      "log": "cb55ec6eb8a5c7b0f3358e5fedd7af184f2f6a57d088de522964d44919176688",
+      "seconds": 74.08
+    },
+    "JuncoPage534.lean": {
+      "sha256": "993343f1c9f6cdc9d27a80d7b739286e2d6022e6fb37f86ad3f595213c8a7e44",
+      "words": 29259,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "b492aa81c52ed3119d910774dfe492bf7dedd3fbb079ba1be0709c2d9a668894",
+      "log": "9975d789aa12c7b1b17c9f05a71e23e220fb388acea53a6a44d1f4dc2b2a0650",
+      "seconds": 114.0
+    },
+    "JuncoPage1014.lean": {
+      "sha256": "4766e6344d9820f10d3c7372f0c9ad6c12171d0763c433978e4392e59b0e3c51",
+      "words": 38026,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "f21d987ae91c525461639b3390b4e04c500a79649c13a9146871f60444dd4fbe",
+      "log": "33525b4b6ac286904a44b3c3a43c3bfda78c8b96553ec9dfc869fa1aba1e8fd6",
+      "seconds": 137.42
+    },
+    "JuncoPage1493.lean": {
+      "sha256": "39de4aa7548d09a3e565b2daf70ca063037091e1934895bea39635f969d8b44a",
+      "words": 36849,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "fa9a37911f0664a6ed9e23a6d7692932b2588682a614abafb7dbb39bdc310760",
+      "log": "b3b5099af338b53333283fa36b396bb9412d850796d41d6a5124d21650b9aa51",
+      "seconds": 80.28
+    },
+    "JuncoPage1906.lean": {
+      "sha256": "67e70b000ba38e95d7b226981cbbdbf49928a0cd3d5f3f9472fa281d5dedffa4",
+      "words": 36814,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "5f7054bc1f0e6112a746e47e4dec85e7f6fc78d77d45e1675ebb1da4c06b6304",
+      "log": "95fe6a40c5252dea40c17f7c591a2696c0a78a4e09edd6ef631ea81d5d752388",
+      "seconds": 64.17
+    },
+    "JuncoPage2277.lean": {
+      "sha256": "dff68543ee86f21a160248ee8aff4c94612da43ec10451639c7b6b973b365dd7",
+      "words": 35228,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "a9fff7f9272dc0800186f4ff3f8a277d3ba5eecd122734e3e877fa0c616a88ea",
+      "log": "81d73316843f55e3a816911c2ed0b79e43000f3b21c24cd716f81184ba396445",
+      "seconds": 68.79
+    },
+    "JuncoPage2617.lean": {
+      "sha256": "15afc8e0d6c52f8be8901bb4c3e08e2ef43d86f1ae1404b531275c6046c3fb2c",
+      "words": 34846,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "3dc4cc9fed238f28e9e08f79b1765f95c61b7c6261d01cba4d1eb8ae96c49d86",
+      "log": "b2e23be6e2733d3f465060b109a3de63fe8bb9860f9fb73bbb3f2555ccbd85fc",
+      "seconds": 59.95
+    },
+    "JuncoPage2933.lean": {
+      "sha256": "a5bff7b87dfba8b2e17985c55b6b6b38a7b18f4ce748caa472695e8fe49b96ce",
+      "words": 36233,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "ed37afab76ec77bab97706154f4cc84f8ac8f2de5da62f27be29f8ffb56e81ac",
+      "log": "46a91e0ed607c2788933c93bbbd520026312ea2a39c3192d8ac27f7914762755",
+      "seconds": 58.32
+    },
+    "JuncoPage3239.lean": {
+      "sha256": "7cf7840b99f06f879cd187dbb82e86682e7467b8a8857a13bde98d012fa8d1f2",
+      "words": 35978,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "e798b6569eb049cd0bbe66c5595016ca3f94046384c66e13a0fb839b6cb4e078",
+      "log": "e5b3208401678e1d6277569a254be751cd38e53e602af1457ac6709f8caa7b6e",
+      "seconds": 65.43
+    },
+    "JuncoPage3527.lean": {
+      "sha256": "9b3ea15b7c573662f8b3ba603e3cf29f89ba92789e0f585801e1c8815c884058",
+      "words": 33770,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "c3a4351824366e3d504fab0677eb053e26960948f1ab7cbc7daf6171481fea0f",
+      "log": "4c5c4200ae7316acb89a48e85a04ee6e54138e31bfce3af569ea562a69b7c162",
+      "seconds": 51.53
+    },
+    "JuncoPage3803.lean": {
+      "sha256": "0122ffd6fe3f7b15bb8e8b3039f4d59f7064bdaa1a567983006514cef1295ce7",
+      "words": 33598,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "188fbe1a6c821d4246939d12e4e4f09e459de24bdf66067a6eb2b5bcc97e8e30",
+      "log": "9dc351fb12884809ecea83761d74aed9baaec40fda5f17e38cde1f9d34594a71",
+      "seconds": 55.25
+    },
+    "JuncoPage4070.lean": {
+      "sha256": "3892467df789f37594689f20a9ae5911a8ea81f42874cd693898c4aacd79a1da",
+      "words": 33486,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "1fa1d0d8ae8f384f1f4d4d77bebae09fd39116944a341804de843ab79d2314b1",
+      "log": "98eef2605db0b0208d2f4098d75c5498a2870d1bf0e4a5cc0ce562a4caec9e28",
+      "seconds": 56.24
+    },
+    "JuncoPage4327.lean": {
+      "sha256": "f8d803829afa8a59e843ddfe801798a1fb7d9bf2e62f27d27f7f1e36163849fe",
+      "words": 33404,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "f5ce3f9a54b6a53712a0903b5fbcf902e8d0c26cc300dec2f11c764377d8c8a5",
+      "log": "457b63b4a0342b9d2aaea8e5b137a68093980a609c040bb6f6e864cae11772d6",
+      "seconds": 52.71
+    },
+    "JuncoPage4580.lean": {
+      "sha256": "00cd819e95fc8f6735aa73518a998617113dfa2a821802bb32c613ba1b7c1be8",
+      "words": 33673,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "94231c100441b36379da67390a2f99b30d2154ebb040e873ca6ad900335b5b9c",
+      "log": "548b435e12d9001e7c17fee5a294e9f387d8695f656ac83133fac5bb1ba8464d",
+      "seconds": 49.76
+    },
+    "JuncoPage4825.lean": {
+      "sha256": "116b0277278d9fc8a2c4754dfeb407a36b02203cb6634d1459aadf08569034da",
+      "words": 33016,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "38878ee9f4da939137638b9d0876b555ac1d56588a41ad018ea5464fdc526b6d",
+      "log": "92bc7b8be67c1a86ec41611ae81368adfd5328c7b15a5a6cf18f20c123afd516",
+      "seconds": 46.62
+    },
+    "JuncoPage5061.lean": {
+      "sha256": "07746e09aeedbc11111244d8f1628349b9f0e7be2f6b6d44a27e830cb1ffe6cc",
+      "words": 32029,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "cadaa38ba109535e219da329ebd4a87a65d1092f9673b4e3d5825ed028c6e794",
+      "log": "9f3300ecd4f6ca4c131ee1ace76648200316e2ccd04317e67eddddd8035aaaa5",
+      "seconds": 49.43
+    },
+    "JuncoPage5294.lean": {
+      "sha256": "e7967e8afb637fc310be126708f9fd5c27501bb3468abfe5e50e3be562e27772",
+      "words": 32347,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "d421259663876a28ad1b7ab091f1c598cd0c98c820736d26c463fd91bfc999f6",
+      "log": "e30e44a57dfe3495aa2574f49b3060a7c18abb3f1aeefa8532f1dc1e9764a758",
+      "seconds": 52.91
+    },
+    "JuncoPage5524.lean": {
+      "sha256": "388fbc63a79fc824d7403a035b1ab76c6ba26c6f9c329a0180fef76850a552a4",
+      "words": 32003,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "5384636e5162be8256ad86c112777430385663c602fbafa4088d1beada7da635",
+      "log": "96e11893e5d8da157b7504bc3a03c8cc6b246becd4962376bc6a8c0d461cedba",
+      "seconds": 42.14
+    },
+    "JuncoPage5746.lean": {
+      "sha256": "6bbab902634de037d80c1b7c5b5a803b252687c04569ba073e050a481c2fbbd9",
+      "words": 31576,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "dfa724a0c6791c0cc561c8c7a3e54d3c139f2dc49f405ac466871df2840a1315",
+      "log": "cdae701d217b932a8c47a4e25ed5a24c4a88b4264250ec4e61c3e5bb816cc3ed",
+      "seconds": 39.58
+    },
+    "JuncoPage5962.lean": {
+      "sha256": "e96c8a20652a2a0847553fd558dcd0511a65464e54bcfb43c66825731d0d0293",
+      "words": 31200,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "d03f05bbaebecea8f78f5666981ede6d0ac0b90caa79e314b6617b4cacad1a2d",
+      "log": "1690bdef1d20d164633ce7767b0e1332ad2882b7fa23b2942e54f63cf0f62e68",
+      "seconds": 41.99
+    },
+    "JuncoPage6176.lean": {
+      "sha256": "1a98559c3bcbf7250b26914400214e3710468ea6e221ecfb9c61a62b47435efe",
+      "words": 30996,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "f63f600a7d788c1769268d5ed23de0da3e487422abb2af909bf4eea0286e48b7",
+      "log": "dadd2d71c04fcf5de6a5c8fc78c0bfa7a9a93fe359fc93762d73b386085c28c8",
+      "seconds": 42.84
+    },
+    "JuncoPage6386.lean": {
+      "sha256": "9f0dd91c100cf151b9fb88bd0ca3b759f46e527fa2884275964059f7dc8e1b95",
+      "words": 31611,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "d0bf59dd9a5059092d8493d6866d7244931380eb1b01984e8dbf9aef011a761e",
+      "log": "79f06ef4e6db02f3fac587975790227f4a8f4124635d878d3b35ddfa447799c8",
+      "seconds": 39.58
+    },
+    "JuncoPage6597.lean": {
+      "sha256": "26b649899f8a6594c03499a3a305e3a3bbfe5202b1d65a524081cdd582510b69",
+      "words": 30504,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "df3819a41435a65faddf9c9091b4de9393bbd79cd78693fb922cb53aecd883e0",
+      "log": "053644cf68773a086b4600e59731c3b3faa957f0b5020390f7253b7de04e5fae",
+      "seconds": 37.47
+    },
+    "JuncoPage6800.lean": {
+      "sha256": "f51c6811ccf04110a0077b673f355aec7c07a5c8b7683603611879970f3e8db7",
+      "words": 30286,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "e1fe26dbd62e20deb9f53c8e4eb4653f8e02c58a5fb8224000b222843f033070",
+      "log": "04e773859c6da45add13d3becd4193f7571cfdcef84c06a59680d7b8b3a4a453",
+      "seconds": 36.67
+    },
+    "JuncoPage7002.lean": {
+      "sha256": "9a541ba3da42de8f32b0b7062ec0d6c10f81e5acd235c6b313d661737c4e6729",
+      "words": 30793,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "6d97dc9099b57c842ab6907acd43b1b9f6ccaae5e2c22eb394325229e0f92eab",
+      "log": "55a1103dff2e6c0c3c65274d057a18d45433c202758ef460bf5bf548556f64fa",
+      "seconds": 36.81
+    },
+    "JuncoPage7202.lean": {
+      "sha256": "5e8f9af2ce2c4b731cbbd39513f1a6257deebbd239495d9246c322209d784fa7",
+      "words": 31345,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "9354030242efb525b8b2d682a2d5d9d330d2d864e0f43fd0ff3dc47dcee1193b",
+      "log": "362560b53766ec757b50141f112ecedfaa3dd4422e973dd517f04e9563e57b9c",
+      "seconds": 38.1
+    },
+    "JuncoPage7397.lean": {
+      "sha256": "db3411a175501a8618c0b80968fea4da61c9082a02f8013a57e0fa573e180a3c",
+      "words": 30883,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "f98949eb2e9e85b88bf97f70a2d3466593297974ed79b2332e724d4c8583c8a4",
+      "log": "3d490dfa4ab8723003b8cf052d7d3289cf876d2993649909e54c5f05e1624737",
+      "seconds": 35.14
+    },
+    "JuncoPage7591.lean": {
+      "sha256": "de0814e9e58bfb33cdac7e32246fb0965a4bf6882cf798067fddd10792b65443",
+      "words": 30478,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "971a4bd08fc06c7db4661c57a3829e0d33a618d0736d4254dbe91c471c3896db",
+      "log": "c8688d660f9a50a22e91e6b963ce363d6c25a4f424568a4713642a1cd0fff25e",
+      "seconds": 36.89
+    },
+    "JuncoPage7783.lean": {
+      "sha256": "e9cae1c2e4dd912a18ea2081559c79869182849b915baf31663587b2c4fdd30d",
+      "words": 31305,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "83dcf9f95dc21e5989b80e85a269e3d33db8873407890fd84b66a8b735068245",
+      "log": "ffeebc0e4b4c6a38a94e633c83e77f2b3f91d8ffc13929bdb05161f760f309c1",
+      "seconds": 36.32
+    },
+    "JuncoPage7970.lean": {
+      "sha256": "09191a6c3db36802d959cd45682870848c31e17e6bb1d8d14420fa20e9129a34",
+      "words": 29992,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "30828b6a643c1cee8d85ef1e885663c737b6823865a40cdf1604b34d625d0512",
+      "log": "2c1abd3a23ee51fc2d300e26b226a6a580d8034fd559879abbd4efc5a877758a",
+      "seconds": 36.24
+    },
+    "JuncoPage8162.lean": {
+      "sha256": "512a1fadd23340b3c301b018c34bae59f484876c2c4e9e4c5085c2db9a78689f",
+      "words": 29488,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "253082cc267cb14eecd459ed108827717dded2fac864ecc7c19093218646204d",
+      "log": "28e21bd0ce72fdfe90504163c80bd622124248359a5bc08c4de3c690080ed147",
+      "seconds": 36.33
+    },
+    "JuncoPage8345.lean": {
+      "sha256": "aca4129b6789f097421dda7a63fae2bebdd8a4c7bde6cbec212a150bd104ecfc",
+      "words": 28406,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "35b32bf6ffa58823afe60dace48ae002fb277f111dd6287c667869c7872a60c8",
+      "log": "1762db2f173870243565eb0512c580ecd8f7b73da34711a168a342a7a1c850d2",
+      "seconds": 37.98
+    },
+    "JuncoPage8525.lean": {
+      "sha256": "4b3ee38af46a2f3ab2f0635c2a4e35c8500bb0751fd58cd19a5d3642978ead21",
+      "words": 30306,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "656428038d26f5d2784b5ff69cf1494be2ad3b05a14c3a8e83968de167cd8375",
+      "log": "a589de1a7c5765a837178ff450d815e6ab39c664c2cd3bb58b93147417ade407",
+      "seconds": 39.38
+    },
+    "JuncoPage8707.lean": {
+      "sha256": "8a669ea4dd07c090ad134398ce6fba5f4cd0ae3023345fc4a53c569b965856ec",
+      "words": 29157,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "d17d9806237cabeaf095e05deeef2ea63daca92a25889d39462271bf6391b4ef",
+      "log": "cea3d710c766787eca3564275922b70b8d1dd7a942bfb9b1c590141030d76adc",
+      "seconds": 39.53
+    },
+    "JuncoPage8885.lean": {
+      "sha256": "2406c3def5244b513ed08fcdd3a7dacecb2cdfa188d709685bf5a98592e5c664",
+      "words": 28539,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "50b3219ff026685ed7f5d75790f5200740576dc1f57a8b25f67ba314d57fce0b",
+      "log": "8339593383f44c1e9f6c3c7ea3a680ebc158880045fdac4b23c5d5c4003a8478",
+      "seconds": 37.38
+    },
+    "JuncoPage9061.lean": {
+      "sha256": "fca388243bf2c5d9dbe8b20b779d8d387c5d7fe1f14ce1b7a674e75b9df3dd24",
+      "words": 29432,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "526b4fcdde08b0dfe99f015e76f7261a15d0024aa70eabdcf1e7ad640b1be95d",
+      "log": "628b23e87ad54da67b99335134270b5c2570781b85844ba819984b86e6d415d5",
+      "seconds": 40.04
+    },
+    "JuncoPage9239.lean": {
+      "sha256": "3a05a507836af709d784f0bb6c5a94bfdace958299c8e28f2ad09ce6d5eb63bf",
+      "words": 27813,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "4199541c8f5767e0148f6821b0b075fbb2b70c8b1e7ddb8fc4bb8d8b0f98d166",
+      "log": "d9ae6e6cbe2e095308a881c40849b4e5edd3e299a5b54456b45c0cd617f7ece0",
+      "seconds": 39.28
+    },
+    "JuncoPage9410.lean": {
+      "sha256": "1139ced2a5e702a5695acee2071e9cb6613a79d202854c2f92a4efb7eac07ac8",
+      "words": 28462,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "f7ed353248c58e0295f9b14ea015638e5fd39bd1187411be64d670de4a9ae6f5",
+      "log": "a7fd320a25aedf59b455b9189242f96449d88f2ac6ddde63240bc5baf7fda198",
+      "seconds": 37.03
+    },
+    "JuncoPage9583.lean": {
+      "sha256": "dabc33489b22950e747f490b110c09a224662de76a87027204b38d616da14d85",
+      "words": 27995,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "b61ec0f9b40fd49dfc7adb462d26bb9e51ad6aca2d5dd96e23a9819f83821156",
+      "log": "983863059456812b0f9324c41c798974cf73239daa178d8d36df7a396d7758c6",
+      "seconds": 44.47
+    },
+    "JuncoPage9754.lean": {
+      "sha256": "4ce00f04ce621a9e649d9445f68ca4475ba63471dea45bff8bac73dfe84a21dd",
+      "words": 28315,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "b843d9a931104283a7ecb1e4e6c1352c27da6b63c9a441bda1f906e9a97ce92e",
+      "log": "529881d5cf54656a3fd172c1bd68c8fe13f795cfddc00d14d1fc12f661e2b464",
+      "seconds": 48.53
+    },
+    "JuncoPage9922.lean": {
+      "sha256": "33b02783e97ab95cfdd01ddcde79075f54009ad02faad9b92a1346636e6efede",
+      "words": 28805,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "5dc966c8c9898375c7ca1e83de536a8bd25d3614183e85541b216b1086c849f4",
+      "log": "09d6f9c73c41186b76ead1d6d3cec3978e16fd6bab4133251966fde574dbf73c",
+      "seconds": 48.34
+    },
+    "JuncoPage10090.lean": {
+      "sha256": "99be15285f914163335fe5ed53096cef1e71d6592e0c8db8837a87b9bf54ae1d",
+      "words": 29899,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "0ce0cf757c0b02abef5de55043b1b5d9f5bcaa789ebd9ccfbdafc6ffb89b1e54",
+      "log": "9cf26db74659b7967120aecee79e4052b116a43da97a160695c9306555a4f438",
+      "seconds": 44.34
+    },
+    "JuncoPage10259.lean": {
+      "sha256": "003b94e4e1f5aab9722a4eca62180fcdbb612980c8f2461e0e53979a3d04b98c",
+      "words": 29982,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "d66b0816d072ca4e81506bc20f58ec109fbece71e5b0f2b0881f7e125869df15",
+      "log": "b7a09cd4b72c56ade91d1476a4ef111e3766816bb0398ae7a25a4c29693233fb",
+      "seconds": 49.53
+    },
+    "JuncoPage10426.lean": {
+      "sha256": "dc9c50ad30c2122bcbf7a231ecec80364067975f21ba47100562869de12baf21",
+      "words": 28712,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "9f9942e8a39f30f0ff1e23df38a69c5dd0f4bf4f682880c29dec8cd4f00114ba",
+      "log": "7638a6d79604e9e9b164090a722f07d57b842cc2a98cf8f948aa858e37974c45",
+      "seconds": 56.44
+    },
+    "JuncoPage10594.lean": {
+      "sha256": "a93e4985da5983a3ca64e4d7550402b48a59105277b9d41f11c546c2f0a81e9f",
+      "words": 29858,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "798ddf18e92948cb505d234b89022dd2daa7b20c05e9951d70ee4b02aa799525",
+      "log": "5cca68a71f2dcbb6b36c36e06e7eb5c7bd0a091a6fe3fffa1c5abea3f453ff7f",
+      "seconds": 47.3
+    },
+    "JuncoPage10762.lean": {
+      "sha256": "450cd372d0b3a003db15213b0bceea6b00d61750143d2e290b3f502197d0d765",
+      "words": 29213,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "3827f5d91a7d135c85d786a41a1fa3ca95c29b1b7250dd73b2014a3a1125592a",
+      "log": "a351b0302f9d1d423e25fac5f1f5f6cee85d96747e57a9935890a3733674289e",
+      "seconds": 49.76
+    },
+    "JuncoPage10930.lean": {
+      "sha256": "b8d6bfc9cbce10b65b97ff4c09506f3061530c8e815776677549e2a0462310ef",
+      "words": 29357,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "f78d859adebac08d8395e76fca048c7512727cf6d75c6535309fb6538ed8b3e4",
+      "log": "ade7e7076bf3509450dca8f690f93d61fe93c50e0aa25adcf34ea8079cba5231",
+      "seconds": 75.36
+    },
+    "JuncoPage11098.lean": {
+      "sha256": "dcfebf720131505a59c4815748ade4ffcc75764f65f4f2faeb3118731b9db238",
+      "words": 29822,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "f63ba42b715571e61d9014377686e88f4cf854226de29e80aa7920fa3d17a405",
+      "log": "fba899f6e24e3180ddba5cfc99d6a8fd8b0a6f766fa5928eb4ee8f0b2950b763",
+      "seconds": 62.1
+    },
+    "JuncoPage11266.lean": {
+      "sha256": "1fc1da01a1da94bd495f61728caa07e074fda894e628d45b0bb72f6a64f108a7",
+      "words": 28583,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "62ddebaf03bef1f4e931359798bfcceb517fb88107225eecb4dd925879b7081a",
+      "log": "a50dc237ec230784a5f47d3c92c1028ef9cb120ebe1feab0749dc2b5721b7626",
+      "seconds": 54.19
+    },
+    "JuncoPage11434.lean": {
+      "sha256": "cd4364b87522087476be5868c47b1fd7829d882656ffec37136e652089083fd6",
+      "words": 29316,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "cef6f46a34c8e9397553791577f342217c9f1d6e086cc993e997dd46be79264c",
+      "log": "b7b8d3efe67b4bfcef86299829c8ccfea2d755dd1609d4925df3648433c462af",
+      "seconds": 51.79
+    },
+    "JuncoPage11601.lean": {
+      "sha256": "cfcfc3b8b4fb68ad448d67531228de770f0c10cb4fd8dd6c1a1ba3f29a2168b3",
+      "words": 29719,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "9095c1d6250735d1718130e840ef8ed07ffd6eed802b026f89495130d4f21c58",
+      "log": "6c8c5521dd808ef07846afe1dff901de1a3efa6486f721fc636cff17cce6d49e",
+      "seconds": 41.05
+    },
+    "JuncoPage11767.lean": {
+      "sha256": "5ab901c678ef94239112052e0af7800b11b3aa0823305d34d3563e80f89dc44c",
+      "words": 28867,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "1cfbbe2f466221531a4d6514342c4b099721334aac1d9627d2e51fd1a4a921ae",
+      "log": "1098fb684c00aaa535ed974390748d4f03f9bcef9a8111fb77e055d53c03cc78",
+      "seconds": 46.4
+    },
+    "JuncoPage11933.lean": {
+      "sha256": "bccbe73e5610b3951db97d0f39cbc1aa5750137ffb54687ddd98c88156ad6bc9",
+      "words": 29693,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "aa55e27dfa9bf1b6b011877b58f1ea4a40f0ee5a891cf1dc77a7f6936f43efa3",
+      "log": "deb5f7067c8f5dcdbed940aed56f1e2aeb71c3a357005b00cb56fba77e339062",
+      "seconds": 61.79
+    },
+    "JuncoPage12101.lean": {
+      "sha256": "6adb1337783e8070e8e83fa0b1f1da277241dc7026075aa474b160640c885bd9",
+      "words": 28934,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "b500031d664f297110479d98011c8cf3c1c0ef90f7b54505b208d9fbee621596",
+      "log": "457ead91afb7053f71ab11bc04095470b0623e714bbf6134baa5a7e56fdcaeeb",
+      "seconds": 42.33
+    },
+    "JuncoPage12269.lean": {
+      "sha256": "d0f63ffb594a38139a3377a2b7e014886365ea6fc57ff740ed518cccdd568abc",
+      "words": 30653,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "409a2c4ebc7d0aa5b901bf8e35a80445ab106abbe0fd2caa2ebcd4cc0d19220e",
+      "log": "02e409f1e2f0dd89116098ea9ee64955b039d903cc66fcd5e267bb997e3cbac8",
+      "seconds": 48.22
+    },
+    "JuncoPage12437.lean": {
+      "sha256": "92caeab0156f4684b00b310c82f2d38abfa138254208473b15e2be40da505895",
+      "words": 29156,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "7fca986e334eb90867bb9c26a6ed1ce5148596299af1d6fe6df55269034f3d64",
+      "log": "db629e42e935dde1d29f4405a241eddd01dd05c6097cbc2fb3984fd70386a0f6",
+      "seconds": 56.98
+    },
+    "JuncoPage12605.lean": {
+      "sha256": "5ac4fda9c3c40086ac25f59934f2b60a8f9f63805e29bdf06245780f92256afa",
+      "words": 29497,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "3ac715e6c19f0c99dc55486be772c0839cb7fbdc56c09482ead650c4e8acc5a7",
+      "log": "bda4bafdb024d977718358c4bd6140e71e6ec9a5ad6f3065f4efe9c62d5fe958",
+      "seconds": 58.42
+    },
+    "JuncoPage12771.lean": {
+      "sha256": "05bc4d24f70f69d6cfb81dce47ea2f4c57a9cc037d06ca6bf434b6cb794b238c",
+      "words": 29631,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "fcf61b0b2f305fc22fad6a9f03ce6b44e721c9c231cba21c942d2f5aa3cd27bd",
+      "log": "99d911bb9ee0ad3120d2f922638f895bba223a90d6d44cacdff873941557c28e",
+      "seconds": 54.16
+    },
+    "JuncoPage12938.lean": {
+      "sha256": "6f170ebf4e3700b2cf9164c732ed65b4657a9e501b0130945850eece490d61c3",
+      "words": 29285,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "94b5262f03472430322c5be4c0becc04bd22653178b905776870b07de79632a8",
+      "log": "b30bc51d12b47f06d87ecb6f05865615715410e2aed4d0b48a94d10a3e583aaf",
+      "seconds": 52.1
+    },
+    "JuncoPage13106.lean": {
+      "sha256": "e05d964e213fe19ec28ab8d585e7cb8464946697f2647cf0bd2fcdd3bd176ec2",
+      "words": 29450,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "5d4bdfa6785816fe97d1fea90c737911c56fed900abb9b705696d3b94848f141",
+      "log": "075d473e275c4baeddac5541f4e440ae20f2f0a4ee8a972bba1618b1d080e6e5",
+      "seconds": 54.55
+    },
+    "JuncoPage13274.lean": {
+      "sha256": "6ba896ff7f7a55e1a825bc53da3844ed30053f08256e26359b05462de2ac0722",
+      "words": 29342,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "77653c9727e119f9f58cd73337ffbe826d5bb67234a3c46ef2a1609dcc856d31",
+      "log": "fdc56b5e5eb18db7f67636ddca36a31a81d746ad8dc80f0b2bc36dfeb01f1353",
+      "seconds": 52.77
+    },
+    "JuncoPage13442.lean": {
+      "sha256": "3126ef9dd4c1145f917ef00e4cc16c2abc8476166faf1e00f14aefb4d547a095",
+      "words": 29264,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "0a97eb7b43f37f062944468a223435b17e6d5a37798fbe81de6d02d4a42508e9",
+      "log": "6cce1dfca69946545f9706c35cc34d7610b593c6edb4f9a4769420b63ba112bf",
+      "seconds": 51.77
+    },
+    "JuncoPage13610.lean": {
+      "sha256": "f9c3471ebfff79c569fd622c8018a7f0f709aa3cac99aca06d9ce13cd7e4ac9b",
+      "words": 30524,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "7d34e101da2735da8fa771d6dfbaf83d3dfb532d6b570d0e926751a60656a8ef",
+      "log": "737e9c2c9af06e6050730d88647f82fc0caf2c9a7884754f449ceeff9a860b56",
+      "seconds": 47.32
+    },
+    "JuncoPage13778.lean": {
+      "sha256": "dd1502bafa68f46710fa2104967db5499a47c1856fe892325bb40aaa7a9f2467",
+      "words": 28676,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "cd7f0c687b831c11c14c2371032084edf6f088eb7de4703e1b62c3eb8ffea0db",
+      "log": "8b9c800d0e0ff7fa79624d9a5fb050da76425214ca6b591ab85b7bd26f870c49",
+      "seconds": 50.48
+    },
+    "JuncoPage13946.lean": {
+      "sha256": "9846bff44878afb8ec8ee32718ea2b87bbaf47f3fcd9678e43f5fe3f2bd24f21",
+      "words": 30245,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "d65e93950bcd9e755bd0d1771c902fd0fa42f1a0c91a6dc86c59d9929688ff21",
+      "log": "ae411b8a22c2da6e61a449f79844141f05cb104837cefee74294b49c863f44a4",
+      "seconds": 52.56
+    },
+    "JuncoPage14114.lean": {
+      "sha256": "dc758dcee0a339c2326185fbe5dd4e60326b924335b314e1a1efcd969850bc7f",
+      "words": 30245,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "6f77adf4d1bedc3b4822902f9d0f9abaf9d8e3a3570dbdc6a7ea2a6941aa9c0c",
+      "log": "9858e7f0021b2e0ac6dfb3caacc8ecc2fca193eaa71966fc7edcd54b80c81e5a",
+      "seconds": 46.45
+    },
+    "JuncoPage14282.lean": {
+      "sha256": "6cd1a6e4d36b988e305033c236d813e8edd72257f949f403ac75f0a6a40d5f9f",
+      "words": 29006,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "f56a9756c280492c57a0cfac8735d067bb1a268caa87cf4462e33a30136a13a6",
+      "log": "58579c1376c122f34ca7138ab5f5816137cb26d73e3c73b250f38c83b2af418f",
+      "seconds": 48.19
+    },
+    "JuncoPage14450.lean": {
+      "sha256": "296e46d7dfc20b978778e1d2ffafee6a8d99e0ee7091b5172ffd57f322d79700",
+      "words": 29156,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "c713a2e0a4b2f58a978c14302d7feabc466b8a6199ff70d7d846db3573431747",
+      "log": "b909e57f52fc22b35cf4cd2354fab4f9003672d540dcec8eb15fe74fed13bac4",
+      "seconds": 60.8
+    },
+    "JuncoPage14618.lean": {
+      "sha256": "7d116c92fb75bcf7bf3e6e8928bedc449380d63677182f915af98db0e2be60db",
+      "words": 28805,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "5869d3fe5c22c516147edcb49b917c4dfff181941320f460b4736ea6d410ab41",
+      "log": "cf9029c4d22dc19162e4e22de59646c1eed5d1c7d3023de85962e0216adac190",
+      "seconds": 71.19
+    },
+    "JuncoPage14786.lean": {
+      "sha256": "2f096f89506bbca877006f994e672b4e2c6d20d1dda9579e3a9b4547c50eafa1",
+      "words": 29765,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "3a1971dbc44e01d327b2b725836b10f7eb4dfa1bbfe50ead4d244604328d7968",
+      "log": "5694de0ea93e8cb0240e6963c397cb7d79427fdb2c41a613702cdcf570e22eeb",
+      "seconds": 59.67
+    },
+    "JuncoPage14954.lean": {
+      "sha256": "9e25d78e4c9bed37b6b7192c1556d5419e3ab777e8e2e21c1b32576a1b3911a2",
+      "words": 29378,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "da3a52ddfc2693f9cc5b29d34850257888b3c2808e933800b86956fc06e5a9d0",
+      "log": "f3454c712db752bf5752dded6936c1c94a31b0aeb2ba4de6fe7ffa4e454e57a4",
+      "seconds": 63.28
+    },
+    "JuncoPage15122.lean": {
+      "sha256": "5f52ec300d94b2fb05d7498b311d7439c6271914c81f285f5e5f52c3299d909f",
+      "words": 30209,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "eb5e3bc1357d436be8cdb99cd9645ae1930874363df07f30c6c6685b1b7a6f97",
+      "log": "1c78026b61d7bdbc7b6f429e69b593af478c483e9c014943acdf3f7dbfd4eb11",
+      "seconds": 60.55
+    },
+    "JuncoPage15290.lean": {
+      "sha256": "f2b85e2366be539e6480abde0c00093a4ba275c495622a12a378c4ac23fec530",
+      "words": 29894,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "dc4329d53b30113839240d9d5e33ddaa56362a2f4659fa6e1a575921afd68fa8",
+      "log": "7b7200a5d7832e88c696bd9dfd7a1b41a4f19afd3097495f5a3847d982b8a788",
+      "seconds": 52.89
+    },
+    "JuncoPage15458.lean": {
+      "sha256": "ee45ddd7de5cc26d13505e4d812bde63c8911094cbc49039887f31e877910f57",
+      "words": 29063,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "e6e8dadbd9c3e92c3d63d149c28292afc8278643e3239ec8d674d99a05027b87",
+      "log": "18064c41c761a82cd2c54588702a8a5ae467fb43c495370b43e83bb6f4656e60",
+      "seconds": 66.33
+    },
+    "JuncoPage15626.lean": {
+      "sha256": "62910da64120d7e0c55f1e738613294a5e935ce126a81d842c3aa119bd6f4038",
+      "words": 29641,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "13ba244f5427b618559c4cf012a5c7b5855b1cef71373a00ae4ef04b40d234ab",
+      "log": "3f96231a4fc96a4a13aa88515802aee3aead420c138560aae2a505bfd3ca55ba",
+      "seconds": 55.92
+    },
+    "JuncoPage15795.lean": {
+      "sha256": "5054d3dfe8b57c84eee8975d5a511fd06dceb49e0dd9ef8bce847c3230b8e8fc",
+      "words": 29208,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "0d7bda5c3a612c762606f415bba1975817bdfa2c216baf2e4e9019dc266b5ce8",
+      "log": "6c50a12c878afa11a1288f27f4119f289f18c9dbcf4d8d3cc252bfc447034949",
+      "seconds": 44.93
+    },
+    "JuncoPage15962.lean": {
+      "sha256": "a41b3cb3494add2e83dab6fe565efd56313a91a232aa01e3772d840e3774bca9",
+      "words": 29006,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "abc33056494f24d5cbae5a49742aaf1e9288c45bcecda53d7859b564b8a808bc",
+      "log": "ed3ab3e9806271b6fd761ff9339886fa3338b546e81ca4e242c42e481ec8a96d",
+      "seconds": 36.01
+    },
+    "JuncoPage16130.lean": {
+      "sha256": "3f1dbb5de603f0c605d0701dd7baaed7d515a7b080fcee6b3d0f2da77cef7d2c",
+      "words": 30173,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "f0c4ebf9ef57a14d5afde1855d20d41ec3619daf899809756d96062c1bfe9a97",
+      "log": "73fd8cdbf6e96fb8a5574f54a2a00d9ef0e1a9ca1e69123c0fbb184574e2e161",
+      "seconds": 37.71
+    },
+    "JuncoPage16298.lean": {
+      "sha256": "83049f0e327a72509ee504c2e1fa92991a482df0cced39895c37f4a2f8fc95c4",
+      "words": 28454,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "d2e1ec2c4622b0c688dcf8c6a5228b50472da98bf4838501b5e0513285ac7693",
+      "log": "2c38f1b245dd5976f09382356ba9b33f4b0997a3adede3963d73ba41bf57f307",
+      "seconds": 44.66
+    },
+    "JuncoPage16466.lean": {
+      "sha256": "26ee081a946c9f833c6b85a18fb96949455c64198b92e726e7a29f5a0982c8a9",
+      "words": 29672,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "179fd946b171ffea3d94e235a01a5e386f09535a5f9d07d9db7e73ee744ec911",
+      "log": "28a9b4e43b0f71c0b4c9db199ec9fcda5bb6a5ff56944dfb856564de02f68a41",
+      "seconds": 45.86
+    },
+    "JuncoPage16634.lean": {
+      "sha256": "450359e06144ad92baa8f56a5c71406f460615e1b6301c38dd13839c1e58bdcf",
+      "words": 30116,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "4ebe4fba2d962722e5891d216d83d216516c8ba07a254f07e0532c945b6fd978",
+      "log": "4e951f85ca312a3ebf6d2e04c76f70bc7a15d9f7538db65b1e9704dc849e06ac",
+      "seconds": 51.01
+    },
+    "JuncoPage16802.lean": {
+      "sha256": "cd7dd1a498fa6975db9d6163009d05a56d09e77e5905258a5be4e9f2a7f690a2",
+      "words": 28970,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "463513e5fa121f89f7aa0971530b541b5a02693ce4a9bef224d2bca0b839632f",
+      "log": "3d2ec8f937669f2297a3c5fe786e788e6ff3fc5997e96ce0c6d04af045cf8606",
+      "seconds": 60.24
+    },
+    "JuncoPage16970.lean": {
+      "sha256": "3bddd303a1489a23daa761153452339f74457a708ad69256ee2429e59dc3ae00",
+      "words": 29600,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "06917d59860c861f2520e4725a80e41d74fe6890beca868ee210c57ff4830b22",
+      "log": "edaba50928f511c8824ebdb5d0a5b24b02e67c0c1a6423ec555d775379e45d95",
+      "seconds": 51.85
+    },
+    "JuncoPage17138.lean": {
+      "sha256": "2ac3efaa38a0f19807f2c32cffac895df866b1218a6d3c7500ca8e1ecd81b076",
+      "words": 29027,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "5ef8e73aee4aaa2a1445899af748bbc400d6a02d014c931e88d54227cbbd54d9",
+      "log": "25d9e6e37469caac84833386f0551723385d4c23af13f7b997b36e76510f3501",
+      "seconds": 49.42
+    },
+    "JuncoPage17306.lean": {
+      "sha256": "c373aab238526fa1b1f761f741260f15c30782d9c779aa89f951d02b165add43",
+      "words": 30570,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "312716f376d923b2c5dff2f88d086f15ec9b8d46dd17a4c7ccaaa4bc0e179741",
+      "log": "8139db222e1da8b4c13b960ac84fcbdad6e991304d513cab0477aaa1e6464f53",
+      "seconds": 40.35
+    },
+    "JuncoPage17476.lean": {
+      "sha256": "480f9242e500a5ef76b1270fd63c84fd9c4f1750c0c0e15da299a24f829914b4",
+      "words": 29017,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "d810f1f9a7533eb2dfc16ffc9cbfdec57a6e1dc38c1a7b8cb1f4545f394415a5",
+      "log": "118d2109bfe2685c71f51c8f7016dd1b6941d3c5c3fcdffd9b08907a766b6ce0",
+      "seconds": 37.24
+    },
+    "JuncoPage17642.lean": {
+      "sha256": "23c121057cc78991ce37a0699b875a2197cc039fe95d70ad231508fbf9eabf6d",
+      "words": 29729,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "ceed4e18d5e07a9b9cbe109787d5e1de45dcfcb358d3e71c1208c9d010ff8a85",
+      "log": "adaa424e10043d281ef32d68e6145b6dfd82fd05e140a80abf00cf554c6e0ecb",
+      "seconds": 40.85
+    },
+    "JuncoPage17810.lean": {
+      "sha256": "13d39d4620db0d2e0fdbd4e54d677dc896eda949b840ce63ed1645af1f5ad846",
+      "words": 29765,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "61923089285e928d7f9b0538e7ffbde0dc49dc3b419e27d913c1e0aa47bf6cf6",
+      "log": "6e2e987a71830a80976310604d4603edcdd4f03a469f7b685510c2987dcd3818",
+      "seconds": 40.58
+    },
+    "JuncoPage17978.lean": {
+      "sha256": "310d1de1336eaf178f0d8c7e87bb829afd0b7e0ca5a8af37e998e3f8fa52fb3c",
+      "words": 29285,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "64a95dbd254a1d7fa0251d280c63f0279765b4594fb9041df277c898b7e8c3ae",
+      "log": "44c86055b504d0d9328674102e1e6c9c2f54f0f5ed926b2d4004777d952f3528",
+      "seconds": 48.43
+    },
+    "JuncoPage18146.lean": {
+      "sha256": "7bb436ec140e5f771f7036f5b6cca7abad74bd54a24e0ba3f5e650e77fcdb3f4",
+      "words": 29460,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "d181cb7701bb630a9fcf3ffd0d6d8eab55b9e5fc54462e1533d1006db542407a",
+      "log": "8f73638d37b48a4a25ba6d14730e33f2afb7c90392e2dd72f2c65ccf77c0b75c",
+      "seconds": 37.38
+    },
+    "JuncoPage18316.lean": {
+      "sha256": "9abc912f7bf735a08993988f98f75376ce375ebdb483f01c2d204203007db3d3",
+      "words": 28945,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "54a794d6f4b7d5ff8d9a76c41e4b0bbf7e89160ee34439d0356fd552e1249554",
+      "log": "d5a3b67168670063cb079d4f3b9d4660082771e2efb11b9195ae3dae966f7802",
+      "seconds": 38.59
+    },
+    "JuncoPage18482.lean": {
+      "sha256": "06902160280b8975c634337ecbee7aaaa583bb9866bf4a1a8c106e8fdb57b619",
+      "words": 29135,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "5f57efe976b8c374fe44ccd36b1f84ba04fafaaeb586c68d11adaacaf92d9468",
+      "log": "fdd4d41c5af4382d8dbb95995e5ceb0e22b4c6fb56740cf42a2806dedb61a12c",
+      "seconds": 47.38
+    },
+    "JuncoPage18650.lean": {
+      "sha256": "bf90887b7de54ba6bfbc79aa34fcb07716233d7de80d51819a676479f6543803",
+      "words": 30534,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "95d9ea9bf65679eddf63cb8fbe7ee118dcd15c2ae3eaa0574f11ed7b672e8eee",
+      "log": "d9827fe60e969a198c4ea8246d12cf0cc54063395a27a9470881fdd034ac5ecc",
+      "seconds": 46.7
+    },
+    "JuncoPage18820.lean": {
+      "sha256": "7f251af4f2e3b6b86faef747d32a4dc0313c60f4aa5e2bff15bb7e65c4b53208",
+      "words": 28537,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "965f6961c1ca09cec5933d1c02c284a40090d70e9ffbba14946e80747e953e58",
+      "log": "53ea92b9b69b79a581d59a8f0ea806a9f83a1985343fde0fc0d59463ac88ec38",
+      "seconds": 39.37
+    },
+    "JuncoPage18986.lean": {
+      "sha256": "372aa4098ae9a1bd8903d57326d9ba074a36157cb17356fe3712509722d97bd1",
+      "words": 30740,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "b9a6a7541f11af76a8f6f12ffddc78ea7af8d87e97c0ded3f867f311bfc22db8",
+      "log": "21f376818365e247437927d466de468b8308613d4e8abb542134af1d8991190a",
+      "seconds": 40.49
+    },
+    "JuncoPage19157.lean": {
+      "sha256": "3f254e712b3e70c2b181f9c05405550f90499b7b54de4218a0fe33fa14ef6802",
+      "words": 30121,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "10accf829643edaf170cb9df9f6f7f321dfeffd0473ad997a216b6dd406a4fec",
+      "log": "c14cf9887238e3c077348e3e48bd3012a1c524fe08e0642efe0905eba16dab1e",
+      "seconds": 40.11
+    },
+    "JuncoPage19326.lean": {
+      "sha256": "d7c123656fd640abde937490b433765a491e88f761767ca9738afba4bac79dcb",
+      "words": 28743,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "76a0ee3121d1d1c5e8f6ef975fb670edece67d0e1486d3c3b57be1f0b693d3d5",
+      "log": "5ea9e5af2b9084b79e6746d902746cacecd50e3d05d5377a0b714d0b542ea7cf",
+      "seconds": 40.3
+    },
+    "JuncoPage19493.lean": {
+      "sha256": "be410036ec67ab43e470c35ac27086ffc0be010b76aef91614455007bf8c785a",
+      "words": 29295,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "23adc5940bb7b8b23d349e8a1b4c936dc2a89cd811efb33a98921bd95408d69a",
+      "log": "c85b94a1385e622e4aefea594e79b2c36eab57fecd75c038f21b9e6de7aa4d04",
+      "seconds": 36.91
+    },
+    "JuncoPage19663.lean": {
+      "sha256": "76f189afd2a1bea9c57936dd74e2bbeac2f5f81548f466bbbb2cd44b03fca20e",
+      "words": 29073,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "eaf9bb35b9ec35358a0185b2656781785e8b68d2e3b80eaa2ba7f17a8d8b056f",
+      "log": "d8440e630ae8bdec1f16987b2aff3b02fe6c365d5c96f70d86a51eacc1c14668",
+      "seconds": 36.39
+    },
+    "JuncoPage19833.lean": {
+      "sha256": "2d2c62d469cb0eaa064b49cf94545e1b474a7f226b53dd0f8c27a3edbf950605",
+      "words": 30121,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "7380e2ff56726b64e5a43071b9b9eb1db60177c0e6a9ca896e641094a5a1bf66",
+      "log": "22ab18df6bae28093e37becf1f29043ebc5d2bb1c0718477cdc948e83aaffcd2",
+      "seconds": 36.63
+    },
+    "JuncoPage20002.lean": {
+      "sha256": "4f34937d342f7b5cccd091dbcd4433705c716280af2f02aa671cb3ea265aca90",
+      "words": 29471,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "f48b389e830faebceb348a82d2eff3819f1b9a2b1b74ed3d5ac9e3339874325b",
+      "log": "c68250a52b88522126e264c12a7dedcc958be16fca276d012306db81782b4417",
+      "seconds": 37.62
+    },
+    "JuncoPage20170.lean": {
+      "sha256": "3e4bf565f90791d6ef51d9734b90ff0f953423443ee7636a48b41ab581400632",
+      "words": 30167,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "14f105d186b892de71d8eee8fcc0c1c1a2d0b5a659eacda661aff524f06eaaae",
+      "log": "27353a60ee8ad28f5037cbd599ba3fef8d8b246c2c70eef41de74babc5efa276",
+      "seconds": 35.88
+    },
+    "JuncoPage20341.lean": {
+      "sha256": "56fb471607900b50622c04adfb700c70948d41be6c1a2c18fc5a96c8267c6f84",
+      "words": 30338,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "848c4c26412d786816036100df5a1deb4d4408ea307e2a96f348ecbb215c88a3",
+      "log": "dd9a48957bd9fc6b911feff6575f721bf9cd3a964dd9b95f6112bba65ab2a1ad",
+      "seconds": 36.23
+    },
+    "JuncoPage20509.lean": {
+      "sha256": "b831a29ba0d3e6546427608067b41e04257a2e67273524bc9643ef3a1d8a1d29",
+      "words": 29336,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "d369d409ebfa7a13d2d869b70d84538fac923c600c926fe328543f72edc6b38c",
+      "log": "79aea44a4d909489b5755036be161c7431e5e5e98cd5929b2af0d783e49b60f3",
+      "seconds": 43.63
+    },
+    "JuncoPage20680.lean": {
+      "sha256": "588c600b2d948ee012e52ccbc77e89dd3e40e09fe8a8f562b6d4192a673a6ddf",
+      "words": 29641,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "a04862d982c47f5dd2235ac8f253fefb3a801d903b21c04c0df137c32a79b4b0",
+      "log": "67604166dc9488be77e7b6a1d63c6a9b19fa14cc7757a9de870c27763b48ef22",
+      "seconds": 43.4
+    },
+    "JuncoPage20849.lean": {
+      "sha256": "69421971471ba2e07cd20e2a50763f3757bfbd27e4a91d2f81a7e72406c025ac",
+      "words": 29342,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "b0382f951d76ee8361d3177b4ebf0ec496f7274dd28f54d862610130a1e52141",
+      "log": "4316cef02881568e042b289f0974c86ca14216d9143e614b5d13512229bd10eb",
+      "seconds": 38.78
+    },
+    "JuncoPage21017.lean": {
+      "sha256": "9cd63e1553042a95be4b2e18cd90acf0635768059f79efbea48a917e7b80f561",
+      "words": 29630,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "88e5527999344f2e96e977371c04eddfe7d681900c4b0da00ed58e27ff072aa1",
+      "log": "1a605d585e0551b134cd56dab168cc21c12680047ecd39209da958620392b712",
+      "seconds": 40.62
+    },
+    "JuncoPage21188.lean": {
+      "sha256": "e522eb8f40c1cfda3ccab47b81d4cd2e4664de7bf671e98b98c4964391d661f0",
+      "words": 30575,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "219934b159e07df648d671af2dfe079a8f4d6925f85548036abc1eab97963e1c",
+      "log": "22436b30b096d3499c4f8a7e7aa0014051b2103bfc6f412943c353e6ea5b1958",
+      "seconds": 41.55
+    },
+    "JuncoPage21359.lean": {
+      "sha256": "daf9d394d39b4489c2ac933c74e5f4730499db9c3ba84342e30c5be0ae9d19ed",
+      "words": 29295,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "c540e84277d70669cb4db7031080b59e78636f0f57953de1b46ed86851069058",
+      "log": "1471ffdb6535010ddc8e11669ec32452fa4b727c04bb4104d2d7f1590a5de466",
+      "seconds": 46.46
+    },
+    "JuncoPage21529.lean": {
+      "sha256": "0d6feb9944688af0be71ee47058c3bca2a0fff680ed1dc7e31b6381a4e1ac179",
+      "words": 29899,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "eb229c8eae2ba947d2578b321a689191095a12ababead8933bfd24cf17d7fa27",
+      "log": "fbe9f7b6bdbfd1415be53a4b3b604da2f538708290207cba242e7bafdcb66876",
+      "seconds": 53.16
+    },
+    "JuncoPage21698.lean": {
+      "sha256": "5f1c96957c431d6408e3063428c6fa1705faf692c8bedaf03c788646b4e31901",
+      "words": 29584,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "0e2fe9cd5a0408cffc684d0781d763a0a1558c55999afff59866e302dd2e6f88",
+      "log": "c9a8ef60f5d753813561ac1a7d16dfb96a7cf56e83fa5f6aaa33ffd885b90147",
+      "seconds": 56.53
+    },
+    "JuncoPage21867.lean": {
+      "sha256": "8faaab86680542e4016ce975198659c9a792f97e5d663e0f8be6bf3ba6318dff",
+      "words": 29682,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "595ef31d9a469c33cdeb389b503d3b8fc932f8fa2786b93a2ceb484c19963d93",
+      "log": "eaf3f6503bd9f95008800eb626ea38b97610dd08ffb3769301c6c6460cf8c306",
+      "seconds": 58.76
+    },
+    "JuncoPage22037.lean": {
+      "sha256": "2aed7ab6013faa96ea924168c49d23a78d217a3d7fefff77ddad9bca658fb66d",
+      "words": 29878,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "5485fb741b2d66dadbfcd5043758f88b1e7ec405a9586d8fef317f4042267b69",
+      "log": "c41fcc021df28310eb9b19084585286168131f6b6b63098a7ff18f656fb31a70",
+      "seconds": 51.98
+    },
+    "JuncoPage22209.lean": {
+      "sha256": "04ea353a46ebb4fcd13adfd06837f88b294351826bcfc0c0e3cadf76cfa1ef14",
+      "words": 29775,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "ad4f0bf8bdc2732cd65617878335d6c42c58d517007559b4666b9bd108c6850c",
+      "log": "30c217adfce23f5b95736f0a93682aefcb33dbfda2916e176d73d791b1022a15",
+      "seconds": 43.18
+    },
+    "JuncoPage22379.lean": {
+      "sha256": "d2fd53e1cac0c7b3b36007ee5968e8f09e9e9705710e992499b03c183f1e5c29",
+      "words": 30797,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "8f3383af0506662443b91a121389940b558de0e2d6bf341a9d5fae9388e12a7a",
+      "log": "7a8230ae9c1e9277cecd298b80f1008572cfcca682c33981661e9f82e7eef466",
+      "seconds": 42.3
+    },
+    "JuncoPage22550.lean": {
+      "sha256": "db56d01a4da015d6605d08dc5669298568d071aaa43af5a15ca754c52a6cfed3",
+      "words": 29873,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "63186860aa26c6dc25c20705ace4e0d32a17806a0666195266cb42247834c982",
+      "log": "0df9c25c7ccf9aca1d675b472a5a00a91c897f4073ba06bd07fb0824cd5fc3bc",
+      "seconds": 43.59
+    },
+    "JuncoPage22721.lean": {
+      "sha256": "1b2aacc12d588c360795a6903ec158a365566986294ec15936725e3736b6eebe",
+      "words": 29950,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "43399d03c38eacd2676447c9e3680bec1303ad3bf1f68ce93d2b2581b55c4b22",
+      "log": "e145d777ff294980c968ec098f59df73f4ce6c423d5405c107cdc497f30d8c1a",
+      "seconds": 43.71
+    },
+    "JuncoPage22893.lean": {
+      "sha256": "1e40ef3b552739f2dac4d1f05cfe6fad67206a5db7c9d68085a8c96576a7d598",
+      "words": 31096,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "745eb749abafa45ff9b2df16b25f08193353d0ddfbe6db9726ad1d64ab08b26e",
+      "log": "39bb4b0baf7ac89d7d505191adaee9f5a5841a68a590733ccad627a1cf1f5d36",
+      "seconds": 49.4
+    },
+    "JuncoPage23065.lean": {
+      "sha256": "c37b3cbf9a3fe5e0eaa7ce8d5309f108f27633462abd10606c85839a303469c2",
+      "words": 29599,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "08f347524f082aca16a8b7c812aaa0fe299b5b67727d368971b64d2dee841eee",
+      "log": "366e1aa0c4dfc5ad047113069e17e3b2aede5646d45efd6640d6d8492773eb8a",
+      "seconds": 46.35
+    },
+    "JuncoPage23237.lean": {
+      "sha256": "68cc506bf2d4b6195e78d5cbcbb87ef628e8dfb097f6f05acb2b7b6e60384672",
+      "words": 30048,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "28e2fe49df36fcb4207aca41c65f54e6f8e9c85047801065be9a2727bb2bb182",
+      "log": "49cee7a40b6d0938c6085370e8e76b80e3f217c2954c46dbeca293944972f751",
+      "seconds": 44.27
+    },
+    "JuncoPage23410.lean": {
+      "sha256": "d02828f5007a7c303392c0482ed0cbb6a5bdec3cf206c88bd97f0f1db370210f",
+      "words": 29785,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "d6e47675bb8dcc5a34afe9e53f73518919798772db546b62c96b8f6acdd836bf",
+      "log": "1bb0a6fb3eee6b6b7701488b0fbd00c0e7c63cbbfe1694734f19571da3caad58",
+      "seconds": 44.54
+    },
+    "JuncoPage23582.lean": {
+      "sha256": "ab3a26e5c5f14d33ee255129f20fca6fa813c4f87124649fa4d442036dcf1ebc",
+      "words": 30301,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "438e3c12727349d93c0c92a7b54edc8579a4185d74678b37f6aa64b04c8a4cbb",
+      "log": "34ae619c735957be121a827538ce2bfaff777b3595cc33be7b975056b2981e18",
+      "seconds": 43.41
+    },
+    "JuncoPage23754.lean": {
+      "sha256": "d5e143ab5ec37c746a34c9b2a52dd2e59a403bcb2f1a6b078a224a217d3ca717",
+      "words": 31380,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "00f22fba97d06ec639fde6d6197d4989d6124fc12e52fde835dcc90a9d9f0e6f",
+      "log": "41f4c46d7271e4ecfce1209871067db2f6b36fdfb5c47270996abc5c2bea4089",
+      "seconds": 41.61
+    },
+    "JuncoPage23927.lean": {
+      "sha256": "639bc8dc2d8e494b08d18f5f48842bf7971c9ea4b52251cf92d94565c7bf0542",
+      "words": 29429,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "ff23ae306708fc56c579c511dd3e04282d5c4cb55d1ce35e1687e25e33f3fb75",
+      "log": "6da8e86c1eb0b281a5fcbcbd6aa6055babcd7598e0ec445622bd39a011c7318b",
+      "seconds": 56.32
+    },
+    "JuncoPage24098.lean": {
+      "sha256": "9889cccdeae244553b4661ccc3f58698b19e6a3db8c1506983cb55f420398448",
+      "words": 30647,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "e718a3a02665f6ca35c1c5fc91e2f61085e562c607ea23eb669219ab7d26b38c",
+      "log": "768066ac50dded5ccf4eee8109c704e1d78105c8bc21a8a9ff44447d6bcc331f",
+      "seconds": 52.17
+    },
+    "JuncoPage24269.lean": {
+      "sha256": "b3fb5a6e2716e7a43a907f8530bced97b714b34065c277c76b143838fff89605",
+      "words": 29506,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "3d0cde40e9fa58f49124393b0a73b73d4b5dc509477318bcea8cc619924363e1",
+      "log": "4adc9cd983c3b7600b3186b7fd089cb8bde7bce94ab81be43d48b55a4a347b74",
+      "seconds": 41.34
+    },
+    "JuncoPage24441.lean": {
+      "sha256": "5779c9bad649f0aecf0254f0cdcc806321d63d9459c0a77a9b79c38fbee2f6fd",
+      "words": 30265,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "4a6545d75ecd7c8349a354a72b0740f0f700f248febb953e0b2dddb9318b2e07",
+      "log": "341b048d46eb82396c3a4084e7d657ed96be52be27aa19a93a04e26c4b27ddb5",
+      "seconds": 45.5
+    },
+    "JuncoPage24613.lean": {
+      "sha256": "a0d32fbf95a9278182b0f53f76588a2537b7605932ff5ac989f6198ef6ce8819",
+      "words": 29924,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "c3ccaa77a88d88a96268c281ae04080320f19de41a1f755049d630277c8623d1",
+      "log": "d79c02f6c0968a64d7d70970f6dccfed74f52850d9cb10f8b42ed6fdfba7f014",
+      "seconds": 50.59
+    },
+    "JuncoPage24787.lean": {
+      "sha256": "5671edf82f183ee1c6c374d5e522cd6fffccc8b3098f9417fc67a0ec9320a98d",
+      "words": 29743,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "2a7b2faae866da3bff043dbeb92c67d838b3cb92e976c68acb6a594dc7f6b7a6",
+      "log": "bd6a4ab09773fa2c0aba0da070d7ea2406d916d52f3e80bf311ae9978a3954a5",
+      "seconds": 50.76
+    },
+    "JuncoPage24962.lean": {
+      "sha256": "ecda73fe7e9f6bedc215915021a1e321a3704ad5dea9b25d533f872186f8b9aa",
+      "words": 30446,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "7035e16f10c814495ae9b7791d25b647c9b23491d772a9173669c7ff79b8160a",
+      "log": "46020b9eec4124d781fb5b236967f6cea44fc577c3633969edde412b9c53c71b",
+      "seconds": 84.6
+    },
+    "JuncoPage25133.lean": {
+      "sha256": "c68f3c1131c5f2757803344ae905cd8d60f4771759587a04f81352c3a1d176da",
+      "words": 29888,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "2a40bd28e2c38c40a715aa59b0fc13c9de9c1562048b631da8877fae9efa32d5",
+      "log": "2b93cdbb03043318bf506ffd3a12d58a83f3dfe400bc40da88e91e28188e542b",
+      "seconds": 59.33
+    },
+    "JuncoPage25307.lean": {
+      "sha256": "85df4b92a267378f2c304aea777bc3b85f89bc74e54ed06f807c1fcd0508c3b8",
+      "words": 31018,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "598a6c1a9df8d86818c6c47f6083dfa53e2e8e956892e7208355e4b94ee47588",
+      "log": "534402bde2f18410df050169a8793fd8549a56461889ed6bd40f8b18d935ff9d",
+      "seconds": 43.86
+    },
+    "JuncoPage25482.lean": {
+      "sha256": "013b6ed8d53677b90c8ed2088241f8754b11f0d68e10ff55f1b3ca6efd4ac176",
+      "words": 30760,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "3c4a986f52a6912f633c22ad7877d1367bdaab3369c0cf8e9de7e9f491c41990",
+      "log": "8b04de1aefd5cb1acee532dea4fb95f4289c444e1f5b1279c5b6debb56eb88b5",
+      "seconds": 62.25
+    },
+    "JuncoPage25657.lean": {
+      "sha256": "c5520c9f05dda6bce75e738c013fe45f9711acba7105571873685b77e4975bdd",
+      "words": 29434,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "9e2944659b0b9b0d87cd8585d3012a7e960973c32af7df4441b8776ea983304e",
+      "log": "ffcb8f5b984c2f132d0c6c088fa488d9983d04774855160e603467648135f320",
+      "seconds": 49.17
+    },
+    "JuncoPage25829.lean": {
+      "sha256": "97632a8b2aae4ab490fd1b8af1a9e98026f1fb63550191ea168d0c04e5539d5d",
+      "words": 30285,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "d06994209ff4677f2caf2892ae4d692c90b430b3ac4342995a451a259ec6ba2e",
+      "log": "dd5b0cab8ae3903730eed7efce1de9b2784f5db5fb068579ff567dbc9c1f5cc9",
+      "seconds": 42.63
+    },
+    "JuncoPage26005.lean": {
+      "sha256": "41d0d734fc4877714b6ecfaf89a90ee01a01cfd653c0aac7d4a88a9e1d406653",
+      "words": 28907,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "ce36899634efd7e6e8af7fe17a2b1fb05d6619cd2c38b03104be770733826e8c",
+      "log": "cafe89921b430a998459a5ad6a0e7b49e21848480eb481f5e227780aab037f86",
+      "seconds": 37.86
+    },
+    "JuncoPage26179.lean": {
+      "sha256": "943b96801d8b9897013965fdb9266011f2f35817a4b8e63db6146e5e7799821a",
+      "words": 31369,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "576c879d6f83a2c04de5ebe08a7febafc5055cddf7f7784f195d4b2aaf1e2508",
+      "log": "17e4d695c4d5eac676bdf246ed54d450a98d74cb3e28aae2f5f3b95401764e7f",
+      "seconds": 37.42
+    },
+    "JuncoPage26354.lean": {
+      "sha256": "662e6e80dcd515dda2993e6595a42e865eeb2d57b8f23ec17134895a239b073b",
+      "words": 30156,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "d372ad1f63ea926c3c3fba89d7cf5b03f72468c06aae1845b82d596e0b7fe827",
+      "log": "f090d9b8182c5fd5ecc2e23f7d95eef4ead24d43040a472cbe5b4319de64906f",
+      "seconds": 37.61
+    },
+    "JuncoPage26530.lean": {
+      "sha256": "e1a73e4eed501d809d66b37d43e3aaf57ef18d92280b481fe9c2318b5be56295",
+      "words": 30094,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "986257365e0c404c36a385f0b4bf77907304e26d1fe5f42df837d5b2f4ed3fe0",
+      "log": "2b183c482f210bf53bff79fdaa2c17a34a02149a884905c96910307eb6436165",
+      "seconds": 36.95
+    },
+    "JuncoPage26705.lean": {
+      "sha256": "700c86b5c49f5562ff9f9c56855086b5a106f0b005ae2d0187949b089eb194ba",
+      "words": 31064,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "93f3b5ee42b830a8e556d12b5841eff3cc4c997ea4ecda1f87b14c74ecba237c",
+      "log": "4706bb21c2e1822183ef3033b45e2183bd8c2e92156de425d9fca3dc8c3b3911",
+      "seconds": 37.11
+    },
+    "JuncoPage26882.lean": {
+      "sha256": "091ea9c314eb65ecdb5761b5a0324fbadc2cefba67950e18148fefb451cdf899",
+      "words": 29335,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "cae700b7454fbb82f35487fe73a16edf13acc3c13516b953cba919c1e1619fd5",
+      "log": "dbf87652a95c4dc720658f0dbc5bca88f56e87fa142baab47d99d44b52817a4a",
+      "seconds": 35.73
+    },
+    "JuncoPage27057.lean": {
+      "sha256": "4e45151f0e691f05cb23a7a3427fcdb04a37acb3955220877fcea79cdb81ba6b",
+      "words": 30636,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "b5958487ebd2eab884f09d57d5dd60fd313f1a502eb3ca30519e2fab33ecea89",
+      "log": "a8c231e948e81859d73c2eccc6965830333828d911582be70b4a07b3bf38e008",
+      "seconds": 35.71
+    },
+    "JuncoPage27233.lean": {
+      "sha256": "902f3fedd3d5ba97ebebd21e64eadc08a9776b4871cd697eea7061d643d8bd56",
+      "words": 29975,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "1c7eef3b4ab44bbc7cc9408a5f76d5e48f1790603f076c6d883d18961dd3fcc7",
+      "log": "bbe8ab0dbe2af41e1482d0ee9fb965874956051e6875ec5f152cc671ec574e80",
+      "seconds": 37.15
+    },
+    "JuncoPage27410.lean": {
+      "sha256": "183c1ab79833b6a872fd57b9089a14c87da5b28000fa8e431b947708e728179d",
+      "words": 31296,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "005addbe290c0eb5282380092e4721889a6811f75c14e901315cf90414313c9c",
+      "log": "9f4d5017e9af2fdff5f1bb66c9ff6ec99e45dcd63943da000202c7b9d82f364b",
+      "seconds": 38.14
+    },
+    "JuncoPage27589.lean": {
+      "sha256": "a4f777dbd41d80559265f7b3d8f52da92f8b942fa08713d9aa3cf7a84f9fe353",
+      "words": 30058,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "abe6f09e0a31f93f3e3a3577003ad22731268ad47c7f74c22f151e9129e9fcc4",
+      "log": "793076868c97a699a5981ac99fe1e757413f66281cc1140b9f042e611e2d2723",
+      "seconds": 37.61
+    },
+    "JuncoPage27764.lean": {
+      "sha256": "9cc9bf79094f4132a69d32b86578ecbeb3e59d7daebbf6a534087c6a2b88b5fd",
+      "words": 30491,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "c2ad55499680ad194284bfaf0696e8069acef8a96042bb498e19c01b5c9329e3",
+      "log": "502abed88473d87e7dc073e11f56f6563447b48c6c0ee84ed2af453526c486fe",
+      "seconds": 37.21
+    },
+    "JuncoPage27941.lean": {
+      "sha256": "d8ad726521a8b8108258138982ad0132a4532ab32526baea86cf310e6ea0183f",
+      "words": 30894,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "1096008b542a1972a53f528716107ee9737bdee34a443bae3dcdeebf24e51063",
+      "log": "08e92b5631d8086a411625a7320db7d9263829b38f6c79bd1897357d8f26520c",
+      "seconds": 36.36
+    },
+    "JuncoPage28117.lean": {
+      "sha256": "d24e9c80a9f8bade0081e61164fac1638808e95852770008d4cda450a3c9de12",
+      "words": 29840,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "2aba4a655a3cb0c52b9233a2e873222705cdb5b19c86d19f4c47564bc9d84620",
+      "log": "45f176f17116d1c8728bd313670230c3a2befe05a968341868edc2ec0f278613",
+      "seconds": 34.89
+    },
+    "JuncoPage28297.lean": {
+      "sha256": "47b2ee3d287984c830f85d4721027413369de954eac6c178fc8be8ed55b27874",
+      "words": 29743,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "51596b70bb14e562e6bcea429f5d4eb4064923ad6303148c62743303ba8560d4",
+      "log": "0fbaabd56396e178e5fa1734c5fc9037c4da8c65be6bb5316102d81b73766049",
+      "seconds": 36.12
+    },
+    "JuncoPage28472.lean": {
+      "sha256": "45b035d6526ae37e6fd856a9603714fe7bd97088e87e6806619809c85fe7eb9d",
+      "words": 29505,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "1ad018988a5fafef408c7f6519294061d7449d371fca450e287fc6ebff7e2f0f",
+      "log": "8f7d1e050e88dd42e1c092657132c9a7e38094f378e91b4f8f559676bc0f27a1",
+      "seconds": 34.76
+    },
+    "JuncoPage28651.lean": {
+      "sha256": "ecc2282076a2dc9bfeac9fe70d03c4b9388e299264ebc900b3c1d46493ce85e3",
+      "words": 30925,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "2ba5e3bbc149773cbc6c12c374afde0e3597a418f33377795feea884c0d8ac2d",
+      "log": "830e230d123d2e49d450802c11ae3fc8a9baeb433d3cd2a2272ac1b7b08858f1",
+      "seconds": 35.27
+    },
+    "JuncoPage28826.lean": {
+      "sha256": "42c590308ef9b8d2979f19a9a8d72a929e35a6c6aee7dbd7027e45d5b1eb7e65",
+      "words": 30909,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "6377d599fd97a60c19115b1c3382455f3825f2ea555ba903fe785974c09625ed",
+      "log": "ccfb7e5ed067aa825ef5b6065ce6e6d823441eebc76c8d511ed11004e7838b83",
+      "seconds": 35.83
+    },
+    "JuncoPage29005.lean": {
+      "sha256": "8ab75b738f924783756ca309d9277a1a593f9ff312da05287d7c0e563842bf1d",
+      "words": 29969,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "3455119241144f932a1d3bc9614b048a49a12274763fecccd7ff17701f477d5c",
+      "log": "20f84ff109f1d699a4b7e5d1403a8edf4aca3acb5450a828a5e27f63430c8742",
+      "seconds": 35.67
+    },
+    "JuncoPage29185.lean": {
+      "sha256": "4fb815f402e864997888be66d3db5af975daad52beb6204e05baad0da1352a9f",
+      "words": 31162,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "d3b7e05ce0bf8b2b27a12b9743fc1844574f6fe04afe092f89616274111211c1",
+      "log": "7b699ef079719908b50ad07a5dbf52a8c5fcd470bbd36f31e7424fa522d2d61a",
+      "seconds": 35.17
+    },
+    "JuncoPage29363.lean": {
+      "sha256": "5588bf81fd7cc7efbd1695e285f5ca0cccef979eb3b96f8102aacac48c97e824",
+      "words": 28901,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "688935b69d40e8b146b4d1cd512b22f328ba33138b36efab32b51e72a4d26d19",
+      "log": "60a082b9c44069583ce145280618616f94cd81ce95e1b475a51b52598ab74932",
+      "seconds": 36.09
+    },
+    "JuncoPage29540.lean": {
+      "sha256": "2d88d2b570772c9a6b2d45f2ea99bd1797ad384df4333e73e7a9dd91d9c33087",
+      "words": 30806,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "6f6373f86b112a270a571c02c2202c67b1a477daca6bd75bdc879dec74cb80bc",
+      "log": "bac50288a9aa5ccc5e57f10468a372bc74dd4fa5c0867d252241677e5847b710",
+      "seconds": 35.99
+    },
+    "JuncoPage29717.lean": {
+      "sha256": "02b325ec4a9485fc8a3f751ec5d4b904afd9b6c1eca92095554bfe757a205f29",
+      "words": 29990,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "655555b10a14f49dd554c4efa2b7c110580df280b6bd53a448bb7f9c50235a55",
+      "log": "0d7fd751d9820c4a9776f37f4d9afe1dcaa5d5cdab9421351786ff11c2669222",
+      "seconds": 37.3
+    },
+    "JuncoPage29897.lean": {
+      "sha256": "9884e9c5192576c8a9cc0e4399a64e7ea7c3bf897b5b3f47718215d2361541a9",
+      "words": 31559,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "4cb2a5d57c56bf317cfc6f03d8b62a3af1551ee0982bf36426aa5fc13ec7f306",
+      "log": "be0afd7d3465664f42bc6452ce577860890850f7bf99fa265284356aaac9d565",
+      "seconds": 36.15
+    },
+    "JuncoPage30077.lean": {
+      "sha256": "54f5c9b590dc17a8103d000e0c0e0746627d9dd8f669830da0ac03ec344bc989",
+      "words": 31265,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "9b51c6087998992a70fd27d730c5e7fa7bd1fe0b2c78013839e2f518167c1636",
+      "log": "7d75e624dc1817474a3b86bd12aca37947c4ef1bdcd8898205f727c09fa9ebbc",
+      "seconds": 39.87
+    },
+    "JuncoPage30257.lean": {
+      "sha256": "3c33b4a36a06fd32c93f4fa108596337c0925bb7fca5b26c47c4751ccc093088",
+      "words": 30774,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "cdd5aeffb635f0129699151f4da6ac6ca7fbe008c24961c6213c678fdc72a0dc",
+      "log": "7888863ecfb8e703e5a2d93537878ac5bf66a87a3dc881bdd8bbd2bd109a4c23",
+      "seconds": 41.06
+    },
+    "JuncoPage30439.lean": {
+      "sha256": "93dedf60d83fa1f32b596a980e6036e19f5d48977793277612fd278d77476f0b",
+      "words": 31745,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "021f537ab8667536e4be04ae240be53e357a6296bd0ad1431db99c326911461d",
+      "log": "b7db369f4adbcb3070e19d65717c15da043301381a835e9b7f17cffd27ae7bbb",
+      "seconds": 47.87
+    },
+    "JuncoPage30619.lean": {
+      "sha256": "06486dcd28d6754edac14613b507d1bf1dfe65cb8013453f4258a5c3d396976a",
+      "words": 29788,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "804c5b8e2a9273de64b581abe3f6f42f0cc99d4ad72aa49d31194c2ecf67fee0",
+      "log": "10e0e52df927df121eae90b3acc74e292345485870c1935845aad51e3f36a1d4",
+      "seconds": 45.03
+    },
+    "JuncoPage30800.lean": {
+      "sha256": "f75fe83fbeea45241f80fb2a38322462e003f93adb48d9e6a940bcdc0c5bf8e9",
+      "words": 30548,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "466fe5e89abb7f8415b2a793b2947a0d266f6b01d2f06502076304343281b4ed",
+      "log": "0c9528d116798bf467c2df33217d9beb693cb2ee7bba79a32e7e65acacd82457",
+      "seconds": 43.64
+    },
+    "JuncoPage30977.lean": {
+      "sha256": "12f6e2ba7cd7cb9e244782292eb56e14fb3fba142768eb3ecaf431a738ad7df6",
+      "words": 29861,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "45b72abbc320569d29317016555afbf4b5839be01d9be0448f9d35fa8c1c1d0c",
+      "log": "26bcda6cbc279230d08210cbacfa7a3e3d3de460e6341d8a1a7380e1f8cd1b87",
+      "seconds": 40.16
+    },
+    "JuncoPage31157.lean": {
+      "sha256": "9500fa2c7cedc2838d006782758ba66a2d100e02a1031d480d53160f8c8ae90d",
+      "words": 32002,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "75c2bc49089e644a172678fcc8a868f1e8514e8aaa442aa2241442b59ee6ba77",
+      "log": "368e441af75f696a00c0739272fa54bc7eb8d37afba2ff27a2134ab7e9db752d",
+      "seconds": 38.78
+    },
+    "JuncoPage31341.lean": {
+      "sha256": "2f8022d307d86e364992789cfc02198a653894a8649e1d9375a451f4e91a7a67",
+      "words": 31306,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "a51722b493f04eb635f74ec6f9846071b7bbc5fd4d0781dcc5e38c6380573e0f",
+      "log": "79e1e9de16fb230f46aae58a88b0154c1685bc359d75a54014414406056ddf02",
+      "seconds": 35.67
+    },
+    "JuncoPage31522.lean": {
+      "sha256": "0369b854613a33623057e2172d974251216c7186a904287820c91f5994802516",
+      "words": 30464,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "b0ce4a3d09c0749c0eec55380fdef73016162b9c50a2af729e38191f52811e0d",
+      "log": "8240dbb793bd944600ac5bee4e8b4bcfefebc3eda3754f1841c98f1b84168b40",
+      "seconds": 34.3
+    },
+    "JuncoPage31705.lean": {
+      "sha256": "df5242bde82b6b17ed90c1aa3b13e573fa5427814603b2cc6a0585babfc894e6",
+      "words": 31786,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "ad3eaa7fbd025a495dce04e202646948e03f4706470507c7511b7313e276ffb0",
+      "log": "10b2263f6c97218f40c5a258c4f67a22f9fca831703f5fd1dcaf0496f04ed73f",
+      "seconds": 41.92
+    },
+    "JuncoPage31886.lean": {
+      "sha256": "1a5fc90687bce408999ef48275e010f789dc608a53dbbf2e3a2196303b446932",
+      "words": 30020,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "e026a7d081572f6f62bb9eed5ecf1f4ebe0e9455aef7bf1a02ec5703e56ed91c",
+      "log": "4b5bc8dc8112fe14f21c4877c95850d084a77fe55974689f5aec681a6bf76257",
+      "seconds": 34.46
+    },
+    "JuncoPage32069.lean": {
+      "sha256": "8b80d9593a6db230ac1094fea42317ad47296f4a40b0643409fe001a574dedaf",
+      "words": 31347,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "e002fcc45aae1c2c078c5c93b3249c61cfbb4e1a6ecd58e33cae793f5973d634",
+      "log": "a0fce3d5bcca749cd9fcabe8be7290b0a224e0a7082d3099105f41288b32e2f1",
+      "seconds": 34.7
+    },
+    "JuncoPage32251.lean": {
+      "sha256": "d7c10d8bf4601a371f3ce4fea90f7c0ecd65cab1f57054996c227725b56ac705",
+      "words": 30614,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "607acb3bd301daad19a6e7dbbf97113d3fb1bfdada3c462455d563a49b0cbbeb",
+      "log": "a118629e8ee3e68df562b4cf5b994b24d78069c9ffb83c0d9f0707a30411c6e8",
+      "seconds": 37.68
+    },
+    "JuncoPage32434.lean": {
+      "sha256": "8c41aab488cd4714295dfcb9165dd3a6e4dac31bdfe8841a2907ae7ac7063cb8",
+      "words": 32410,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "60f294530517a4dfdb127cdd294e9a72f8276e9ecf2a59ca9e628c81bf0f4a7c",
+      "log": "f39163c6300dc6682ef397e9f0b9c5d00e916631d4d4512fda05949c77b8e8e9",
+      "seconds": 35.44
+    },
+    "JuncoPage32618.lean": {
+      "sha256": "3862e9a948a61159ab66fc38389096b89959f7998a8d40ba9bc85ebf32ad01a8",
+      "words": 31445,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "371b357153d167f7bbb7b81b4da68fe7fc12c71c0195730eddf3a9cc4704db63",
+      "log": "bf3ccbe09df33eae09aad6c45a2d9700f6354fe2ee5d7d3180566bb5e60fd346",
+      "seconds": 35.13
+    },
+    "JuncoPage32801.lean": {
+      "sha256": "8758503284981ffa0e9838a7b1cde67cd56c60b7bf21f123e291d8625b07bfd0",
+      "words": 31398,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "5d80110cfed369a06f26db7922001f91db8354ed1456d12b26dfd0c01ad8e836",
+      "log": "720ced94c2a2a24fcd3e0b0852a522950ab861af35abee0dfb71dc4485d34eb4",
+      "seconds": 37.61
+    },
+    "JuncoPage32986.lean": {
+      "sha256": "0d137aa5cd52508d474dfd0119390be5728502f1d4ec4a24af1e03e99afde728",
+      "words": 32410,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "1de9a512bbdc18ea54eec357c75d5236fa0b4485aced5ecec7e265a828645daa",
+      "log": "d72f0bd4e56d7bce060f2f8b8bf12af2372aa99b4e12a7e7cfcd7b8f820dfe78",
+      "seconds": 34.28
+    },
+    "JuncoPage33170.lean": {
+      "sha256": "7f2585d6a148bd649e5c19144a1eb674341b1ebe43c8b5c01a5e749595d5ff67",
+      "words": 31314,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "4f0ea88f4cd9f12209f408db4948e182b8b7bb51fe9bab13172a7899dc54b238",
+      "log": "ec9d342309724af00df410994fe7957f0413aa7da7f8bda8d344cc837c18d8c8",
+      "seconds": 36.44
+    },
+    "JuncoPage33361.lean": {
+      "sha256": "2b4449bc8d429865133f9065dfd36d6485614d205c966972cdf0a1df3ec57f44",
+      "words": 30460,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "a476cb06e87b22c573aca20165e43c4923fd2b08f0155c73129776e93f867963",
+      "log": "87bef47a16e78fc88b679402b140e813af4a81420ff08b099e11b50144b219f5",
+      "seconds": 35.34
+    },
+    "JuncoPage33539.lean": {
+      "sha256": "c1e574e4edb4376c36c444739ac5060ac30ecd010fa02002cb4644c55be5610f",
+      "words": 30134,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "7edbb5d685d30b794d5a92c47c4aff16d7422829f60f10974daf3ed913be4299",
+      "log": "9b3fd37b1546f03d8f693d2c0a72cdbc0921822b213e549e2af9331519c0540c",
+      "seconds": 40.33
+    },
+    "JuncoPage33722.lean": {
+      "sha256": "19eb1e0dfd12601f807dfab07875fd7e393d7459651131a039e15647377d9ef9",
+      "words": 32373,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "d0f91e9814c41790967a628ab5c303e1004953b3b2fa5482fe3d25485f9987c8",
+      "log": "653932c934174cff813918564f28616a49994465c79c4292d4c2a203ec98e0d1",
+      "seconds": 34.01
+    },
+    "JuncoPage33910.lean": {
+      "sha256": "ab0fca92dced6225822a9d9de0bfe0f18196c7a282403aca07921922d771dc02",
+      "words": 31543,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "876281bfaec2145834c1f9afa2eea38d2e47782520b9bdaa16f2f000d74a2a2c",
+      "log": "746dc3aa8898bea0d2f319c8d16ab518b500f76dd3419ea57fcd549e17d7af27",
+      "seconds": 35.22
+    },
+    "JuncoPage34094.lean": {
+      "sha256": "0eb1441c20c8b5a209edd34ea03370693a06cfbbf11ccaf5e191131b10901b55",
+      "words": 30913,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "1e248297729ad17a690b48272884da0be3d600935d2e132b9db163ce081762ac",
+      "log": "ea9bea7bcb33f9a0fcb976ca4a279aab633159003deeaf0346bb43990ce48944",
+      "seconds": 34.91
+    },
+    "JuncoPage34278.lean": {
+      "sha256": "dfd21bae2791772d126caa19e1c3a9d0648335870c2d2f6abc3e43a021a2d114",
+      "words": 31971,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "aaf241a8fb2b191877771e0fe3eadd8e8afcc52c4b01d444db1d9991abe9dce4",
+      "log": "c31d727554e06cd578d297941c34d7a40c0cf189acd7d81e309ef293c01ceef8",
+      "seconds": 35.89
+    },
+    "JuncoPage34463.lean": {
+      "sha256": "b5c721927734f61772de8beda377210e53f7ea6ba758bb0da19fecdbb8fb0497",
+      "words": 30742,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "b78084a65dfde27f3271db68a00b7a1133f09d97bd016e2591cab855dabc48a0",
+      "log": "a64a2561e478ea127f3a16c74390666ae17148a2a7af9dd59765141f18c81e93",
+      "seconds": 34.2
+    },
+    "JuncoPage34650.lean": {
+      "sha256": "6b31c5bdace9b205f1a6b484323c7c2a5d4ae5d50fdda48b370e09920cbde87f",
+      "words": 31935,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "bdf1bfe918039587c0f4312c591d980cf0d623d20f8c34416596596c6d921e86",
+      "log": "c2cefe81b82c713b5b735528e4eec26425e9951173f8ab3d9f1299f5760ba00b",
+      "seconds": 34.13
+    },
+    "JuncoPage34835.lean": {
+      "sha256": "e37f864cfdd34bbe960607dea771d6d719c53533a60997f8ed8ba4df005514af",
+      "words": 31067,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "f5acd54617f5779bcae9bdea57a9b5f6d0dadd7574d11a55590b379a23a38148",
+      "log": "38d7ce852c104b8cf63e4150b955dce33e9289fc982720c42b3b4ab9b6bcc812",
+      "seconds": 34.69
+    },
+    "JuncoPage35024.lean": {
+      "sha256": "087eb2a0e3c573242f1744a368a66cf1935aa09a86d0e32725f24178066bf4b7",
+      "words": 32900,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "4bc01547a3d9781fb1a2a68733951cae32ef067c687c49f5c0411bb5a1c9cfd7",
+      "log": "bfcd5aaa7897fa315b524fce8a8156a311e707bef476e11d69290d35d8e88609",
+      "seconds": 34.99
+    },
+    "JuncoPage35210.lean": {
+      "sha256": "8d4aebf9da4d2ba410b32cbf952a6fe154e89eea3e6fa76cd8adc4cb0d23d884",
+      "words": 31784,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "9389d80e6fb009ee7cee348d342c8c0a22f3c72aa07930147bd653a2da8203cb",
+      "log": "fc7140f105b6e6de80941dc75bd199d7bdd1f836f76ddc2c494ae8618bdb7838",
+      "seconds": 35.95
+    },
+    "JuncoPage35402.lean": {
+      "sha256": "c81402ea059358368c55743b2cc9ca8aea7987e07994682deec9b8003a5601ad",
+      "words": 32775,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "95685abf6f9e63f6607cd9c0e973e7e327d4790649fc6d81aa3b03921d2f47b6",
+      "log": "945f2cd0eebd7ce467952574f80f1eb6848856822728b52c41481e98ee830eff",
+      "seconds": 35.14
+    },
+    "JuncoPage35593.lean": {
+      "sha256": "b356889760b269be3b298cb918ab9e0f59662e3b32d57ac5443eed7f9359286a",
+      "words": 31718,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "79288bd7cf1a3f2f385e194112812be233b4951361ffad33581768a868235e1e",
+      "log": "d4853395662ccea9a4e9bf6d9b466f1aee36a14fffdda675627f315aaa2f4080",
+      "seconds": 36.48
+    },
+    "JuncoPage35779.lean": {
+      "sha256": "c5e146ad5a894a26e51f521ae97ff20b282d6a8c230ea4c4275d3b693d61c26c",
+      "words": 31005,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "bcb5ed6941697f5bb6525a6f0dc86b96cbc1e3bbad7a66b81cd0041f6a35b3d0",
+      "log": "120134f5c7eb6c372aa10266f1d4d235322737f622f18cdfecfbfefe62829653",
+      "seconds": 35.95
+    },
+    "JuncoPage35967.lean": {
+      "sha256": "61dc08952218cf821fb9f73d9ae7956786e647ae4cc2db0a7c09191654f19dd7",
+      "words": 31728,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "9d1fd2d612e378064cb6f7f5b47b188d9fb648f587a2f855bf109e46e1654337",
+      "log": "b6e3722665854d051e52f91937a9067eded3498e9b34ad6fc37d27a015dbbfde",
+      "seconds": 35.76
+    },
+    "JuncoPage36155.lean": {
+      "sha256": "7e4635e9e224a17505bcc5859726175503afd6f94583e4b66d31c7ebd4d17b00",
+      "words": 32295,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "06cadff1815215857488f3fb37a01fd2f3f9bb7097261453be663f459aebcab2",
+      "log": "b03269264cf9d02ead9f052e2be51537f9c5f8ad1a2f5ef27e84107983ba3b4b",
+      "seconds": 35.58
+    },
+    "JuncoPage36346.lean": {
+      "sha256": "ea5ed8a32821ab1e0dac360e0b3ed8306b1449fc99ddfe720fa704d5a9a17cae",
+      "words": 32951,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "d0ce7063e449cd92ba0fc9213f83e4e91e43903caee71119119754a9877896bb",
+      "log": "90ad6eb517727b91227c51f519bc307dc732bf56bdb2bf00394d60d61f01d2ec",
+      "seconds": 34.85
+    },
+    "JuncoPage36535.lean": {
+      "sha256": "6bf14ecd556361a695ec2c0856fa1d19b21e1a252404aadbebcd860280c029d2",
+      "words": 31237,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "72bffa9b9f3c8d4a8dba502e1f4971bf2fb1eb650a254660ff8f19640d0ee4fd",
+      "log": "40fd6f423da0d64d27d412b966e60ca6d14216b7649a680b178cd3eda6cbb75f",
+      "seconds": 35.24
+    },
+    "JuncoPage36725.lean": {
+      "sha256": "2e11f3cd433676ac748bc364a446975436e0108b1abd3f234ba3208003e4b89c",
+      "words": 33353,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "5862458756e73781e16cbc4579e6321d19f4f4cda8574c1cd6e6c8a7da6d0c28",
+      "log": "112603afb3fd06a0ecaf2e10212927c35cd7dd3326ec469d7eef5f8575f6c39b",
+      "seconds": 34.81
+    },
+    "JuncoPage36917.lean": {
+      "sha256": "2b9d30119df913bb0a2afbefdf420d3cc0696597fa9d16f7bcd07d93929313a0",
+      "words": 30545,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "7683c3f953992dff59a5974a4d336e7fcdbcedae017376c6ab483f589c2f77f2",
+      "log": "2742e5231d798956eb7265f9e7f44fcf457bd4d920479b677e5ec0ce2bda0ac7",
+      "seconds": 37.39
+    },
+    "JuncoPage37109.lean": {
+      "sha256": "362f7dd74995bbcc9432c4d94d252bc6859a52d4c67c154385a2ed694b5ec1d2",
+      "words": 31511,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "018a9b6d369bece9fc0eb6eeca350f472099dad5080e5032c1a31061b3148ee7",
+      "log": "5d51963785f161f742a495a52dd8077dce9efeed7092bd6fd3ed3db5ae158096",
+      "seconds": 33.65
+    },
+    "JuncoPage37298.lean": {
+      "sha256": "0b20a381d37a1833e4e489b82c89f5fd8c682e26955d0c502ac1bffed3077e3f",
+      "words": 32006,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "fd7606c71d9f3388aa113a0c0930456a7bafc2638337a8b76de76841e89de347",
+      "log": "d0c89ad0cc40603f2d9c77839afa9858e74c8135230c7cedb3b8cd2d8b8539f1",
+      "seconds": 33.93
+    },
+    "JuncoPage37490.lean": {
+      "sha256": "216e2a1d72526206146e9cc504517a56db713f0b8414fc96a045597b4efa1739",
+      "words": 33074,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "fae15a7aef80324316407fa9cdd2b523b61900a869c5531558813954b366c987",
+      "log": "6396285528796e43a7c788d49db744989129a001defbbe28485f0c09fc077aa5",
+      "seconds": 34.9
+    },
+    "JuncoPage37685.lean": {
+      "sha256": "ba4673a53667084ee726ac2c40d7a37a21e86732cefac60919a83e62874de794",
+      "words": 32006,
+      "audits": 1,
+      "free": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean": "791f16b24a48a4c91e289f8181bc7828733338425607906a6ef7fd3ba0cc016a",
+      "log": "45c02c049a0624ca924216154b03974cd0b18b5321bfcb11a2fa09ebd7592568",
+      "seconds": 39.7
+    }
+  }
+}

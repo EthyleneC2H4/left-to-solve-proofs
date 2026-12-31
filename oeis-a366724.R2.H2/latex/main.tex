@@ -5,7 +5,7 @@
 
 \begin{document}
 \begin{abstract}
-对 A366724.R2.H2 的剩余三点，给出显式跨度界及一族有理曲线上的必要条件。候选要么给出两个线性无关的点，要么同时满足平方因子、整点二分及模 \(32,8,4\) 的余数条件。证明另排除九个确定的跳长比例。
+对 A366724.R2.H2 的剩余三点，给出显式跨度界及一族有理曲线上的必要条件。候选要么给出两个线性无关的点，要么同时满足平方因子、整点二分及模 \(32,8,4\) 的余数条件。证明排除九个确定比例及 \(7/2\)，并给出七次幂、十五次幂条件，以及缺少独立点时跳长差的 \(N^{19/23}\) 阶计数上界。
 \end{abstract}
 \maketitle
 
@@ -111,14 +111,87 @@ D\bmod32 & (a\bmod8,U\bmod4)\\ \hline
 \]
 每个比例固定互素的两跳系数，消元后利用有理点映射、二次互反律和精确整数证书排除任何非零公倍数。归档的 \decl{PineAt57q11} 等模块给出九条入口。已有的 \(3/2,5/3,4/3\) 等比例及整数比例进展也在相应的依赖链中。
 
+\section{高次素因子与根基界}
+
+后续的全比例结论加强了 \eqref{eq:ap} 的必要条件。仍设 \(a,U,D>0\) 且 \(2U+D>10^6\)。记 \(F=Q(D)G(D)>0\)、\(r_F=\operatorname{rad}(F)\)，用 \(v_p\) 表示 \(p\) 在 \(F\) 中的指数。定义 \(L=L(D)\) 为通过下表所列检验的素数之积，空积为一。
+\[
+\begin{array}{r|l}
+p & \text{计入 }L\text{ 的条件}\\ \hline
+3&3\mid D\\
+5&D\equiv4\pmod5\\
+29&29\mid D\\
+659&D\equiv412\pmod{659}\\
+331553&D\equiv219727\pmod{331553}\\
+224443&224443\mid D
+\end{array}
+\qquad
+M_j=\prod_{\substack{p\mid F\\p\mid L\ \lor\ v_p\ge j}}p^{v_p}.
+\]
+若候选未给出 \decl{Yarrow.Twin} 所指定的两枚独立点，\decl{Dogwood.integer_case} 证明 \(D\equiv2\pmod4\)、\(3\mid D\Rightarrow9\mid D\)，且存在素数 \(p\ge5\) 使 \(p^7\mid F\)。\decl{Ironwood.integer_case} 给出
+\[
+ D^2\le16384M_7,\qquad D^{12}r_F^7\le(16384L)^6F^7.
+\]
+当 \(3\nmid D\) 时，进一步得到 \(D^{10}<(2048M_7)^3\) 与 \(D^{20}r_F^7<(2048L)^6F^7\)。根基界通过逐素数比较 \(r_F^7M_7^6\) 和 \(L^6F^7\) 得出。若 \(p\mid M_7\) 且 \(p\nmid L\)，则 \(v_p\ge7\)，有 \(7+6v_p\le7v_p\)。若 \(p\mid L\)，则由 \(L^6\) 补足所缺的指数。 \cite{powers}
+
+\decl{Hickory.integer_case} 保留上述限制，并证明缺少独立点时至少有以下一种情形。
+\begin{enumerate}
+\item \(D^{10}<(2048M_7)^3\) 且 \(D^{20}r_F^7<(2048L)^6F^7\)。
+\item \(9\mid D\)，且存在素数 \(p\ge5\) 使 \(p^{15}\mid F\)，并有
+\[
+          D^2\le16384M_{15},\qquad D^{28}r_F^{15}\le(16384L)^{14}F^{15}.
+\]
+此外存在点 \(S\)，使 \(T=15S\)，而 \(R=-7S\) 或 \(R=17S\)。\(S,2S,3S,5S,15S\) 均为非零的整横坐标点。
+\end{enumerate}
+
+局部引理 \decl{Hickory.consecutive} 将连续倍点的奇异约化转为素数指数界。在引理规定的非例外素数 \(p\) 及其余前提下，若 \(Y,2Y,\ldots,2NY\) 均约化到奇点，则 \(p^{2N+1}\mid F\)。将横坐标写成 \(x(iY)=u_i/v_i\)，置 \(w_i^2=u_i^3+A u_i v_i^2+B v_i^3\)、\(L_i=3u_i^2+A v_i^2\)。若 \(h_i=v_p(2w_i)\)，则倍点式给出 \(p^{h_i}\mid L_i\)，配合判别式估计得到 \(p^{2h_i+1}\mid F\)。假如 \(h_i=h_j=h\)，通过相减 \(L_i v_j^2\) 与 \(L_jv_i^2\)，再用奇点方程，可得 \(p^h\mid u_i v_j-u_j v_i\)。奇点横坐标为零时，另用 \decl{HickoryCore} 的结式恒等式。随后对 \((i+j)Y,(i-j)Y\) 应用和差估计，与两项具有相同的赋值矛盾。故 \(h_1,\ldots,h_N\) 中至少一项不小于 \(N\)。
+
+在十五分点情形，\(3S\) 和 \(5S\) 处的两个除式若有非例外公共素因子，则这两点均约化到奇点。利用与 \(T=15S\) 的整倍关系，进一步得到 \(iS\) 在 \(1\le i\le14\) 上均约化到奇点。取 \(N=7\) 即得到十五次幂条件。剩余例外余数的证书覆盖 \(407\,680\) 个下标，其中 \(377\,334\) 个通过粗界，\(500\) 个通过最大公因数界，去重后的 \(309\) 个值均违反整三分点的必要同余。Hickory 独立 Lean 复算覆盖 \(123\) 个模块和 \(1\,103\) 项公理检查。 \cite{powers}
+
+\section{跳长差的稀疏性}
+
+记 \(X_N\) 为满足以下条件的 \(1\le D\le N\)。存在正整数 \(a,U\) 使 \(2U+D>10^6\) 且 \eqref{eq:ap} 成立，而 \(D\) 的 \decl{Yarrow.Twin} 条件失败。后者要求上述特定横坐标与高度范围内的一对独立有理点。以 \decl{Mulberry.threshold} 定义的显式常数为 \(t_0\)，得到两项计数界
+\[
+ \begin{aligned}
+  |X_N|^6&\le17^6N^5 &&(N\ge t_0^{18}),\\
+  |X_N|^{23}&\le18^{23}N^{19} &&(N\ge t_0^{23}).
+ \end{aligned}
+\]
+两个 \decl{count_ap} 定理也直接适用于相应差曲线上不存在两枚 \(\Z\) 线性无关有理点的跳长差集合。这些界计算的是不同 \(D\) 的个数，该例外差值集合的密度为零。 \cite{count}
+
+较强的估计先取 \(t\ge t_0\) 并覆盖 \(D\le t^{23}\)。\(D\le t^{19}\) 直接贡献至多 \(t^{19}\) 项。较大的 \(D\) 依素数幂条件进入三组集合。两组使用 \(m^7\mid F(D)\)。一组取 \([t^4,t^{19}]\) 内的素数 \(m\)，另一组取 \(m\le t^7\) 且 \(t^{19}\le m^7\)。已经形式化的根间距引理保证商与余数构成的编号在相关集合上为单射，分别给出 \(10t^{19}\) 和 \(t^{19}\) 的上界。
+
+最后一组使用 \(G(D)=b y^7\)，其中 \(1\le b\le t^5\)、\(y>t^{19}\)。曲线 \(G(D)=(D^2-29)^3+248832\) 的七次方根在 \(D\ge480\) 上斜率严格递减，从而限制相邻格点的割线。固定 \(b\) 时有 \(y\le\lfloor\sqrt{t^{43}/b}\rfloor\)，这些界在 \(b\le t^5\) 上的总和至多为 \(2t^{24}\)，相应各行合计至多贡献 \(5t^{19}\)。四组上界的和为 \(17t^{19}\)。取 \(t=\lceil N^{1/23}\rceil\)，利用 \((t-1)^{23}<N\) 和 \(17t^{19}\le18(t-1)^{19}\)，即得所述 \(N^{19/23}\) 阶的界。 \cite{count}
+
+\section{\texorpdfstring{\(7/2\)}{7/2} 比例的无条件排除}
+
+\begin{theorem}
+对任意 \(a,g\in\Z\)，若 \(g\ne0\)，则
+\[
+                      P(a)+P(a+9g)\ne2P(a+7g).
+\]
+\end{theorem}
+
+\decl{Fork.AP} 中的归一化参数为 \((u,v)=(2,5)\)，对应两个跳长 \(7g,2g\)。若有等式，线性代换并消去非零因子 \(g\) 得到
+\[
+             x^3-1727xy^2-63504y^3-725x+24000=0 .
+\]
+模 \(23\) 的有限检验给出导数和 Hessian 所需的非零条件。\decl{DuneJump} 中的多项式映射与归一化把这一整数点送至曲线
+\[
+              y^2=x^3-x^2-836102296x-724549367621780
+\]
+的仿射有理点。\decl{DuneCurve} 用下降法排除后者。若存在该点，则可取一个有理二分点，使既约横坐标的自然数分子度量严格变小。下降所需的有限输入是 \decl{Junco.Done 54 110064}。分页证明将任何可行的非零情形压到十二对候选，\decl{JuncoRejected} 用精确算术全部排除。\(428\) 页覆盖整个半开区间 \([54,110064)\)，由 \decl{JuncoAll} 拼合。前 \(200\) 页另有覆盖 \(277\) 个 Lean 模块、\(510\) 项公理查询的独立复算。接入全量证书后，\decl{DuneFinal} 验证下降并得到上述无条件不等式。 \cite{dune}
+
 \section{当前精确目标}
 
-\decl{Thyme.required} 汇集上述必要条件和新排除的比例。\decl{Thyme.h2} 将上游 H2 与 \decl{Thyme.short} 和 \decl{Thyme.long} 的合取做成逻辑等价，两支按归一化的短跳系数 \(u\) 分开。在无界情形，独立点一支与满足二分条件的一支都还需要进一步排除。复验报告覆盖 \(88\) 个新增模块及 \(504\) 项公理检查。母题仍开放。
+早期 \decl{Thyme.h2} 将 H2 分成短跳和长跳两支。最新的 \decl{Dune.h2} 将其更新为 \decl{Dune.short_range} 与 \decl{Sweetgum.long} 的合取。短跳中 \((u,v)=(2,5)\) 已由上节排除，两支同时保留 \decl{Sweetgum.required} 的算术与稀疏集条件。\decl{Dune.mother} 核验了这一接口与完整母题的等价性，H2 的其余情形及母题仍开放。 \cite{lemma,count,dune}
 
 \authorship
 \begin{thebibliography}{9}
 \bibitem{oeis} \href{https://oeis.org/A366724}{OEIS A366724}。
 \bibitem{r2} \href{https://github.com/lefttosolve2/open-math-agents/pull/273426}{A366724 的 R2 归约及普通三点目标}。
 \bibitem{lemma} 归档 Lean 源码 \decl{ThymeMother.lean}、\decl{NettleSquareCore.lean}、\decl{YarrowFree.lean} 与 \decl{NettleChoiceCore.lean}，以及 \decl{Nettle-independent.json} 复验记录。
+\bibitem{powers} \href{https://github.com/EthyleneC2H4/left-to-solve-proofs/blob/main/oeis-a366724.R2.H2/lean/IronwoodAll.lean}{\decl{IronwoodAll.lean}}、\href{https://github.com/EthyleneC2H4/left-to-solve-proofs/blob/main/oeis-a366724.R2.H2/lean/HickoryAll.lean}{\decl{HickoryAll.lean}} 及 Dogwood、Ironwood、Hickory 的复验记录。
+\bibitem{count} \href{https://github.com/EthyleneC2H4/left-to-solve-proofs/blob/main/oeis-a366724.R2.H2/lean/MulberryAll.lean}{\decl{MulberryAll.lean}} 与 \href{https://github.com/EthyleneC2H4/left-to-solve-proofs/blob/main/oeis-a366724.R2.H2/lean/SweetgumAll.lean}{\decl{SweetgumAll.lean}}。
+\bibitem{dune} \href{https://github.com/EthyleneC2H4/left-to-solve-proofs/blob/main/oeis-a366724.R2.H2/lean/DuneFinal.lean}{\decl{DuneFinal.lean}}、\decl{JuncoAll} 证书及 \decl{DuneMother}。
 \end{thebibliography}
 \end{document}

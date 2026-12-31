@@ -1,0 +1,55 @@
+'A366724.Mulberry.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.dcurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.dvel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.darc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.drate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.steps_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.vector_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.arc_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.no_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.fits_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.layer_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.param_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.layer_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.tube_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.tube_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.medium_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.lower_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.upper_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.big_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.coarse_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.primes_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.mediums_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.card_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.include_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.eighteen_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.roof_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.sixth_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.zones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.count_ap' depends on axioms: [propext, Classical.choice, Quot.sound]
+        7.28 real         4.62 user         1.69 sys
+          3081207808  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              245890  page reclaims
+                 742  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                8536  voluntary context switches
+                9625  involuntary context switches
+         48195802574  instructions retired
+         19847027066  cycles elapsed
+           548022864  peak memory footprint

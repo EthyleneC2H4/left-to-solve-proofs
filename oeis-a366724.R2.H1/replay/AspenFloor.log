@@ -1,0 +1,20 @@
+'A366724.Aspen.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Aspen.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+        3.82 real         1.29 user         1.55 sys
+          2847162368  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              223060  page reclaims
+                 366  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                8121  voluntary context switches
+                4862  involuntary context switches
+         21851395815  instructions retired
+          8696362817  cycles elapsed
+           456820904  peak memory footprint

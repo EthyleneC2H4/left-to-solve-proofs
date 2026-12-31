@@ -1,0 +1,24 @@
+A366724.Aspen.mother : (∀ (n : ℕ),
+    1 < n → 24 * ↑(OMA.S_oeis_a366724.firstIdx n) = (↑n - 1) * (↑n ^ 3 + 3 * ↑n ^ 2 - 10 * ↑n + 72)) ↔
+  A366724.Aspen.remains ∧ (A366724.Thyme.short ∧ A366724.Thyme.long) ∧ A366724.Brace.late
+'A366724.Aspen.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Aspen.h1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Aspen.mother' depends on axioms: [propext, Classical.choice, Quot.sound]
+      135.50 real         4.00 user        20.27 sys
+          3940548608  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              380724  page reclaims
+              930792  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+              137988  voluntary context switches
+              936304  involuntary context switches
+        115799778378  instructions retired
+         76735686693  cycles elapsed
+          1053673920  peak memory footprint

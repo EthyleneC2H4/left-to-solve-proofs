@@ -1,0 +1,17 @@
+{
+ "counts": {
+  "roots 0": 18462,
+  "roots 1": 6379,
+  "roots 2": 5037,
+  "roots 3": 12,
+  "roots 4": 579,
+  "square divisor": 19647
+ },
+ "data_sha256": "f9f5c89fe0b4d43012eedc290f12cdd7d321f140ad19976065de04272fdca1ef",
+ "first": 15420,
+ "last": 65535,
+ "pages": 50,
+ "records": 50116,
+ "segments": 1567,
+ "witnesses": 6537
+}

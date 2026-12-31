@@ -1,0 +1,24 @@
+A366724.Sweetgum.mother : (∀ (n : ℕ),
+    1 < n → 24 * ↑(OMA.S_oeis_a366724.firstIdx n) = (↑n - 1) * (↑n ^ 3 + 3 * ↑n ^ 2 - 10 * ↑n + 72)) ↔
+  A366724.Aspen.remains ∧ (A366724.Sweetgum.short_range ∧ A366724.Sweetgum.long) ∧ A366724.Brace.late
+'A366724.Sweetgum.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.h2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.mother' depends on axioms: [propext, Classical.choice, Quot.sound]
+       88.73 real         3.95 user        15.42 sys
+          4379738112  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              329924  page reclaims
+              585924  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+              101959  voluntary context switches
+              548979  involuntary context switches
+         96503558279  instructions retired
+         61111524125  cycles elapsed
+          1055231840  peak memory footprint

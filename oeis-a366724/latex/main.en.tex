@@ -80,13 +80,13 @@ This allows an exact fixed-point search for possible odd \(y\). Any survivors mu
 
 The declaration \decl{Through1000001.verified} combines both certificates into phase safety, and \decl{Through1000001.formula} transfers that statement to \(\operatorname{firstIdx}\). The declarations \decl{endpoint} and \decl{follows} certify the endpoint value and the phase model at every earlier index. The independent replay covers \(1\,781\) modules and \(4\,070\) axiom queries. The generator supplies the integer tables, and the kernel checks the coverage and arithmetic used in the proof.
 
-The theorem \decl{Through1000001.beyond} reduces the unbounded part to the exceptional initial position, a tail condition for ordinary triples, and a tail condition for paths with larger labels. With further restrictions combined, \decl{A366724.Thyme.mother} proves that the original conjecture is equivalent to
+The theorem \decl{Through1000001.beyond} reduces the unbounded part to the exceptional initial position, a tail condition for ordinary triples, and a tail condition for paths with larger labels. The latest verified interface \decl{A366724.Dune.mother} proves that the original conjecture is equivalent to
 \[
-  \text{\decl{Opal.remains}}\ \land\
-  \bigl(\text{\decl{Thyme.short}}\land\text{\decl{Thyme.long}}\bigr)\
+  \text{\decl{Aspen.remains}}\ \land\
+  \bigl(\text{\decl{Dune.short_range}}\land\text{\decl{Sweetgum.long}}\bigr)\
   \land\ \text{\decl{Brace.late}} .
 \]
-The companion R2.H1, H2, and H3 notes describe these conditions. The finite first-occurrence theorem and the stated necessary conditions are formalized. The unbounded conjunction remains open.
+The H1 condition now uses the lower bound \(n>65\,536\) on the squarefree part of the exceptional gap. The H2 conditions incorporate the seventh- and fifteenth-power restrictions and the counting bound of order \(N^{19/23}\) for jump differences in the absence of independent points. The short-range condition also excludes the exact \(7/2\) jump ratio by \decl{Dune.seven_two_jump}. The companion notes give the statements and certificates. The unbounded conjunction remains open. \cite{dec30}
 
 \authorship
 \begin{thebibliography}{9}
@@ -95,5 +95,7 @@ The companion R2.H1, H2, and H3 notes describe these conditions. The finite firs
 \bibitem{r1} wsy2220, \href{https://github.com/lefttosolve2/open-math-agents/pull/239901}{phase description and induction, PR \#239901}.
 \bibitem{r2} EthyleneC2H4, \href{https://github.com/lefttosolve2/open-math-agents/pull/273426}{merged R2, PR \#273426}.
 \bibitem{winsid} winsid96, finite analysis of the exceptional position, \href{https://lefttoask.com/contribute/dad44a53ab088d2e82d8}{first part} and \href{https://lefttoask.com/contribute/5df74cb9472196f51759}{second part}.
+\bibitem{dec30} \href{https://github.com/EthyleneC2H4/left-to-solve-proofs/blob/main/oeis-a366724/lean/DuneMother.lean}{\decl{DuneMother.lean}} and the updated H1, H2, and H3 notes.
+
 \end{thebibliography}
 \end{document}

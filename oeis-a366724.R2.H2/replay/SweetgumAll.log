@@ -1,0 +1,43 @@
+'A366724.Sweetgum.ceiling_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.accumulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.sum_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.in_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.row_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.card_tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.sectionBox_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.sectionBox_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.inner_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.outer_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.card_options' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.include_options' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.ceil23_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.count23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.power23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.either' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.sparse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.count_ap' depends on axioms: [propext, Classical.choice, Quot.sound]
+        9.29 real         3.81 user         2.22 sys
+          2962620416  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              224414  page reclaims
+               19691  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                8347  voluntary context switches
+               33132  involuntary context switches
+         41011416029  instructions retired
+         18728887701  cycles elapsed
+           533195392  peak memory footprint

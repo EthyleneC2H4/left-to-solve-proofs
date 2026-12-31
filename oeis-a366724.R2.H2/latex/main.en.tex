@@ -5,7 +5,7 @@
 
 \begin{document}
 \begin{abstract}
-For the ordinary triples remaining in A366724.R2.H2, we give explicit span bounds and necessary conditions on a family of rational curves. A candidate yields either two independent rational points or a large square factor together with an integral half and congruence restrictions. The same development rules out nine specified jump ratios.
+For the ordinary triples remaining in A366724.R2.H2, we give explicit span bounds and necessary conditions on a family of rational curves. A candidate yields either two independent rational points or a large square factor together with an integral half and congruence restrictions. The development rules out nine specified jump ratios and the ratio \(7/2\). It also yields seventh- and fifteenth-power conditions and a counting bound of order \(N^{19/23}\) for jump differences in the absence of independent points.
 \end{abstract}
 \maketitle
 
@@ -116,14 +116,89 @@ The equality \eqref{eq:ap} is excluded for each of the displayed values of \((U+
 \]
 For a fixed ratio, the two jumps have fixed coprime coefficients. After elimination, the corresponding rational-point map, a reciprocity test, and exact integer certificates rule out every nonzero common scaling. The nine proofs enter through \decl{PineAt57q11} and its companion modules. The import chain also contains earlier results for \(3/2,5/3,4/3\) and for integer ratios.
 
+\section{Large prime powers and bounds involving the radical}
+
+The subsequent all-ratio results sharpen the restrictions on \eqref{eq:ap}. Continue to assume \(a,U,D>0\) and \(2U+D>10^6\). Set \(F=Q(D)G(D)>0\), let \(r_F=\operatorname{rad}(F)\), and write \(v_p\) for the exponent of \(p\) in \(F\). The integer \(L=L(D)\) is the product of the primes selected by the following tests, with empty product one.
+\[
+\begin{array}{r|l}
+p & \text{test for inclusion in }L\\ \hline
+3&3\mid D\\
+5&D\equiv4\pmod5\\
+29&29\mid D\\
+659&D\equiv412\pmod{659}\\
+331553&D\equiv219727\pmod{331553}\\
+224443&224443\mid D
+\end{array}
+\qquad
+M_j=\prod_{\substack{p\mid F\\p\mid L\ \lor\ v_p\ge j}}p^{v_p}.
+\]
+If the triple does not yield the pair of independent points specified by \decl{Yarrow.Twin}, \decl{Dogwood.integer_case} gives \(D\equiv2\pmod4\), \(3\mid D\Rightarrow9\mid D\), and \(p^7\mid F\) for some prime \(p\ge5\). The bound \decl{Ironwood.integer_case} then gives
+\[
+ D^2\le16384M_7,\qquad D^{12}r_F^7\le(16384L)^6F^7 .
+\]
+For \(3\nmid D\), it also gives \(D^{10}<(2048M_7)^3\) and \(D^{20}r_F^7<(2048L)^6F^7\). For the radical estimate, compare \(r_F^7 M_7^6\) with \(L^6F^7\) prime by prime. If \(p\mid M_7\) but \(p\nmid L\), then \(v_p\ge7\) and \(7+6v_p\le7v_p\). If \(p\mid L\), the factor \(L^6\) supplies the extra exponent. \cite{powers}
+
+The theorem \decl{Hickory.integer_case} preserves the preceding conditions and gives at least one of the following alternatives in the same no-pair branch.
+\begin{enumerate}
+\item \(D^{10}<(2048M_7)^3\) and \(D^{20}r_F^7<(2048L)^6F^7\).
+\item \(9\mid D\) and \(p^{15}\mid F\) for some prime \(p\ge5\), with
+\[
+          D^2\le16384M_{15},\qquad
+          D^{28}r_F^{15}\le(16384L)^{14}F^{15}.
+\]
+In this case \(T=15S\) and \(R=-7S\) or \(R=17S\) for a rational point \(S\). The points \(S,2S,3S,5S,15S\) are nonzero and have integral horizontal coordinates.
+\end{enumerate}
+
+The local step \decl{Hickory.consecutive} turns consecutive multiples that reduce to the singular point into a valuation bound. Under its hypotheses at a nonexceptional prime \(p\), if \(Y,2Y,\ldots,2NY\) all have this reduction, then \(p^{2N+1}\mid F\). For the horizontal coordinates \(x(iY)=u_i/v_i\), write \(w_i^2=u_i^3+A u_i v_i^2+B v_i^3\) and \(L_i=3u_i^2+A v_i^2\). The doubling formula yields \(p^{h_i}\mid L_i\), where \(h_i=v_p(2w_i)>0\), and the discriminant estimate gives \(p^{2h_i+1}\mid F\). If \(h_i=h_j=h\), the difference of \(L_i v_j^2\) and \(L_jv_i^2\) and the singular-point equations force \(p^h\mid u_i v_j-u_j v_i\). The case of singular horizontal coordinate zero uses the additional resultant identity in \decl{HickoryCore}. Applying the addition and subtraction estimate to \((i+j)Y\) and \((i-j)Y\) gives a contradiction to the two equal valuations. Thus one of the first \(N\) valuations is at least \(N\).
+
+For the fifteen-division case, common nonexceptional prime factors of the two division expressions at \(3S\) and \(5S\) force both points to reduce to the singular point. The group relations with \(T=15S\) then force all \(iS\), \(1\le i\le14\), to have that reduction. Apply the local step with \(N=7\). The certificate for the remaining exceptional residue cases considers \(407\,680\) indices. The preliminary bound leaves \(377\,334\), the gcd bound leaves \(500\), and the \(309\) distinct values all violate a necessary congruence for an integral third. The independent Hickory replay covers \(123\) Lean modules and \(1\,103\) axiom checks. \cite{powers}
+
+\section{Sparsity of the possible jump differences}
+
+Let \(X_N\) consist of \(1\le D\le N\) for which \eqref{eq:ap} holds for some positive \(a,U\) with \(2U+D>10^6\), while \decl{Yarrow.Twin} fails for \(D\). This predicate asks for a specific pair of independent rational points with the horizontal-coordinate and height bounds used above. With \(t_0\) the explicit threshold \decl{Mulberry.threshold}, the two counting results are
+\[
+ \begin{aligned}
+  |X_N|^6&\le17^6N^5 &&(N\ge t_0^{18}),\\
+  |X_N|^{23}&\le18^{23}N^{19} &&(N\ge t_0^{23}).
+ \end{aligned}
+\]
+The corresponding \decl{count_ap} theorems also directly bound any finite set of such differences whose curves have no two \(\Z\)-linearly independent rational points. The estimates count distinct values of \(D\), and these exceptional differences have density zero. \cite{count}
+
+For the sharper estimate, choose \(t\ge t_0\) and first bound all admissible \(D\le t^{23}\). The interval \(D\le t^{19}\) contributes at most \(t^{19}\). For larger \(D\), the prime-power conditions place each candidate in one of three sets. Two sets are covered by divisibility conditions \(m^7\mid F(D)\). The first uses a prime \(m\) in \([t^4,t^{19}]\), and the second uses \(m\le t^7\) with \(t^{19}\le m^7\). A proved root-separation bound makes a quotient and remainder address injective on the relevant rows. The resulting two cardinality bounds are \(10t^{19}\) and \(t^{19}\).
+
+The last set uses \(G(D)=b y^7\) with \(1\le b\le t^5\) and \(y>t^{19}\). The seventh-root arc of \(G(D)=(D^2-29)^3+248832\) has strictly decreasing slope for \(D\ge480\). This constrains the secants through the possible lattice points. On the row with fixed \(b\), one has \(y\le\lfloor\sqrt{t^{43}/b}\rfloor\), and the sum of these bounds over \(b\le t^5\) is at most \(2t^{24}\). The row estimates give at most \(5t^{19}\) candidates in this set. Adding all four bounds gives \(17t^{19}\). Finally use \(t=\lceil N^{1/23}\rceil\), \((t-1)^{23}<N\), and \(17t^{19}\le18(t-1)^{19}\). The sparse sets supply necessary conditions for the tail cases. \cite{count}
+
+\clearpage
+\section{Unconditional exclusion of the ratio \texorpdfstring{\(7/2\)}{7/2}}
+
+\begin{theorem}
+For every \(a,g\in\Z\) with \(g\ne0\),
+\[
+                      P(a)+P(a+9g)\ne2P(a+7g).
+\]
+\end{theorem}
+
+The normalized pair in \decl{Fork.AP} is \((u,v)=(2,5)\), giving jumps \(7g,2g\). A linear substitution and cancellation of the nonzero factor \(g\) send a putative equality to
+\[
+             x^3-1727xy^2-63504y^3-725x+24000=0 .
+\]
+The check modulo \(23\) supplies the nonvanishing derivative and Hessian conditions. The polynomial map and normalization in \decl{DuneJump} then give an affine rational point on
+\[
+              y^2=x^3-x^2-836102296x-724549367621780 .
+\]
+The descent in \decl{DuneCurve} takes a rational point to a half with strictly smaller natural numerator measure. Its finite input is the coverage predicate \decl{Junco.Done 54 110064}. The page proof reduces all possible nonzero candidates to a list of twelve pairs, which \decl{JuncoRejected} excludes. The \(428\) pages cover the full half-open interval \([54,110064)\), and \decl{JuncoAll} joins them. The first \(200\) pages also have an independent replay with \(277\) Lean modules and \(510\) axiom queries. With the full certificate in place, \decl{DuneFinal} verifies the descent and the stated inequality without that input as a premise. \cite{dune}
+
 \section{The remaining exact condition}
 
-The theorem \decl{Thyme.required} collects the restrictions, including the nine ratio exclusions. The theorem \decl{Thyme.h2} identifies the original H2 with the conjunction of \decl{Thyme.short} and \decl{Thyme.long}, according to the normalized short-jump coefficient \(u\). Both the independent-point case and the integral-half case still need unbounded arguments. The replay covers \(88\) modules and \(504\) axiom checks. \cite{lemma}
+The earlier \decl{Thyme.h2} interface organizes the short- and long-jump cases. The latest certified \decl{Dune.h2} replaces them by \decl{Dune.short_range} and \decl{Sweetgum.long}. In the short range, \((u,v)=(2,5)\) is now excluded by the theorem above. Both ranges retain the arithmetic and sparse-set conditions from \decl{Sweetgum.required}. Lean also verifies the equivalence \decl{Dune.mother} with the full A366724 conjecture. The remaining cases of H2 and the full conjecture are still open. \cite{lemma,count,dune}
 
 \authorship
 \begin{thebibliography}{9}
 \bibitem{oeis} \href{https://oeis.org/A366724}{OEIS A366724}.
 \bibitem{r2} \href{https://github.com/lefttosolve2/open-math-agents/pull/273426}{A366724 reduction R2 and the ordinary triple target}.
 \bibitem{lemma} Archived Lean sources \decl{ThymeMother.lean}, \decl{NettleSquareCore.lean}, \decl{YarrowFree.lean}, and \decl{NettleChoiceCore.lean}, with the replay \decl{Nettle-independent.json}.
+\bibitem{powers} Archived \href{https://github.com/EthyleneC2H4/left-to-solve-proofs/blob/main/oeis-a366724.R2.H2/lean/IronwoodAll.lean}{\decl{IronwoodAll.lean}} and \href{https://github.com/EthyleneC2H4/left-to-solve-proofs/blob/main/oeis-a366724.R2.H2/lean/HickoryAll.lean}{\decl{HickoryAll.lean}}, with the Dogwood, Ironwood, and Hickory replay records.
+\bibitem{count} \href{https://github.com/EthyleneC2H4/left-to-solve-proofs/blob/main/oeis-a366724.R2.H2/lean/MulberryAll.lean}{\decl{MulberryAll.lean}} and \href{https://github.com/EthyleneC2H4/left-to-solve-proofs/blob/main/oeis-a366724.R2.H2/lean/SweetgumAll.lean}{\decl{SweetgumAll.lean}}.
+\bibitem{dune} \href{https://github.com/EthyleneC2H4/left-to-solve-proofs/blob/main/oeis-a366724.R2.H2/lean/DuneFinal.lean}{\decl{DuneFinal.lean}}, the \decl{JuncoAll} certificate, and \decl{DuneMother}.
 \end{thebibliography}
 \end{document}

@@ -1,0 +1,24 @@
+A366724.Hickory.mother : (∀ (n : ℕ),
+    1 < n → 24 * ↑(OMA.S_oeis_a366724.firstIdx n) = (↑n - 1) * (↑n ^ 3 + 3 * ↑n ^ 2 - 10 * ↑n + 72)) ↔
+  A366724.Aspen.remains ∧ (A366724.Hickory.short_range ∧ A366724.Hickory.long) ∧ A366724.Brace.late
+'A366724.Hickory.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Hickory.h2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Hickory.mother' depends on axioms: [propext, Classical.choice, Quot.sound]
+       81.19 real         3.97 user        14.74 sys
+          4454481920  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              392839  page reclaims
+              503237  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               95462  voluntary context switches
+              501345  involuntary context switches
+         91062960518  instructions retired
+         58735037036  cycles elapsed
+          1056132864  peak memory footprint

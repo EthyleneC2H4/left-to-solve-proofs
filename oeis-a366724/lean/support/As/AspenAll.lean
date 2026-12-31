@@ -1,0 +1,56 @@
+import AspenPage15420
+import AspenPage15516
+import AspenPage16540
+import AspenPage17564
+import AspenPage18588
+import AspenPage19612
+import AspenPage20636
+import AspenPage21660
+import AspenPage22684
+import AspenPage23708
+import AspenPage24732
+import AspenPage25756
+import AspenPage26780
+import AspenPage27804
+import AspenPage28828
+import AspenPage29852
+import AspenPage30876
+import AspenPage31900
+import AspenPage32924
+import AspenPage33948
+import AspenPage34972
+import AspenPage35996
+import AspenPage37020
+import AspenPage38044
+import AspenPage39068
+import AspenPage40092
+import AspenPage41116
+import AspenPage42140
+import AspenPage43164
+import AspenPage44188
+import AspenPage45212
+import AspenPage46236
+import AspenPage47260
+import AspenPage48284
+import AspenPage49308
+import AspenPage50332
+import AspenPage51356
+import AspenPage52380
+import AspenPage53404
+import AspenPage54428
+import AspenPage55452
+import AspenPage56476
+import AspenPage57500
+import AspenPage58524
+import AspenPage59548
+import AspenPage60572
+import AspenPage61596
+import AspenPage62620
+import AspenPage63644
+import AspenPage64668
+
+namespace A366724.Aspen
+theorem all : Block 15420 65536 :=
+  (concat (concat (concat (concat (concat block15420 (concat block15516 block16540)) (concat block17564 (concat block18588 block19612))) (concat (concat block20636 (concat block21660 block22684)) (concat block23708 (concat block24732 block25756)))) (concat (concat (concat block26780 (concat block27804 block28828)) (concat block29852 (concat block30876 block31900))) (concat (concat block32924 (concat block33948 block34972)) (concat (concat block35996 block37020) (concat block38044 block39068))))) (concat (concat (concat (concat block40092 (concat block41116 block42140)) (concat block43164 (concat block44188 block45212))) (concat (concat block46236 (concat block47260 block48284)) (concat block49308 (concat block50332 block51356)))) (concat (concat (concat block52380 (concat block53404 block54428)) (concat block55452 (concat block56476 block57500))) (concat (concat block58524 (concat block59548 block60572)) (concat (concat block61596 block62620) (concat block63644 block64668))))))
+end A366724.Aspen
+#print axioms A366724.Aspen.all

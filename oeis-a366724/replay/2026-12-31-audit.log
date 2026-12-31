@@ -1,0 +1,11 @@
+Lean 4.33.1. Entry-point audit on 2026-12-31 with the compiled archive dependencies.
+
+'A366724.Aspen.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Hickory.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Hickory.required' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Mulberry.sixth_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.power23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Sweetgum.count_ap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Dune.seven_two_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Dune.mother' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A366724.Rhea.unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]

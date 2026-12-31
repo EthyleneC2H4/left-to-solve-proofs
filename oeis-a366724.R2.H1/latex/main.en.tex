@@ -1,11 +1,11 @@
 \documentclass[11pt,a4paper,reqno]{amsart}
 \input{../../shared/latex/proof-style-en.tex}
-\title[Reciprocity in A366724.R2.H1]{A quartic equation and a three-prime reciprocity test for A366724.R2.H1}
+\title[The exceptional gap in A366724.R2.H1]{Reciprocity and a squarefree lower bound for the exceptional gap in A366724}
 \author{EthyleneC2H4}
 
 \begin{document}
 \begin{abstract}
-The exceptional initial occurrence of one in A366724 gives a quartic equation for an arithmetic progression of three positions. We derive a sign condition at three specified primes and an exact first lift when a Legendre symbol has zero numerator modulo its prime. Lean proves the test as a necessary condition for every candidate.
+The exceptional initial occurrence of one in A366724 gives a quartic equation for an arithmetic progression of three positions. We derive a sign condition at three specified primes and an exact first lift when a Legendre symbol has zero numerator modulo its prime. Lean proves the test as a necessary condition for every candidate. A finite certificate forces the squarefree part of the exceptional gap to exceed \(65\,536\).
 \end{abstract}
 \maketitle
 
@@ -69,10 +69,49 @@ The module \decl{OpalCore} checks the identities and positivity, and \decl{OpalF
 
 The independent integer count enumerates solutions modulo \(8,17,1447,315047\) and combines them by the Chinese remainder theorem. Of the \(640\,935\,993\,984\) residue pairs for \(W(c)=2W(b)\) modulo \(61\,998\,729\,224\), the test eliminates \(320\,467\,996\,992\). That proportion is a count of local classes. The surviving positive-integer cases remain open. The archived replay covers \(22\) modules and \(176\) axiom checks.
 
+
+\section{The squarefree part of the exceptional gap}
+
+The reciprocity test remains one input to the refined H1 condition. Write
+\(R(t)=P(t)-24=t^4+2t^3-13t^2+82t-96\). The new finite certificate gives the following unconditional bound for the squarefree part of the common difference. \cite{aspen}
+
+\begin{theorem}
+Let \(b,c,C,z,n\) be natural numbers satisfying \(10\le b<c\),
+\[
+      R(b)=24C,\qquad R(c)=48C,\qquad C=z^2n,
+\]
+with \(n\) squarefree. Then \(n>65\,536\).
+\end{theorem}
+
+\begin{proof}[Certificate and coverage]
+The prior \decl{Maple.lower} excludes \(n\le11\,962\), and \decl{Dahlia.lower} extends this to \(15\,419\). The theorem \decl{Aspen.all} joins \(50\) adjacent pages for \([15\,420,65\,536)\). The last value \(65\,536\) is divisible by \(2^2\), so it cannot be squarefree.
+
+For a candidate with no square divisor, put \(k=\gcd(6,n)\) and \(d=n/k\), so \(k\in\{1,2,3,6\}\) and \(d\) is coprime to \(6\). The certificate selects a prime \(p\mid d\) and proves its primality from the sieve of primes below \(256\) and the bound \(p<65\,536\). Four possible roots \(r_i\) and a polynomial \(M\) of degree at most three are stored in the record. Lean verifies the identity
+\[
+              (X^p-X)M(X)=\prod_{i=0}^{3}(X-r_i)
+                   \quad\text{in }\mathbb F_p[X]/(R).
+\]
+Every root of \(R\) in \(\mathbb F_p\) makes the left side vanish by Fermat's little theorem. The listed roots therefore contain every relevant residue. The proof filters them and lifts the admissible residues to modulus \(d\).
+
+For the joint endpoint test, also use the residues modulo \(576\). Put \(m=c-b\), \(T=b+c+1\), and \(G=T^3+(m^2-29)T+192\). The quartic identity gives \(mG=48C\). Write \(m=r i^2,\ G=s j^2\). The remaining tests use
+\[
+                 r=\gcd(m,d)\ell,\qquad s=48kd/r,\qquad \ell\mid12k .
+\]
+The same pair of endpoint residues must pass the sign tests, the modulus-\(288\) tests, and the local conditions at \(7,13,17,19,23\), including the primes dividing \(d\). The definitions \decl{Aspen.survives} and \decl{Cress.common} enforce that quantifier order. No pair survives, which proves the range in \decl{Aspen.isolated}.
+\end{proof}
+
+The independent arithmetic replay decodes all \(50\,116\) records in \(1\,567\) segments. It finds a square divisor in \(19\,647\) cases and no root at the selected prime in \(18\,462\) cases. The counts with one, two, three, and four roots are \(6\,379\), \(5\,037\), \(12\), and \(579\), respectively. The independent Lean replay covers \(180\) modules and \(533\) axiom checks. \cite{aspen}
+
+Earlier factor restrictions are also retained. In the \(G=2j^2\) and \(G=3j^2\) branches, \decl{BrookMother} uses two large factors extracted from \(j-t\) and \(j+t\). The \(G=6j^2\) branch gives an exact three-factor decomposition and twelve prohibited prime residue classes. The \decl{Aspen.h1} equivalence incorporates the new lower bound in \decl{Aspen.remains}. Positive-integer candidates with larger squarefree part still require exclusion. \cite{brook,aspen}
+
 \authorship
 \begin{thebibliography}{9}
 \bibitem{oeis} \href{https://oeis.org/A366724}{OEIS A366724}.
 \bibitem{r2} \href{https://github.com/lefttosolve2/open-math-agents/pull/273426}{A366724 reduction R2 and the formal H1 statement}.
 \bibitem{winsid} winsid96, early verification of the exceptional position, \href{https://lefttoask.com/contribute/dad44a53ab088d2e82d8}{first part} and \href{https://lefttoask.com/contribute/5df74cb9472196f51759}{second part}.
+
+\bibitem{brook} Archived Lean proof \href{https://github.com/EthyleneC2H4/left-to-solve-proofs/blob/main/oeis-a366724.R2.H1/lean/BrookMother.lean}{\decl{BrookMother.lean}} and its independent replay.
+\bibitem{aspen} \href{https://github.com/EthyleneC2H4/left-to-solve-proofs/blob/main/oeis-a366724.R2.H1/lean/AspenFloor.lean}{\decl{AspenFloor.lean}}, \decl{AspenMother.lean}, and the archived Lean and integer replay records.
+
 \end{thebibliography}
 \end{document}

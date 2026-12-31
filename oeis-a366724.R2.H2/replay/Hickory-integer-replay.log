@@ -1,0 +1,4 @@
+moduli 17 residues 62 local inputs 1998
+CRT 40768 pages, 407680 indices, 377334 under first bound, 500 under gcd bound
+distinct 309 min 486 max 2338155799388694
+PASS, remaining 0
